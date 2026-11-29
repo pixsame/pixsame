@@ -15,7 +15,8 @@
     "changelog": "Changelog",
     "githubStars": "{count} Sterne auf GitHub",
     "signIn": "Anmelden",
-    "install": "Plugin installieren"
+    "install": "Plugin installieren",
+    "agents": "Für Agenten"
   },
   "a11y": {
     "skip": "Zum Inhalt springen",
@@ -360,5 +361,131 @@
   "translate": {
     "broken": "Übersetzung fehlerhaft? Hilf uns und bearbeite sie selbst.",
     "missing": "Noch nicht übersetzt? Hilf uns und schreibe die Übersetzung selbst."
+  },
+  "agents": {
+    "seoTitle": "pixsame für Coding-Agenten: Was hat der Edit verändert?",
+    "seoDescription": "pixsame snap sagt einem Coding-Agenten, was sein Edit auf der Seite verändert hat, Element für Element. In unserem Benchmark haben Claude und Gemini deutlich weniger Änderungen übersehen als mit Screenshots, zu einem Drittel der Kosten.",
+    "eyebrow": "Für Coding-Agenten",
+    "title": "Mit Screenshots muss Ihr Agent raten. pixsame sagt es ihm.",
+    "tagline": "Ein Befehl sagt, was ein Edit auf der Seite verändert hat, Element für Element.",
+    "body": "Ihr Agent bearbeitet eine Komponente und will wissen, ob die Seite noch richtig aussieht. Aus zwei Screenshots muss er den Unterschied selbst finden. pixsame snap gibt ihn als Text aus: welches Element, welcher Style, von welchem Wert auf welchen, und was sich geändert hat, obwohl er es nie anfassen wollte.",
+    "benchmarkCta": "Zu den Zahlen",
+    "terminal": {
+      "label": "Was der Agent liest",
+      "demo": "Beispielausgabe von pixsame snap nach einem Edit"
+    },
+    "stats": {
+      "label": "Der Benchmark in vier Zahlen",
+      "claude": {
+        "value": "18 → 3",
+        "label": "Änderungen, die Claude Sonnet 5.5 übersehen hat, von 290: erst aus zwei Screenshots, dann aus snap"
+      },
+      "gemini": {
+        "value": "24 → 0",
+        "label": "Änderungen, die Gemini 4 Carbon übersehen hat, von denselben 290"
+      },
+      "cost": {
+        "value": "1/3",
+        "label": "der Kosten einer Prüfung mit zwei Screenshots: so viel kostet bei Claude eine Prüfung mit der snap-Ausgabe. Bei Gemini ist es weniger als ein Fünftel."
+      },
+      "invented": {
+        "value": "13 → 0",
+        "label": "identische Screenshot-Paare, von 36, bei denen Gemini einen Unterschied aufgeführt hat: allein, dann mit pixsame"
+      }
+    },
+    "bench": {
+      "eyebrow": "Benchmark",
+      "title": "Zwei Modelle, auf unseren Seiten und auf fremden.",
+      "body": "Jedes Modell bekam dieselben geänderten Seiten zweimal: einmal als zwei Screenshots, einmal mit dem, was pixsame über sie sagt. Gezählt haben wir die Änderungen, die es nicht gefunden hat. Die Seiten, das Harness und jede Antwort liegen im Repository.",
+      "screenshots": "Zwei Screenshots",
+      "pixsame": "Mit pixsame",
+      "missed": "{count} übersehen",
+      "ours": {
+        "title": "Unsere Seiten",
+        "body": "290 einzelne CSS-Änderungen auf zehn Seiten, an die snap nie angepasst wurde"
+      },
+      "diffspot": {
+        "title": "DiffSpot",
+        "body": "234 geänderte Paare echter Webseiten, aus einem Benchmark von Tencent"
+      },
+      "note1": "DiffSpot liefert Screenshots und keine Seiten, deshalb kann snap dort nicht laufen. Die DiffSpot-Balken zeigen den Pixelvergleich von pixsame.",
+      "note2": "Claude lief in Claude Code, Gemini über seine API. Die Balken von Claude auf unseren Seiten stammen aus dem finalen Lauf, bevor drei der übersehenen Fälle behoben wurden. Gemini lief nach den Korrekturen; dort übersieht Claude 17 Änderungen aus Screenshots und keine aus der snap-Ausgabe.",
+      "note3": "Jede Änderung betrifft eine CSS-Eigenschaft an einem Element. Ein echter Edit berührt mehr.",
+      "link": "Den ganzen Benchmark lesen"
+    },
+    "blind": {
+      "eyebrow": "Wo Screenshots versagen",
+      "title": "Ein paar Pixel Abstand sieht man auf einem Screenshot nicht.",
+      "body": "Farben und große Verschiebungen lesen beide Modelle gut aus einem Screenshot ab. Die kleinen Dinge entgehen ihnen, und genau die macht ein Edit versehentlich kaputt.",
+      "lineHeight": {
+        "title": "Zeilenhöhe",
+        "body": "Claude und Gemini fanden aus Screenshots jeweils 1 von 10 und aus snap alle 10."
+      },
+      "letterSpacing": {
+        "title": "Zeichenabstand",
+        "body": "Gemini fand aus Screenshots 5 von 10 und aus snap alle 10."
+      },
+      "padding": {
+        "title": "Padding",
+        "body": "Claude fand aus Screenshots 7 von 10 und aus snap alle 10."
+      },
+      "invented": {
+        "title": "Ein Unterschied, den es nicht gibt",
+        "body": "Gemini führte bei 13 von 36 identischen Paaren einen auf, und bei keinem, sobald pixsame mitteilte, dass sich kein Pixel unterscheidet."
+      }
+    },
+    "loop": {
+      "eyebrow": "So funktioniert es",
+      "title": "Aufnehmen, bearbeiten, erneut aufnehmen.",
+      "before": {
+        "title": "Vor dem Edit",
+        "body": "Der Agent führt snap auf der Seite aus, die er gleich ändern wird. Mit der ersten Aufnahme werden die späteren verglichen."
+      },
+      "after": {
+        "title": "Nach dem Edit",
+        "body": "Derselbe Befehl noch einmal. Jede ausgegebene Zeile ist eine Tatsache: ein Element wurde hinzugefügt, entfernt, verschoben oder in der Größe geändert, oder ein Style ging von einem Wert auf einen anderen."
+      },
+      "only": {
+        "title": "Hat sich sonst noch etwas geändert?",
+        "body": "Mit --only nennt der Agent das Element, das er ändern wollte. Alles andere wird mit OUTSIDE markiert und zuerst ausgegeben, und der Befehl beendet sich mit 1."
+      },
+      "hook": {
+        "title": "Und wenn der Agent vergisst nachzusehen",
+        "body": "pixsame init --hook fügt einen Stop-Hook für Claude Code hinzu. Bevor der Agent fertig wird, werden die von ihm aufgenommenen Seiten erneut geprüft, und er erfährt von Änderungen, die er noch nicht gesehen hat. Der Hook hält den Agenten nie fest: Läuft der Dev-Server nicht, sagt er nichts."
+      }
+    },
+    "facts": {
+      "eyebrow": "Einrichtung",
+      "title": "Nichts vorab einzurichten.",
+      "noTest": {
+        "title": "Kein Test nötig",
+        "body": "Es funktioniert mit jeder Adresse, unter der Ihr Dev-Server antwortet."
+      },
+      "chrome": {
+        "title": "Das Chrome, das Sie schon haben",
+        "body": "Nichts wird heruntergeladen, auch in Cypress-Projekten nicht."
+      },
+      "git": {
+        "title": "Nichts wird committet",
+        "body": "Aufnahmen liegen in .pixsame/snaps, einem Ordner, der sich in git selbst ignoriert."
+      },
+      "flicker": {
+        "title": "Flackern bleibt außen vor",
+        "body": "Jede Aufnahme wird zweimal gemacht. Eine Uhr oder ein Karussell, das sich zwischen beiden unterscheidet, wird nicht als Änderung gemeldet."
+      },
+      "skills": {
+        "title": "Jeder Agent, der Skills liest",
+        "body": "Der Skill pixsame-verify folgt dem Format Agent Skills, das Claude Code, Cursor, Codex und Copilot lesen."
+      },
+      "free": {
+        "title": "Kostenlos, MIT",
+        "body": "Der Befehl und der Skill sind Open Source."
+      }
+    },
+    "cta": {
+      "title": "Lassen Sie Ihren Agenten die eigene Arbeit prüfen.",
+      "body": "Ein Befehl in Ihrem Projekt installiert den Skill, der den Ablauf vermittelt, und den Hook, der dafür sorgt, dass er auch stattfindet.",
+      "reference": "Zur snap-Referenz"
+    }
   }
 }

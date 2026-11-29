@@ -15,7 +15,8 @@
     "changelog": "更新日誌",
     "githubStars": "GitHub 上有 {count} 個星標",
     "signIn": "登入",
-    "install": "安裝外掛"
+    "install": "安裝外掛",
+    "agents": "給代理"
   },
   "a11y": {
     "skip": "跳到主要內容",
@@ -360,5 +361,131 @@
   "translate": {
     "broken": "翻譯有問題？幫助我們，自己動手修改。",
     "missing": "還沒有翻譯？幫助我們，自己動手翻譯。"
+  },
+  "agents": {
+    "seoTitle": "pixsame 與程式開發代理：這次修改改變了什麼？",
+    "seoDescription": "pixsame snap 逐一列出元素，告訴程式開發代理它的修改改變了頁面上的什麼。在我們的基準測試中，Claude 與 Gemini 漏掉的變更遠少於只看截圖時，成本只有三分之一。",
+    "eyebrow": "給程式開發代理",
+    "title": "看截圖，代理只能猜。pixsame 直接告訴它。",
+    "tagline": "一個指令，逐一列出元素，說明一次修改改變了頁面上的什麼。",
+    "body": "你的代理修改了一個元件，想知道頁面看起來是否仍然正確。只有兩張截圖時，它得自己找出差異。pixsame snap 把差異印成文字：哪個元素、哪個樣式、從什麼值變成什麼值，以及哪些變更是它根本沒打算碰的。",
+    "benchmarkCta": "查看數據",
+    "terminal": {
+      "label": "代理讀到的內容",
+      "demo": "修改後 pixsame snap 的輸出範例"
+    },
+    "stats": {
+      "label": "四個數字看基準測試",
+      "claude": {
+        "value": "18 → 3",
+        "label": "Claude Sonnet 5.5 在 290 項變更中漏掉的數量：先看兩張截圖，再用 snap"
+      },
+      "gemini": {
+        "value": "24 → 0",
+        "label": "Gemini 4 Carbon 在同樣 290 項變更中漏掉的數量"
+      },
+      "cost": {
+        "value": "1/3",
+        "label": "Claude 根據 snap 輸出檢查一次的成本，相當於看兩張截圖的三分之一。Gemini 則不到五分之一。"
+      },
+      "invented": {
+        "value": "13 → 0",
+        "label": "36 組完全相同的截圖中，Gemini 列出差異的組數：單獨使用時，再搭配 pixsame"
+      }
+    },
+    "bench": {
+      "eyebrow": "基準測試",
+      "title": "兩個模型，在我們的頁面和別人的頁面上。",
+      "body": "每個模型都拿到同一批有變更的頁面兩次：一次是兩張截圖，一次附上 pixsame 對它們的說明。我們計算它沒找到的變更數量。頁面、測試工具與每一份回答都在儲存庫中。",
+      "screenshots": "兩張截圖",
+      "pixsame": "搭配 pixsame",
+      "missed": "漏掉 {count} 項",
+      "ours": {
+        "title": "我們的頁面",
+        "body": "十個頁面上的 290 項單一 CSS 變更，snap 從未針對這些頁面調整過"
+      },
+      "diffspot": {
+        "title": "DiffSpot",
+        "body": "234 組有變更的真實網頁，來自 Tencent 的基準測試"
+      },
+      "note1": "DiffSpot 只提供截圖、不提供頁面，因此 snap 無法在那裡執行。DiffSpot 的長條顯示的是 pixsame 的像素比對。",
+      "note2": "Claude 在 Claude Code 中執行，Gemini 透過其 API 執行。Claude 在我們頁面上的長條來自最終那次執行，當時三項漏判尚未修正。Gemini 在修正後執行；在修正後的版本上，Claude 看截圖漏掉 17 項，看 snap 輸出則沒有遺漏。",
+      "note3": "每項變更都是一個元素上的一個 CSS 屬性。真實的修改會動到更多。",
+      "link": "閱讀完整的基準測試"
+    },
+    "blind": {
+      "eyebrow": "截圖失靈之處",
+      "title": "幾個像素的間距，在截圖上看不出來。",
+      "body": "兩個模型都能從截圖中準確讀出顏色與大幅度的位移。它們漏掉的是小地方，而一次修改不小心弄壞的正是這些。",
+      "lineHeight": {
+        "title": "行高",
+        "body": "只看截圖時，Claude 與 Gemini 都在 10 個案例中只找到 1 個，用 snap 則 10 個全部找到。"
+      },
+      "letterSpacing": {
+        "title": "字距",
+        "body": "Gemini 從截圖中找到 10 個中的 5 個，用 snap 則 10 個全部找到。"
+      },
+      "padding": {
+        "title": "內距",
+        "body": "Claude 從截圖中找到 10 個中的 7 個，用 snap 則 10 個全部找到。"
+      },
+      "invented": {
+        "title": "根本不存在的差異",
+        "body": "36 組完全相同的截圖中，Gemini 在 13 組列出了差異；pixsame 告訴它沒有任何像素不同後，一組也沒有。"
+      }
+    },
+    "loop": {
+      "eyebrow": "運作方式",
+      "title": "擷取、修改、再擷取。",
+      "before": {
+        "title": "修改之前",
+        "body": "代理對即將修改的頁面執行 snap。第一次擷取的結果，就是之後各次擷取的比對對象。"
+      },
+      "after": {
+        "title": "修改之後",
+        "body": "再執行一次同樣的指令。它印出的每一行都是一項事實：某個元素被新增、移除、移動或改變大小，或是某個樣式從一個值變成另一個值。"
+      },
+      "only": {
+        "title": "還有別的地方變了嗎？",
+        "body": "代理用 --only 指明它打算修改的元素。其餘的一切都會標示為 OUTSIDE 並優先印出，指令則以 1 結束。"
+      },
+      "hook": {
+        "title": "萬一代理忘了檢查",
+        "body": "pixsame init --hook 會為 Claude Code 加入一個 Stop hook。在代理結束之前，它擷取過的頁面會再檢查一次，並把它還沒看到的變更告訴它。這個 hook 絕不會困住代理：開發伺服器沒有啟動時，它什麼都不說。"
+      }
+    },
+    "facts": {
+      "eyebrow": "設定",
+      "title": "不必事先設定任何東西。",
+      "noTest": {
+        "title": "不需要測試",
+        "body": "只要是你的開發伺服器有回應的網址，都能使用。"
+      },
+      "chrome": {
+        "title": "用你已經安裝的 Chrome",
+        "body": "不會下載任何東西，在 Cypress 專案中也一樣。"
+      },
+      "git": {
+        "title": "不會提交任何東西",
+        "body": "擷取結果存放在 .pixsame/snaps，這個資料夾會讓 git 忽略它自己。"
+      },
+      "flicker": {
+        "title": "排除閃動",
+        "body": "每次擷取都會進行兩遍。時鐘或輪播這類在兩遍之間不同的內容，不會被回報為變更。"
+      },
+      "skills": {
+        "title": "任何會讀取 skill 的代理",
+        "body": "pixsame-verify 這個 skill 遵循 Agent Skills 格式，Claude Code、Cursor、Codex 與 Copilot 都能讀取。"
+      },
+      "free": {
+        "title": "免費，MIT",
+        "body": "指令與 skill 都是開源的。"
+      }
+    },
+    "cta": {
+      "title": "讓你的代理自己檢查成果。",
+      "body": "在專案中執行一個指令，就會安裝教導這套流程的 skill，以及確保流程確實執行的 hook。",
+      "reference": "閱讀 snap 參考文件"
+    }
   }
 }

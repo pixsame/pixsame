@@ -6,6 +6,7 @@ const groups = [
     key: 'product',
     links: [
       ['/products', 'nav.product'],
+      ['/agents', 'nav.agents'],
       ['/pricing', 'nav.pricing'],
       ['/github-app', 'footer.githubApp'],
       ['/playwright', 'footer.playwright'],
