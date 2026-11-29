@@ -26,6 +26,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
 
 const nav = computed(() => [
   { to: '/products', label: t('nav.product') },
+  { to: '/agents', label: t('nav.agents') },
   { to: '/docs/getting-started/install', label: t('nav.docs') },
   { to: '/pricing', label: t('nav.pricing') },
   { to: '/changelog', label: t('nav.changelog') },

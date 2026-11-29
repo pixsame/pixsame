@@ -1,11 +1,15 @@
 <script setup lang="ts">
-// The one-line install command with a copy button, as shown in the hero and on the Cypress page.
+// A one-line command with a copy button, as shown in the hero and on the Cypress page.
+// Without `command` it is the install command of the Cypress plugin.
+const props = withDefaults(defineProps<{ command?: string }>(), {
+  command: 'npm i -D @pixsame/cypress-plugin-visual-regression-diff',
+});
 const { t } = useI18n();
-const install = 'npm i -D @pixsame/cypress-plugin-visual-regression-diff';
+const install = computed(() => props.command);
 const copied = ref(false);
 const copy = async () => {
   try {
-    await navigator.clipboard.writeText(install);
+    await navigator.clipboard.writeText(install.value);
     copied.value = true;
     setTimeout(() => (copied.value = false), 1600);
   } catch {

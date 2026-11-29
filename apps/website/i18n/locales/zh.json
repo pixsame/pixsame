@@ -15,7 +15,8 @@
     "changelog": "更新日志",
     "githubStars": "GitHub 上有 {count} 个星标",
     "signIn": "登录",
-    "install": "安装插件"
+    "install": "安装插件",
+    "agents": "面向智能体"
   },
   "a11y": {
     "skip": "跳到正文",
@@ -360,5 +361,131 @@
   "translate": {
     "broken": "翻译有问题？帮助我们，自己动手修改。",
     "missing": "还没有翻译？帮助我们，自己动手翻译。"
+  },
+  "agents": {
+    "seoTitle": "面向编程智能体的 pixsame：这次修改改变了什么？",
+    "seoDescription": "pixsame snap 逐个元素地告诉编程智能体，它的修改让页面发生了哪些变化。在我们的基准测试中，Claude 和 Gemini 漏掉的变化远少于只看截图时，成本只有三分之一。",
+    "eyebrow": "面向编程智能体",
+    "title": "看截图，智能体只能猜。pixsame 直接告诉它。",
+    "tagline": "一条命令，逐个元素说明一次修改让页面发生了哪些变化。",
+    "body": "智能体修改了一个组件，想知道页面看起来是否依然正常。只有两张截图时，它得自己找出差异。pixsame snap 把差异以文本形式输出：哪个元素、哪项样式、从什么值变成什么值，以及哪些它本来没打算动的地方也变了。",
+    "benchmarkCta": "查看数据",
+    "terminal": {
+      "label": "智能体读到的内容",
+      "demo": "一次修改之后 pixsame snap 的输出示例"
+    },
+    "stats": {
+      "label": "四个数字看基准测试",
+      "claude": {
+        "value": "18 → 3",
+        "label": "290 处变化中 Claude Sonnet 5.5 漏掉的数量：先看两张截图，再用 snap"
+      },
+      "gemini": {
+        "value": "24 → 0",
+        "label": "同样的 290 处变化中 Gemini 4 Carbon 漏掉的数量"
+      },
+      "cost": {
+        "value": "1/3",
+        "label": "Claude 根据 snap 输出检查一次的成本，相当于看两张截图的三分之一。Gemini 则不到五分之一。"
+      },
+      "invented": {
+        "value": "13 → 0",
+        "label": "36 组完全相同的截图中，Gemini 列出了差异的组数：单独判断时，以及配合 pixsame 时"
+      }
+    },
+    "bench": {
+      "eyebrow": "基准测试",
+      "title": "两个模型，在我们的页面和别人的页面上。",
+      "body": "每个模型都拿到两次同样的已改动页面：一次是两张截图，一次附上 pixsame 对它们的描述。我们统计的是它没有找到的变化。页面、测试框架和每一个回答都在仓库里。",
+      "screenshots": "两张截图",
+      "pixsame": "配合 pixsame",
+      "missed": "漏掉 {count} 处",
+      "ours": {
+        "title": "我们的页面",
+        "body": "290 处单项 CSS 变化，分布在十个页面上，snap 从未针对这些页面做过调整"
+      },
+      "diffspot": {
+        "title": "DiffSpot",
+        "body": "234 组有变化的真实网页，来自 Tencent 的一项基准测试"
+      },
+      "note1": "DiffSpot 只提供截图，不提供页面，所以 snap 无法在那里运行。DiffSpot 的柱形显示的是 pixsame 的像素比较。",
+      "note2": "Claude 在 Claude Code 中运行，Gemini 通过其 API 运行。Claude 在我们页面上的柱形来自最终那次运行，当时三处遗漏尚未修复。Gemini 是在修复之后运行的，此时 Claude 看截图漏掉 17 处，看 snap 输出则没有遗漏。",
+      "note3": "每处变化都只是一个元素上的一个 CSS 属性。真实的修改涉及的会更多。",
+      "link": "阅读完整的基准测试"
+    },
+    "blind": {
+      "eyebrow": "截图失灵的地方",
+      "title": "几像素的间距，在截图上看不出来。",
+      "body": "两个模型都能从截图中很好地读出颜色和大幅度的移动。它们漏掉的是细微之处，而修改无意间弄坏的恰恰是这些。",
+      "lineHeight": {
+        "title": "行高",
+        "body": "看截图时，Claude 和 Gemini 都只在 10 例中找到 1 例，用 snap 时 10 例全部找到。"
+      },
+      "letterSpacing": {
+        "title": "字间距",
+        "body": "看截图时，Gemini 在 10 例中找到 5 例，用 snap 时 10 例全部找到。"
+      },
+      "padding": {
+        "title": "内边距",
+        "body": "看截图时，Claude 在 10 例中找到 7 例，用 snap 时 10 例全部找到。"
+      },
+      "invented": {
+        "title": "并不存在的差异",
+        "body": "在 36 组完全相同的截图中，Gemini 有 13 组列出了差异；pixsame 告诉它没有任何像素不同之后，一组也没有。"
+      }
+    },
+    "loop": {
+      "eyebrow": "工作原理",
+      "title": "捕获，修改，再捕获。",
+      "before": {
+        "title": "修改之前",
+        "body": "智能体对即将修改的页面运行 snap。第一次捕获就是之后各次捕获的比较对象。"
+      },
+      "after": {
+        "title": "修改之后",
+        "body": "再运行一次同样的命令。它输出的每一行都是一个事实：某个元素被添加、移除、移动或改变了尺寸，或者某项样式从一个值变成了另一个值。"
+      },
+      "only": {
+        "title": "还有别的地方变了吗？",
+        "body": "通过 --only，智能体指明它打算修改的元素。其余的一切都会标记为 OUTSIDE 并最先输出，命令以退出码 1 结束。"
+      },
+      "hook": {
+        "title": "如果智能体忘了看呢",
+        "body": "pixsame init --hook 会为 Claude Code 添加一个 Stop hook。在智能体结束工作之前，它捕获过的页面会被再次检查，它还没看到的变化会被告知给它。这个钩子绝不会困住智能体：开发服务器没有运行时，它什么也不说。"
+      }
+    },
+    "facts": {
+      "eyebrow": "配置",
+      "title": "无需事先配置。",
+      "noTest": {
+        "title": "不需要测试",
+        "body": "只要是开发服务器能响应的地址，它都能用。"
+      },
+      "chrome": {
+        "title": "用已有的 Chrome",
+        "body": "不下载任何东西，在 Cypress 项目中也一样。"
+      },
+      "git": {
+        "title": "不提交任何东西",
+        "body": "捕获结果保存在 .pixsame/snaps 中，这个文件夹会让 git 忽略它自己。"
+      },
+      "flicker": {
+        "title": "闪动不计入",
+        "body": "每次捕获都会进行两遍。时钟或轮播图在两遍之间的不同，不会被报告为变化。"
+      },
+      "skills": {
+        "title": "任何能读取技能的智能体",
+        "body": "pixsame-verify 技能遵循 Agent Skills 格式，Claude Code、Cursor、Codex 和 Copilot 都能读取这种格式。"
+      },
+      "free": {
+        "title": "免费，MIT",
+        "body": "命令和技能都是开源的。"
+      }
+    },
+    "cta": {
+      "title": "让智能体自己检查自己的工作。",
+      "body": "在项目中运行一条命令，就能安装教会智能体这套流程的技能，以及确保流程得到执行的钩子。",
+      "reference": "阅读 snap 参考文档"
+    }
   }
 }
