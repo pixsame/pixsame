@@ -58,6 +58,10 @@ test('theme toggle switches and persists without a flash', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/light/);
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
+  // the choice is saved once the browser is idle after hydration, up to a second after the click
+  await page.waitForFunction(
+    () => localStorage.getItem('pixsame-theme') === 'dark',
+  );
   await page.reload();
   // the inline color-mode script sets the class before hydration
   await expect(page.locator('html')).toHaveClass(/dark/);
