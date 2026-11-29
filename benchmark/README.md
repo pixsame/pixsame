@@ -17,7 +17,7 @@ Two models, two sets of pages. The first set is ours (290 changed pages, 29 kind
 - **`snap` output is also the cheapest thing to read**: a third of the cost of two screenshots for Claude ($0.0049 against $0.0158 per answer), under a fifth for Gemini ($0.0032 against $0.0178).
 - **It stops invented differences.** On DiffSpot's unchanged pairs Gemini listed a difference on 13 of 36 from the screenshots, and on none once pixsame said that no pixel differs. Claude invented none either way.
 - The two DiffSpot columns are not `snap`: DiffSpot ships screenshots and no pages, so only pixsame's comparison of pixels can run there.
-- Claude's row on our pages is the frozen run; Gemini was run later, on the same pages with the code as it is [after the fixes](#after-the-final-run), where Claude misses 17 and 0.
+- Claude's row on our pages is the final run, before the fixes; Gemini was run later, on the same pages with the code as it is [after the fixes](#after-the-final-run), where Claude misses 17 and 0.
 
 The rest of this page is how these numbers were reached and what they do not show.
 
