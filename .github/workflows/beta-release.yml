@@ -11,6 +11,11 @@ on:
         required: false
         default: 0
         type: number
+      packages:
+        description: Packages to publish, comma-separated (e.g. "pixsame, @pixsame/analysis"). Empty publishes all.
+        required: false
+        default: ''
+        type: string
 
 concurrency: beta-release
 
@@ -31,5 +36,7 @@ jobs:
           install-filter: --filter '!@pixsame/website' --filter '!@pixsame/ui-layer'
       - name: Build packages to get cross-references working 🔧
         run: pnpm build
-      - name: Publish every public package as X.Y.Z-beta.${{ inputs.beta }} under the beta dist-tag
-        run: node scripts/publish.mjs --beta ${{ inputs.beta }}
+      - name: Publish ${{ inputs.packages || 'every public package' }} as X.Y.Z-beta.${{ inputs.beta }} under the beta dist-tag
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: node scripts/publish.mjs --beta ${{ inputs.beta }} ${PACKAGES:+--packages "$PACKAGES"}

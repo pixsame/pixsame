@@ -25,14 +25,27 @@
  *   node scripts/publish.mjs --beta 2        # X.Y.Z-beta.2 -> beta
  *   node scripts/publish.mjs --canary        # X.Y.Z-canary-YYYYMMDD-xxxxxxxx -> canary
  *   node scripts/publish.mjs --dry-run       # only print what would be published
+ *
+ * `--packages <a,b>` limits the run to the named packages (the `@pixsame/`
+ * scope may be left out); without it every public package is published. In a
+ * prerelease run the versions of all packages are still rewritten, because a
+ * selected package's `workspace:` ranges resolve to its siblings' versions, and
+ * the run is refused when a selected package depends on a sibling that is
+ * neither selected nor on npm at that version.
+ *
+ * A version the registry already holds is skipped with a message, never an
+ * error. That covers a version that is staged but not yet approved: `npm view`
+ * does not show it, so it is only found out when the registry rejects the
+ * publish.
  */
 
 /* global process, console */
 /* eslint-disable no-console */
 
-import { execFileSync } from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 import { randomBytes } from 'crypto';
-import { appendFileSync } from 'fs';
+import { appendFileSync, readFileSync } from 'fs';
+import { join } from 'path';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -46,6 +59,16 @@ if (betaFlag !== -1 && !/^\d+$/.test(beta ?? '')) {
   );
   process.exit(1);
 }
+
+const packagesFlag = args.indexOf('--packages');
+// null = every public package.
+const selection =
+  packagesFlag === -1
+    ? null
+    : (args[packagesFlag + 1] ?? '')
+        .split(',')
+        .map((name) => name.trim())
+        .filter(Boolean);
 
 if (canary && beta !== null) {
   console.error('--beta and --canary are mutually exclusive');
@@ -77,6 +100,25 @@ let packages = JSON.parse(
   run('pnpm', ['-r', 'ls', '--json', '--depth', '-1']),
 ).filter((pkg) => pkg.name && pkg.version && !pkg.private);
 
+// Checked before any version is rewritten.
+let selected = null;
+if (selection?.length) {
+  const find = (wanted) =>
+    packages.find(
+      ({ name }) => name === wanted || name === `@pixsame/${wanted}`,
+    );
+  const unknown = selection.filter((wanted) => !find(wanted));
+  if (unknown.length) {
+    console.error(
+      `--packages: no public package named ${unknown.join(', ')}; available: ${packages
+        .map(({ name }) => name)
+        .join(', ')}`,
+    );
+    process.exit(1);
+  }
+  selected = new Set(selection.map((wanted) => find(wanted).name));
+}
+
 if (prerelease !== null) {
   const prereleases = packages.filter(({ version }) => version.includes('-'));
   if (prereleases.length) {
@@ -96,6 +138,9 @@ if (prerelease !== null) {
     return { ...pkg, version };
   });
 }
+
+const allPackages = packages;
+if (selected) packages = allPackages.filter(({ name }) => selected.has(name));
 
 const isPublished = (name, version) => {
   try {
@@ -120,11 +165,49 @@ const distTag = (version) => {
   process.exit(1);
 };
 
+// A selected package must not ship pointing at a sibling version nobody can
+// install.
+if (selected) {
+  const dangling = [];
+  for (const { name, path } of packages) {
+    const manifest = JSON.parse(readFileSync(join(path, 'package.json')));
+    const deps = {
+      ...manifest.dependencies,
+      ...manifest.optionalDependencies,
+      ...manifest.peerDependencies,
+    };
+    for (const sibling of allPackages) {
+      if (
+        deps[sibling.name]?.startsWith('workspace:') &&
+        !selected.has(sibling.name) &&
+        !isPublished(sibling.name, sibling.version)
+      ) {
+        dangling.push(`${name} -> ${sibling.name}@${sibling.version}`);
+      }
+    }
+  }
+  if (dangling.length) {
+    console.error(
+      `--packages leaves out siblings that are not on npm at the version the selected packages depend on: ${dangling.join(
+        ', ',
+      )}. Add them to --packages.`,
+    );
+    process.exit(1);
+  }
+}
+
+// npm: "You cannot publish over the previously published versions: X" (403),
+// or "Cannot publish over previously staged version X" (409).
+const alreadyThere =
+  /cannot publish over (the )?previously (published|staged) version/i;
+
 const published = [];
+const skipped = [];
 for (const { name, version, path } of packages) {
   const spec = `${name}@${version}`;
   if (isPublished(name, version)) {
     console.log(`skip    ${spec} (already on npm)`);
+    skipped.push({ name, version, reason: 'already on npm' });
     continue;
   }
   const tag = distTag(version);
@@ -136,7 +219,21 @@ for (const { name, version, path } of packages) {
     ...(dryRun ? ['--dry-run'] : []),
   ];
   console.log(`publish ${spec} --tag ${tag}${dryRun ? ' (dry run)' : ''}`);
-  run('pnpm', args, { cwd: path, stdio: 'inherit' });
+  // Captured rather than inherited, to read the registry's answer on failure.
+  const result = spawnSync('pnpm', args, { cwd: path, encoding: 'utf8' });
+  process.stdout.write(result.stdout ?? '');
+  process.stderr.write(result.stderr ?? '');
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    const output = `${result.stdout}${result.stderr}`;
+    if (!alreadyThere.test(output)) process.exit(result.status ?? 1);
+    const reason = /previously staged/i.test(output)
+      ? 'already staged on npm, waiting for approval'
+      : 'already on npm';
+    console.log(`skip    ${spec} (${reason})`);
+    skipped.push({ name, version, reason });
+    continue;
+  }
   published.push({ name, version, tag });
 }
 
@@ -161,6 +258,19 @@ if (process.env.GITHUB_STEP_SUMMARY) {
       '| --- | --- | --- |',
       ...rows,
       '',
+      ...(skipped.length
+        ? [
+            '## Skipped',
+            '',
+            '| Package | Version | Reason |',
+            '| --- | --- | --- |',
+            ...skipped.map(
+              ({ name, version, reason }) =>
+                `| ${name} | ${version} | ${reason} |`,
+            ),
+            '',
+          ]
+        : []),
     ].join('\n'),
   );
 }
