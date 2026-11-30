@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.1.0 (2026-11-30)
+
+
+### Features
+
+* **analysis:** say when two screenshots come from different systems, and snapshot large pages faster ([#482](https://github.com/pixsame/pixsame/issues/482)) ([3a82887](https://github.com/pixsame/pixsame/commit/3a82887cd8f8bf3fb769b395790e3808f3c16fbf))
+* **cli:** add the `pixsame` command line, with `pixsame baselines --update` to [give old baselines their layout](https://pixsame.com/docs/getting-started/old-baselines) and `pixsame review` to look at failed comparisons and replace baselines ([25b0fb7](https://github.com/pixsame/pixsame/commit/25b0fb76aa433453ba6132ba928c8dc282ad8122))
+* describe moves from a layout snapshot of the page, stored in the baseline PNG. Baselines saved before this have no layout and only get one when replaced: [give old baselines their layout](https://pixsame.com/docs/getting-started/old-baselines) ([25b0fb7](https://github.com/pixsame/pixsame/commit/25b0fb76aa433453ba6132ba928c8dc282ad8122))
+* **playwright:** attach failures in the names Playwright's image viewer groups, and a copyable `npx pixsame review` ([25b0fb7](https://github.com/pixsame/pixsame/commit/25b0fb76aa433453ba6132ba928c8dc282ad8122))
+* say what changed, for coding agents (`pixsame snap`) and on failed comparisons (pins) ([#486](https://github.com/pixsame/pixsame/issues/486)) ([8596a43](https://github.com/pixsame/pixsame/commit/8596a43c512a2cbb9400e8626a1b5461d9df1631))
+* tell once per run, and in the UI, when a baseline has no page layout ([how to fix](https://pixsame.com/docs/getting-started/old-baselines)) ([25b0fb7](https://github.com/pixsame/pixsame/commit/25b0fb76aa433453ba6132ba928c8dc282ad8122))
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependency bump ([#489](https://github.com/pixsame/pixsame/issues/489)) ([c879df3](https://github.com/pixsame/pixsame/commit/c879df3274e1a44d974599efd37dde570cdfb71c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @pixsame/analysis bumped to 0.1.0
