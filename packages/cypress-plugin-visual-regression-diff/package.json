@@ -99,11 +99,11 @@
   "dependencies": {
     "@frsource/base64": "1.0.250",
     "@pixsame/analysis": "workspace:*",
-    "glob": "14.0.4",
+    "glob": "14.0.6",
     "meta-png": "1.0.6",
     "move-file": "4.1.0",
     "pixelmatch": "7.2.0",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "visual-regression-compare": "1.0.0-beta.4",
     "visual-regression-manifest": "1.0.0-beta.2"
   },

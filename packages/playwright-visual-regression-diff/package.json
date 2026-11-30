@@ -44,7 +44,7 @@
     "@pixsame/analysis": "workspace:*",
     "meta-png": "1.0.6",
     "pixelmatch": "7.2.0",
-    "sanitize-filename": "1.6.4",
+    "sanitize-filename": "1.6.5",
     "visual-regression-compare": "1.0.0-beta.4",
     "visual-regression-manifest": "1.0.0-beta.2"
   },
@@ -56,7 +56,7 @@
     "@vitest/coverage-v8": "4.1.12",
     "del-cli": "7.0.0",
     "prettier": "3.9.8",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "tmp-promise": "3.0.3",
     "typescript": "6.0.3",
     "vitest": "4.1.12"
