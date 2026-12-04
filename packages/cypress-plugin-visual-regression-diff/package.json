@@ -72,10 +72,10 @@
     "@types/tmp": "0.2.6",
     "@vitest/coverage-v8": "5.1.2",
     "cpy-cli": "7.0.0",
-    "cypress": "16.1.0",
+    "cypress": "16.5.0",
     "del-cli": "8.0.1",
     "microbundle": "0.15.1",
-    "prettier": "3.9.10",
+    "prettier": "3.10.2",
     "sanitize-filename": "1.6.5",
     "tmp-promise": "3.0.3",
     "typescript": "6.0.3",
@@ -97,7 +97,7 @@
     "Cypress image snapshot"
   ],
   "dependencies": {
-    "@frsource/base64": "1.0.250",
+    "@frsource/base64": "1.1.5",
     "@pixsame/analysis": "workspace:*",
     "glob": "14.0.6",
     "meta-png": "1.0.6",
