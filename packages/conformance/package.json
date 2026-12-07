@@ -19,7 +19,7 @@
     "@pixsame/cypress-plugin-visual-regression-diff": "workspace:*",
     "@pixsame/playwright-visual-regression-diff": "workspace:*",
     "@playwright/test": "1.63.0",
-    "@types/node": "20.19.43",
+    "@types/node": "26.6.11",
     "cypress": "16.1.0",
     "meta-png": "1.0.6",
     "prettier": "3.9.8",

@@ -68,7 +68,7 @@
   },
   "devDependencies": {
     "@frsource/prettier-config": "^1.11.0",
-    "@types/node": "20.19.43",
+    "@types/node": "26.6.11",
     "@types/tmp": "0.2.6",
     "@vitest/coverage-v8": "5.1.2",
     "cpy-cli": "7.0.0",
