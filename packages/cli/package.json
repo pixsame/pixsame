@@ -31,7 +31,7 @@
   "dependencies": {
     "@pixsame/analysis": "workspace:*",
     "pixelmatch": "7.2.0",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.65.2",
     "visual-regression-compare": "1.0.0-beta.4",
     "visual-regression-manifest": "1.0.0-beta.2"
   },
