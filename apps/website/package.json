@@ -35,7 +35,7 @@
     "@frsource/eslint-config": "1.86.7",
     "@frsource/prettier-config": "^1.47.12",
     "@nuxt/eslint": "1.17.0",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "eslint": "10.14.0",
     "prettier": "3.9.10",
     "sirv": "^3.0.2",
