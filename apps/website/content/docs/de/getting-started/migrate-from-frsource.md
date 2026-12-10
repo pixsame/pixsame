@@ -13,8 +13,6 @@ Das Plugin hat als `@frsource/cypress-plugin-visual-regression-diff` angefangen.
 
 ## Was sich wirklich ändert
 
-Das hängt von der Version ab, von der Sie kommen.
-
 ### Von 4.x
 
 Nur der Name. `@pixsame` 1.0.0 ist exakt der Code von `@frsource` 4.3.0, Ihre Baseline-Bilder, Ihre Konfiguration und die `cy.*`-Commands funktionieren also unverändert weiter.
@@ -24,9 +22,9 @@ Nur der Name. `@pixsame` 1.0.0 ist exakt der Code von `@frsource` 4.3.0, Ihre Ba
 Der Name und dazu das Upgrade auf 4.x, das vier Dinge geändert hat:
 
 - Baseline-Dateien heißen `name_#0.png`, 3.x schrieb `name #0.png`. Baselines unter dem alten Namen findet das Plugin nicht und legt ohne Hinweis neue an.
-- Die Option `imagesDir` wurde entfernt. Aus `imagesDir: 'snaps'` wird `imagesPath: '{spec_path}/snaps'` (als Plugin-Option: `pluginVisualRegressionImagesPath`).
+- 4.x hat die Option `imagesDir` entfernt. Aus `imagesDir: 'snaps'` wird `imagesPath: '{spec_path}/snaps'` (als Plugin-Option: `pluginVisualRegressionImagesPath`).
 - 4.x braucht Cypress 13 oder neuer.
-- Ab Cypress 15.10 werden Plugin-Optionen aus `expose` gelesen und nicht mehr aus `env`. Verschieben Sie jeden `pluginVisualRegression*`-Schlüssel aus `env`, `cypress.env.json` und `--env` nach `expose`, sonst ignoriert das Plugin sie. Details stehen im [Migrationsleitfaden](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x).
+- Ab Cypress 15.10 liest das Plugin seine Optionen aus `expose` und nicht mehr aus `env`. Verschieben Sie jeden `pluginVisualRegression*`-Schlüssel aus `env`, `cypress.env.json` und `--env` nach `expose`, sonst ignoriert das Plugin sie. Details stehen im [Migrationsleitfaden](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x).
 
 Der unten beschriebene migrate-Command benennt die Baselines um und listet den Rest auf.
 
