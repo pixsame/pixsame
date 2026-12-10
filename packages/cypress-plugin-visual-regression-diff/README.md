@@ -1,19 +1,36 @@
 > ⚠️ **`@frsource/cypress-plugin-visual-regression-diff` is deprecated.**
 >
 > The plugin has moved to the [pixsame](https://github.com/pixsame) organization and is now published as `@pixsame/cypress-plugin-visual-regression-diff`. The old package will not get new features.
-> Migrating is just a rename, see [below](#migrating-from-the-frsource-package).
+> From 4.x, migrating is a rename. From 3.x or older you also take the 4.0 upgrade. One command does both, see [below](#migrating-from-the-frsource-package).
 
 ## Migrating from the `@frsource` package
 
-Version 1.0.0 of `@pixsame/cypress-plugin-visual-regression-diff` is the code of `@frsource/cypress-plugin-visual-regression-diff` 4.2.1 with no behavior change, so your baseline images, configuration and `cy.*` commands keep working as they are.
+Version 1.0.0 of `@pixsame/cypress-plugin-visual-regression-diff` is the code of the last `@frsource/cypress-plugin-visual-regression-diff` 4.x with no behavior change. If you are on 4.x, your baseline images, configuration and `cy.*` commands keep working as they are.
 
-The quickest way to migration is the built-in command, which renames the dependency in every `package.json` below the current directory, updates imports and type references in your config and support files, and reinstalls with the package manager it finds:
+The quickest way to migrate is the built-in command, which renames the dependency in every `package.json` below the current directory, updates imports and type references in your config and support files, and reinstalls with the package manager it finds:
 
 ```bash
-npx @frsource/cypress-plugin-visual-regression-diff migrate
+npx @frsource/cypress-plugin-visual-regression-diff@latest migrate
 ```
 
+Keep the `@latest`: without it `npx` uses the copy installed in your project, and versions before 4.3 have no `migrate` command.
+
 It lists the files it would change and asks before writing anything. Pass `--dry-run` to only see the list, `--yes` to skip the question (required in CI) and `--no-install` to skip the install step.
+
+### From 3.x or older
+
+Moving from 3.x also means taking the 4.x upgrade, which changed four things:
+
+- 4.0 names baseline files `name_#0.png`, where 3.x wrote `name #0.png`. The command renames every image that 3.x wrote under the old name, wherever it is in the project, along with the `.actual` and `.diff` files next to it. Images the plugin did not write are not touched. If the new name is already taken, it leaves the file alone and lists it.
+- 4.0 removed `imagesDir`. The command lists the places that use it, and you edit those yourself: `imagesDir: 'snaps'` becomes `imagesPath: '{spec_path}/snaps'` (as a plugin option: `pluginVisualRegressionImagesPath`).
+- 4.0 needs Cypress 13 or newer. If the Cypress you have installed, or the range in your `package.json`, is older, the command stops before writing anything.
+- On Cypress 15.10 or newer, 4.1 reads plugin options from `expose`, no longer from `env`. If you upgrade Cypress that far, move every `pluginVisualRegression*` key from `env`, `cypress.env.json` and `--env` to `expose`, or the plugin ignores them. The command lists the lines that set such keys. The [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md) has the details.
+
+Run it with `--dry-run` first to see the renames. After the upgrade, the first passing run writes every baseline again in the 4.x format, so expect all of them to show as modified in git.
+
+If you already renamed the package by hand, you can still run the command: it renames the baselines that 3.x left behind.
+
+The command does not cover what changed before 3.0, so from 2.x or older also read the 3.0.0 notes in the [changelog](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/CHANGELOG.md).
 
 Prefer to do it by hand? Swap the package and replace the name in your imports:
 
