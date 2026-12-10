@@ -789,9 +789,11 @@ For CI or sharable HTML reports, integrate with a reporter such as [`cypress-moc
 
 ## Migrating from `@frsource/cypress-plugin-visual-regression-diff`
 
-This plugin used to be published under the `@frsource` npm scope as `@frsource/cypress-plugin-visual-regression-diff`. It now lives in the [pixsame](https://github.com/pixsame) organization and is published as `@pixsame/cypress-plugin-visual-regression-diff`. If you still have the old `@frsource/...` package installed on 4.x, moving over is just a rename: `@pixsame/cypress-plugin-visual-regression-diff` 1.0.0 is the code of `@frsource/cypress-plugin-visual-regression-diff` 4.3.0 with no behavior change, so your baseline images, configuration and `cy.*` commands keep working as they are. From 3.x or older it is also the upgrade to 4.x, see [below](#from-3x-or-older). New installs don't need any of this, see [Getting started](#getting-started).
+This plugin used to be published as `@frsource/cypress-plugin-visual-regression-diff`. It now lives in the [pixsame](https://github.com/pixsame) organization and is published as `@pixsame/cypress-plugin-visual-regression-diff`. New installs can skip this section and go to [Getting started](#getting-started).
 
-The quickest way to migrate is the built-in command shipped with the `@frsource` package. It renames the dependency in every `package.json` below the current directory, updates imports and type references in your config and support files, and reinstalls with the package manager it finds:
+From 4.x, only the name changes. `@pixsame` 1.0.0 is the code of `@frsource` 4.3.0, so your baseline images, configuration and `cy.*` commands keep working as they are. From 3.x or older, the move also includes the upgrade to 4.x, covered in [From 3.x or older](#from-3x-or-older).
+
+The `@frsource` package ships a command that does the migration. It renames the dependency in every `package.json` below the current directory, updates imports and type references in your config and support files, and reinstalls with the package manager it finds:
 
 ```bash
 npx @frsource/cypress-plugin-visual-regression-diff@latest migrate
@@ -814,7 +816,9 @@ Run it with `--dry-run` first to see the renames. After the upgrade, the first p
 
 If you already renamed the package by hand, you can still run the command: it renames the baselines that 3.x left behind.
 
-Prefer to do it by hand? Swap the package and replace the name in your imports:
+### By hand
+
+Swap the package and replace the name in your imports:
 
 ```bash
 npm uninstall @frsource/cypress-plugin-visual-regression-diff
@@ -828,7 +832,7 @@ npm install --save-dev @pixsame/cypress-plugin-visual-regression-diff
 +import { initPlugin } from '@pixsame/cypress-plugin-visual-regression-diff/plugins';
 ```
 
-If you list the package in `compilerOptions.types` of a `tsconfig.json`, rename it there too.
+If you list the package in `compilerOptions.types` of a `tsconfig.json`, rename it there too. From 3.x or older, make the four changes above by hand as well.
 
 ## Commercial support
 
