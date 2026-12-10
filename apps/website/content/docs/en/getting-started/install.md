@@ -57,4 +57,4 @@ The first run has nothing to compare against, so `matchImage` just saves the scr
 
 ## Coming from `@frsource`?
 
-The package moved from `@frsource` to `@pixsame`. It's a rename, nothing in the code changed. See [Migrate from @frsource](/docs/getting-started/migrate-from-frsource).
+The package moved from `@frsource` to `@pixsame`. From 4.x it's a rename and nothing in the code changed; from 3.x or older it's also the upgrade to 4.x. See [Migrate from @frsource](/docs/getting-started/migrate-from-frsource).
