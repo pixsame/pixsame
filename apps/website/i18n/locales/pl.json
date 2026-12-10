@@ -486,6 +486,11 @@
       "title": "Niech agent sam sprawdza swoją pracę.",
       "body": "Jedno polecenie w projekcie instaluje skill, który uczy tej pętli, oraz hook, który pilnuje, żeby została wykonana.",
       "reference": "Przeczytaj dokumentację polecenia snap"
+    },
+    "home": {
+      "title": "Agent może sam sprawdzić swoje edycje.",
+      "body": "Gdy agent zmieni komponent, pixsame snap mówi tekstem, co zmieniło się na stronie: który element, który styl, z jakiej wartości na jaką. Test nie jest potrzebny, a używany jest Chrome, który już jest zainstalowany.",
+      "cta": "pixsame dla agentów kodujących"
     }
   }
 }

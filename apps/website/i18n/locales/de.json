@@ -486,6 +486,11 @@
       "title": "Lassen Sie Ihren Agenten die eigene Arbeit prüfen.",
       "body": "Ein Befehl in Ihrem Projekt installiert den Skill, der den Ablauf vermittelt, und den Hook, der dafür sorgt, dass er auch stattfindet.",
       "reference": "Zur snap-Referenz"
+    },
+    "home": {
+      "title": "Ihr Agent kann seine Edits selbst prüfen.",
+      "body": "Nachdem ein Agent eine Komponente bearbeitet hat, sagt pixsame snap als Text, was sich auf der Seite geändert hat: welches Element, welcher Style, von welchem Wert auf welchen. Es braucht keinen Test und nutzt das Chrome, das Sie schon haben.",
+      "cta": "pixsame für Coding-Agenten"
     }
   }
 }
