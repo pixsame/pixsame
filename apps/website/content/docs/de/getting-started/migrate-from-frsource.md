@@ -25,7 +25,7 @@ Der Name und dazu das Upgrade auf 4.x, das vier Dinge geändert hat:
 
 - Baseline-Dateien heißen `name_#0.png`, 3.x schrieb `name #0.png`. Baselines unter dem alten Namen findet das Plugin nicht und legt ohne Hinweis neue an.
 - Die Option `imagesDir` wurde entfernt. Aus `imagesDir: 'snaps'` wird `imagesPath: '{spec_path}/snaps'` (als Plugin-Option: `pluginVisualRegressionImagesPath`).
-- Cypress 13 oder neuer ist erforderlich.
+- 4.x braucht Cypress 13 oder neuer.
 - Ab Cypress 15.10 werden Plugin-Optionen aus `expose` gelesen und nicht mehr aus `env`. Verschieben Sie jeden `pluginVisualRegression*`-Schlüssel aus `env`, `cypress.env.json` und `--env` nach `expose`, sonst ignoriert das Plugin sie. Details stehen im [Migrationsleitfaden](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x).
 
 Der unten beschriebene migrate-Command benennt die Baselines um und listet den Rest auf.

@@ -805,7 +805,7 @@ It lists the files it would change and asks before writing anything. Pass `--dry
 
 Moving from 3.x also means taking the 4.x upgrade, which changed four things:
 
-- 4.0 names baseline files `name_#0.png`, where 3.x wrote `name #0.png`. The command renames every image that 3.x wrote under the old name, wherever it is in the project, along with the `.actual` and `.diff` files next to it. Images the plugin did not write are not touched. If the new name is already taken, it leaves the file alone and lists it.
+- 4.0 names baseline files `name_#0.png`, where 3.x wrote `name #0.png`. The command renames every image that 3.x wrote under the old name, wherever it is in the project, along with the `.actual` and `.diff` files next to it. It does not touch images the plugin did not write. If the new name is already taken, it leaves the file alone and lists it.
 - 4.0 removed `imagesDir`. The command lists the places that use it, and you edit those yourself: `imagesDir: 'snaps'` becomes `imagesPath: '{spec_path}/snaps'` (as a plugin option: `pluginVisualRegressionImagesPath`).
 - 4.0 needs Cypress 13 or newer. If the Cypress you have installed, or the range in your `package.json`, is older, the command stops before writing anything.
 - On Cypress 15.10 or newer, 4.1 reads plugin options from `expose`, no longer from `env`. If you upgrade Cypress that far, move every `pluginVisualRegression*` key from `env`, `cypress.env.json` and `--env` to `expose`, or the plugin ignores them. The command lists the lines that set such keys. The [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x) has the details.

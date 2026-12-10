@@ -24,7 +24,7 @@ The name, plus the upgrade to 4.x, which changed four things:
 
 - Baseline files are named `name_#0.png`, where 3.x wrote `name #0.png`. The plugin does not find baselines under the old name and creates new ones without telling you.
 - The `imagesDir` option is gone. `imagesDir: 'snaps'` becomes `imagesPath: '{spec_path}/snaps'` (as a plugin option: `pluginVisualRegressionImagesPath`).
-- Cypress 13 or newer is required.
+- 4.x needs Cypress 13 or newer.
 - On Cypress 15.10 or newer, plugin options are read from `expose`, no longer from `env`. Move every `pluginVisualRegression*` key from `env`, `cypress.env.json` and `--env` to `expose`, or the plugin ignores them. The [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x) has the details.
 
 The migrate command below renames the baselines and lists the rest.
@@ -47,11 +47,7 @@ Before it writes anything it prints the files it's about to touch and waits for 
 | `--yes`        | Skip the question (required in CI)    |
 | `--no-install` | Skip the install step                 |
 
-In a project on 3.x or older the command also does the following:
-
-- It renames every baseline that 3.x wrote, along with the `.actual` and `.diff` files next to it. It leaves alone images the plugin did not write, and a baseline whose new name is already taken.
-- It lists the places that use `imagesDir` and the lines that set `pluginVisualRegression*` keys. You edit those yourself.
-- It stops before writing anything if your Cypress is older than 13.
+In a project on 3.x or older the command does three more things. It renames every baseline that 3.x wrote, along with the `.actual` and `.diff` files next to it, and leaves alone both images the plugin did not write and a baseline whose new name is already taken. It lists the places that use `imagesDir` and the lines that set `pluginVisualRegression*` keys, which you then edit yourself. And if your Cypress is older than 13, it stops before writing anything.
 
 After the upgrade, the first passing run writes every baseline again in the 4.x format, so expect all of them to show as modified in git.
 
