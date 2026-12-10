@@ -58,4 +58,4 @@ Beim ersten Lauf gibt es nichts zum Vergleichen, also speichert `matchImage` den
 
 ## Sie kommen von `@frsource`?
 
-Das Paket ist von `@frsource` zu `@pixsame` umgezogen. Es ist eine Umbenennung, am Code hat sich nichts geändert. Siehe [Migration von @frsource](/docs/getting-started/migrate-from-frsource).
+Das Paket ist von `@frsource` zu `@pixsame` umgezogen. Von 4.x aus ist es nur eine Umbenennung, am Code hat sich nichts geändert; von 3.x oder älter gehört auch das Upgrade auf 4.x dazu. Siehe [Migration von @frsource](/docs/getting-started/migrate-from-frsource).
