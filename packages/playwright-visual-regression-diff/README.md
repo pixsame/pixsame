@@ -97,7 +97,15 @@ use: {
 }
 ```
 
-If you replace the `browser` fixture with one that attaches to a browser running elsewhere (for example with `connectOverCDP`), the manifest still records it as `native`. Give those baselines their own `imagesPath` so they don't mix with ones rendered locally.
+If you replace the `browser` fixture with one that attaches to a browser running elsewhere (for example with `connectOverCDP`), the manifest still records it as `native`. This matters only if you want to tell native (local) runs apart from native (external) ones, and you may not. If you do, give the external baselines their own `imagesPath` in the config that uses that fixture, so they don't mix with ones rendered locally:
+
+```ts
+use: {
+  visualRegression: {
+    imagesPath: '{spec_path}/__image_snapshots__/external-{browser}';
+  }
+}
+```
 
 ## Remote browser in Docker
 
