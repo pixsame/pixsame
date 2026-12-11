@@ -97,6 +97,8 @@ use: {
 }
 ```
 
+If you replace the `browser` fixture with one that attaches to a browser running elsewhere (for example with `connectOverCDP`), the manifest still records it as `native`. This matters only if you want to tell those runs apart from ones rendered by a locally installed browser, and you may not. If you do, give those baselines their own `imagesPath` so the two don't mix.
+
 ## Remote browser in Docker
 
 Chrome hands text rasterisation to the OS, so a macOS screenshot never matches a Linux CI screenshot byte for byte. Playwright can split the runner from the browser, which is the cleanest fix: the tests, your dev server and your editor stay on the host, only the browser runs in a pinned image.
