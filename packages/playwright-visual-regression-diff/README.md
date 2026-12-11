@@ -102,7 +102,7 @@ If you replace the `browser` fixture with one that attaches to a browser running
 ```ts
 use: {
   visualRegression: {
-    imagesPath: '{spec_path}/__image_snapshots__/external-{browser}';
+    imagesPath: '{spec_path}/__image_snapshots__/external-{browser}',
   }
 }
 ```
