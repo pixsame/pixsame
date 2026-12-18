@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 3fe7bc3e2013feea
+source: 20dd9f8a524b27a1
 ---
 
 ## Erste Schritte
@@ -99,14 +99,18 @@ Standardmäßig landet die Datei neben Ihren anderen Cypress-Artefakten unter `<
 ```jsonc
 {
   "reportFormat": "visual-regression-manifest",
-  "specVersion": "1.0.0-beta.1",
+  "specVersion": "1.0.0-beta.3",
   "createdAt": "2026-09-22T10:00:00.000Z",
   "updatedAt": "2026-09-22T10:03:12.481Z",
-  "projectRoot": "/home/runner/work/app/app",
-  "platform": {
-    "osPlatform": "linux",
+  "projectDir": "cypress/screenshots", // wo das Verzeichnis dieser Datei im Repository liegt
+  "host": {
+    // die Maschine, die die Tests ausgeführt hat
+    "os": {
+      "name": "linux",
+      "version": "Ubuntu - 24.04",
+      "release": "6.8.0-1021-azure",
+    },
     "arch": "x64",
-    "osRelease": "6.8.0-1021-azure",
   },
   "ci": {
     "provider": "github",
@@ -127,28 +131,38 @@ Standardmäßig landet die Datei neben Ihren anderen Cypress-Artefakten unter `<
     "buildUrl": "https://github.com/acme/app/actions/runs/1234567890/attempts/1",
     "runAttempt": "1",
     "job": "e2e",
-    "workspace": "/home/runner/work/app/app",
   },
   "tool": {
     "name": "@pixsame/cypress-plugin-visual-regression-diff",
     "version": "1.1.0",
+    // globale pluginVisualRegression*-Optionen, ohne Präfix
+    "config": { "updateImages": "failures-only" },
   }, // was die Datei geschrieben hat
-  "options": { "updateImages": "failures-only" }, // globale pluginVisualRegression*-Optionen, ohne Präfix
   "runner": {
     "name": "cypress",
     "version": "16.1.0",
-    "testingType": "e2e",
-    "mode": "run",
-    "configFile": "cypress.config.ts",
+    "baseUrl": "http://localhost:3000",
+    "configFile": "../../cypress.config.ts",
+    "specs": ["../e2e/home.cy.ts"], // nur im Run-Modus bekannt
+    "extra": {
+      "cypress": {
+        "testingType": "e2e",
+        "mode": "run",
+        "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
+      },
+    },
+  },
+  "target": {
+    // wovon die Screenshots Bilder sind
+    "kind": "browser",
+    "os": { "name": "linux" },
+    "arch": "x64",
     "browser": {
       "name": "chrome",
       "version": "130.0.0.0",
       "family": "chromium",
       "headless": true,
     },
-    "specs": ["cypress/e2e/home.cy.ts"],
-    "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
-    "baseUrl": "http://localhost:3000",
     "viewport": { "width": 1280, "height": 720 },
   },
   "summary": {
@@ -165,31 +179,38 @@ Standardmäßig landet die Datei neben Ihren anderen Cypress-Artefakten unter `<
     {
       "name": "home page renders_#0",
       "test": {
-        "filePath": "cypress/e2e/home.cy.ts",
+        "filePath": "../e2e/home.cy.ts",
         "titlePath": ["home page", "renders"],
         "retry": 0,
       },
       "status": "failed",
-      "comparison": { "diffRatio": 0.0231, "threshold": 0.01 },
+      "comparison": {
+        "diffRatio": 0.0231,
+        "maxDiffRatio": 0.01,
+        "engine": { "name": "pixelmatch" },
+        "options": { "threshold": 0.1 }, // die Einstellungen der Engine (`diffConfig`)
+      },
       "images": {
         "baseline": {
-          "path": "cypress/e2e/__image_snapshots__/home page renders_#0.png",
+          "path": "../e2e/__image_snapshots__/home page renders_#0.png",
           "width": 1280,
           "height": 720,
         },
         "actual": {
-          "path": "cypress/e2e/__image_snapshots__/home page renders_#0.actual.png",
+          "path": "../e2e/__image_snapshots__/home page renders_#0.actual.png",
           "width": 1280,
           "height": 720,
         },
         "diff": {
-          "path": "cypress/e2e/__image_snapshots__/home page renders_#0.diff.png",
+          "path": "../e2e/__image_snapshots__/home page renders_#0.diff.png",
         },
       },
       "baselineWritten": false,
       "recordedAt": "2026-09-22T10:03:12.480Z",
-      "platform": {
-        "osPlatform": "linux",
+      "target": {
+        // nur was vom `target` des Laufs abweicht, plus Browser und Viewport, mit denen der Test lief
+        "kind": "browser",
+        "os": { "name": "linux" },
         "arch": "x64",
         "browser": {
           "name": "chrome",
@@ -197,16 +218,18 @@ Standardmäßig landet die Datei neben Ihren anderen Cypress-Artefakten unter `<
           "family": "chromium",
           "headless": true,
         },
+        "viewport": { "width": 1280, "height": 720 },
       },
-      "viewport": { "width": 1280, "height": 720 },
-      "options": {
-        "imagesPath": "{spec_path}/__image_snapshots__",
-        "maxDiffThreshold": 0.01,
-        "diffConfig": {},
-        "createMissingImages": true,
-        "updateImages": false,
-        "forceDeviceScaleFactor": true,
-        "screenshotConfig": {},
+      "extra": {
+        "pixsame": {
+          "options": {
+            "imagesPath": "{spec_path}/__image_snapshots__",
+            "createMissingImages": true,
+            "updateImages": false,
+            "forceDeviceScaleFactor": true,
+            "screenshotConfig": {},
+          },
+        },
       },
       "renderer": {
         "backend": "native",
@@ -235,29 +258,30 @@ Standardmäßig landet die Datei neben Ihren anderen Cypress-Artefakten unter `<
 
 Felder auf Lauf-Ebene:
 
-| Feld                     | Bedeutung                                                                                                                                                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createdAt`, `updatedAt` | wann der Lauf gestartet ist und wann die Datei zuletzt neu geschrieben wurde (ISO 8601)                                                                                                                                                                                            |
-| `platform`               | `osPlatform` (`linux`, `darwin`, `win32`), `arch`, das Kernel-`osRelease` und im Run-Modus die menschenlesbare `osVersion` der Maschine, die die Tests ausgeführt hat                                                                                                              |
-| `tool`                   | was die Datei geschrieben hat: dieses Plugin und seine Version                                                                                                                                                                                                                     |
-| `ci`                     | wird auf GitHub Actions und GitLab CI aus Umgebungsvariablen erkannt; `{ "provider": null }` auf anderen CI-Systemen (nur `CI` ist gesetzt), `null` außerhalb der CI. Es werden ausschließlich die aufgeführten Schlüssel aus der Umgebung übernommen                              |
-| `options`                | jede `pluginVisualRegression*`-Option aus `expose`/`env`, ohne Präfix, Werte wie konfiguriert (CLI-Werte bleiben Strings)                                                                                                                                                          |
-| `runner`                 | was die Tests ausgeführt hat. `mode` ist `run` oder `open`; `browser` ist der gestartete Browser; `specs` ist nur im Run-Modus bekannt; `configFile` und `specs` sind relativ zu `projectRoot`. Cypress-Cloud-Läufe erhalten zusätzlich `cloud.runUrl`, `group`, `tag`, `parallel` |
-| `summary`                | Anzahl der Einträge pro Status; `needsHuman` ist `failed` + `missingBaseline`, sodass ein Consumer entscheiden kann, ohne die Einträge zu lesen                                                                                                                                    |
+| Feld                     | Bedeutung                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createdAt`, `updatedAt` | wann der Lauf gestartet ist und wann die Datei zuletzt neu geschrieben wurde (ISO 8601)                                                                                                                                                                                                                                                              |
+| `projectDir`             | wo das Verzeichnis der Manifest-Datei im Repository liegt (`/` als Trenner, `""` für die Repository-Wurzel); fehlt außerhalb eines Git-Checkouts                                                                                                                                                                                                     |
+| `host`                   | die Maschine, die die Tests ausgeführt hat: `os.name` (`linux`, `darwin`, `win32`), `os.release` (Kernel) und im Run-Modus die lesbare `os.version`, dazu `arch`                                                                                                                                                                                     |
+| `target`                 | wovon die Screenshots Bilder sind: `kind: "browser"`, Betriebssystem und Architektur, der gestartete `browser` und der konfigurierte `viewport`                                                                                                                                                                                                      |
+| `tool`                   | was die Datei geschrieben hat: dieses Plugin und seine Version; `config` enthält jede `pluginVisualRegression*`-Option aus `expose`/`env`, ohne Präfix, Werte wie konfiguriert (CLI-Werte bleiben Strings)                                                                                                                                           |
+| `ci`                     | wird auf GitHub Actions und GitLab CI aus Umgebungsvariablen erkannt; `{ "provider": null }` auf anderen CI-Systemen (nur `CI` ist gesetzt), `null` außerhalb der CI. Es werden ausschließlich die aufgeführten Schlüssel aus der Umgebung übernommen                                                                                                |
+| `runner`                 | was die Tests ausgeführt hat: Cypress und seine Version, `baseUrl`, `configFile` und (nur im Run-Modus) `specs`, relativ zur Manifest-Datei. Was Cypress-spezifisch ist (`testingType`, `mode` mit `run` oder `open`, `specPattern`, `retries` und bei Cypress-Cloud-Läufen `cloud.runUrl`, `group`, `tag`, `parallel`), steht unter `extra.cypress` |
+| `summary`                | Anzahl der Einträge pro Status; `needsHuman` ist `failed` + `missingBaseline`, sodass ein Consumer entscheiden kann, ohne die Einträge zu lesen                                                                                                                                                                                                      |
 
 Hinweise für Consumer:
 
-- Alle Pfade sind relativ zu `projectRoot` und verwenden `/` als Trenner; sie können aus dem Projekt hinausführen (`../…`), wenn `imagesPath` absolut ist. `projectRoot` ist das Cypress-Projekt, nicht zwingend der Repository-Stamm: `ci.workspace` ist das Checkout-Verzeichnis, `relative(ci.workspace, projectRoot)` ergibt also das Pfadpräfix innerhalb des Repositorys.
+- Alle Pfade sind relativ zum Verzeichnis der Manifest-Datei und verwenden `/` als Trenner, sodass ein Manifest zusammen mit den Dateien verschoben werden kann, auf die es zeigt; für Dateien außerhalb dieses Verzeichnisses beginnen sie mit `../` (am Standardort `../../cypress/e2e/…`, normalisiert zu `../e2e/…`). `projectDir` sagt, wo dieses Verzeichnis im Repository liegt, sodass ein Konsument, der nur das Manifest hat, einen Pfad in einen Repository-Pfad umrechnen kann.
 - `failed` und `missing-baseline` sind die Einträge, die einen Menschen brauchen: Wer `images.actual.path` über `images.baseline.path` kopiert, gibt sie frei.
 - `baselineWritten` gibt an, ob sich der Arbeitsbaum für diesen Screenshot geändert hat, unabhängig vom `status`.
 - Ein Eintrag, dessen Vergleich Unterschiede gefunden hat, enthält `extra.pixsame.analysis` (sofern `analysis` nicht ausgeschaltet ist): ein `label` (`content-change`, `moved`, `moved-and-changed`, `noise-like`, `size-change` oder `cross-os`), eine `description` in einem Satz, die geänderten `regions` mit ihren Rahmen und einen `bundleKey`, der für Einträge mit der gleichen Änderung gleich ist. `bundle()` aus `@pixsame/analysis` gruppiert Einträge danach. Enthält die Baseline einen Layout-Schnappschuss der Seite, listet `layout` die verschobenen Elemente auf (`moves`, in CSS-Pixeln) und benennt, was sich geändert hat (`causes`, z. B. `added div.promo "Free shipping"`), und `facts` enthält jede Änderung einzeln, nach Element und nach dem Stil, der sich geändert hat (`button.checkout "Checkout": border-radius 8px → 4px`), höchstens zwanzig; die ersten zehn stehen unter der Fehlermeldung und werden im Review-Overlay und in `npx pixsame review` als Nummern auf den Bildern angeheftet: Fahre über eine Nummer oder ihre Zeile in der Liste, um das Element umrandet zu sehen. Was keinen Platz auf dem Bild hat, steht unter „Other findings“. Ohne ihn listet `pixels` Verschiebungen auf, die allein aus den Pixeln gefunden wurden, und nur, wenn die Antwort eindeutig ist: Ein Screenshot ohne klare Verschiebung bekommt keine Aussage über Verschiebungen. Stammen die Baseline und der Screenshot von verschiedenen Betriebssystemen und zeigt das Layout nur, was das verursacht (eine andere Schrift, etwas anders sitzender Text), lautet das Label `cross-os`.
-- Jeder Eintrag trägt sein eigenes `platform` und `viewport`, sodass sich Einträge aus einer Matrix von Maschinen auch nach dem Zusammenführen mehrerer Manifeste auseinanderhalten lassen. `options` an einem Eintrag ist die exakte `matchImage`-Eingabe (`imagesPath` behält seine Platzhalter unaufgelöst); `comparison` ist das Ergebnis.
-- `platform` ist, wo der Test gelaufen ist, `renderer` ist, woher die Pixel stammen. Derzeit wird jeder Screenshot von dem Browser aufgenommen, den Cypress steuert, daher ist `renderer.backend` `native` und `renderer.browser` wiederholt `platform.browser.name`. Das Feld existiert, damit sich ein anderer Renderer als der lokale Browser (ein gepinntes Docker-Image, ein gehosteter Renderer) über `rendererVersion` und `imageDigest` identifizieren kann und damit ein Lauf, der auf den lokalen Browser zurückfallen musste, mit `renderer.fallback: true` markiert werden kann. Behandeln Sie Einträge mit unterschiedlichen Renderern als unterschiedliche Baselines.
+- Jeder Eintrag nennt das `target`, für das er aufgenommen wurde (Browser, Betriebssystem, Viewport), sodass sich Einträge aus einer Matrix von Maschinen nach dem Zusammenfügen mehrerer Manifeste unterscheiden lassen; das `target` auf Lauf-Ebene ist der Standard, und die eigenen Schlüssel eines Eintrags ersetzen ihn. `extra.pixsame.options` an einem Eintrag ist die aufgelöste `matchImage`-Eingabe (`imagesPath` behält seine Tokens unaufgelöst); `comparison` ist das Ergebnis, mit dem Limit als `maxDiffRatio` und den Einstellungen der Engine (`diffConfig`) als `options`.
+- `host` ist der Ort, an dem der Test lief, `renderer` der Ort, von dem die Pixel stammen. Heute wird jeder Screenshot von dem Browser aufgenommen, den Cypress steuert, daher ist `renderer.backend` `native` und `renderer.browser` wiederholt `target.browser.name`. Das Feld existiert, damit sich ein anderer Renderer als der lokale Browser (ein fixiertes Docker-Image, ein gehosteter Renderer) über `rendererVersion` und `imageDigest` identifizieren kann und ein Lauf, der auf den lokalen Browser zurückfallen musste, mit `renderer.fallback: true` markiert werden kann. Behandle Einträge mit unterschiedlichen Renderern als unterschiedliche Baselines.
 - `hashes` enthält den sha256 jeder Datei aus `images`, die auf der Festplatte existiert. Nutzen Sie ihn, um das erneute Hochladen unveränderter Baselines zu überspringen, um zu prüfen, ob ein Artefakt zum Manifest passt, oder um zwei Einträge zu erkennen, die identische Pixel erzeugt haben.
 - Zuordnung zu einem Pull Request: Verwenden Sie `ci.repositoryName` und `ci.pullRequest.number`. Bei GitHub-`pull_request`-Events ist `ci.commit` der temporäre Merge-Commit; alles, was auf den PR-Branch pusht, muss daher `ci.pullRequest.headSha` / `headRef` verwenden. Das Workflow-Artefakt finden Sie über `ci.buildId` und `ci.runAttempt`.
-- Einen Lauf reproduzieren: `npx cypress run --<runner.testingType> --browser <runner.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>` plus ein `--expose "pluginVisualRegression<Key>=<value>"` pro Eintrag von `options`. Das Manifest speichert diese Angaben als Einzelteile statt als Befehlszeile; Shell-Quoting und Paketmanager bleiben also Ihnen überlassen.
+- Einen Lauf reproduzieren: `npx cypress run --<runner.extra.cypress.testingType> --browser <target.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>` (die Pfade werden gegen das Verzeichnis des Manifests aufgelöst), plus ein `--expose "pluginVisualRegression<Key>=<value>"` pro Eintrag von `tool.config`. Das Manifest speichert diese als Einzelteile statt als Befehlsstring, sodass Shell-Quoting und Paketmanager deine Wahl bleiben.
 - Die Datei wird nach jedem Vergleich neu geschrieben, sie ist also auch dann vollständig, wenn der Lauf abgebrochen wird. Laufen Specs parallel auf mehreren Maschinen, schreibt jede Maschine ihr eigenes Manifest; `**/visual-regression-manifest{,.*}.json` (`MANIFEST_FILE_GLOB` im Paket) findet sie alle in einem Artefakt, und `readManifestFiles` + `mergeManifests` aus `visual-regression-manifest` machen daraus eine einzige Liste, in der ein späterer CI-Versuch einen früheren überstimmt.
-- Nur der `runner`-Block und die Schlüssel von `options` sind Cypress-spezifisch; den Rest des Formats teilen sich alle anderen Writer. `specVersion` folgt semver, und die Major-Version wird nur bei Breaking Changes am Format erhöht; Consumer ignorieren Schlüssel, die sie nicht kennen. Da die Feldnamen CTRF folgen, verwandelt `toCtrf` aus dem Paket ein Manifest in einen [CTRF](https://ctrf.io)-Report für Tooling, das dieses Format liest.
+- Nur `runner.extra.cypress`, `tool.config` und `extra.pixsame` sind Cypress-spezifisch; der Rest des Formats wird mit jedem anderen Schreiber geteilt. `specVersion` folgt Semver, und seine Major-Version wird nur bei inkompatiblen Änderungen am Format erhöht; Konsumenten ignorieren Schlüssel, die sie nicht kennen. Weil die Feldnamen CTRF folgen, macht `toCtrf` aus dem Paket aus einem Manifest einen [CTRF](https://ctrf.io)-Report für Tools, die dieses Format lesen.
 - Die `Manifest*`-Typen werden der Einfachheit halber aus `@pixsame/cypress-plugin-visual-regression-diff/plugins` re-exportiert; es sind dieselben wie in `visual-regression-manifest`.
 
 Das Manifest ist standardmäßig aktiviert. Um es an einem anderen Ort zu schreiben (Pfade werden relativ zum Projektstamm aufgelöst) oder es abzuschalten, verwenden Sie den Schlüssel `pluginVisualRegressionManifestPath` (`false` deaktiviert es, sonst ändert sich nichts):

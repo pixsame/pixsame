@@ -17,6 +17,6 @@
     "hyparquet": "^1.33.1",
     "pixsame": "workspace:*",
     "playwright-core": "1.65.2",
-    "visual-regression-compare": "1.0.0-beta.4"
+    "visual-regression-compare": "1.0.0-beta.5"
   }
 }
