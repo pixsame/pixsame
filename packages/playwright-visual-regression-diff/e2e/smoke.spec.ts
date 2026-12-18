@@ -170,16 +170,26 @@ test.describe('matchImage', () => {
       reportFormat: 'visual-regression-manifest',
       specVersion: MANIFEST_SPEC_VERSION,
       tool: { name: '@pixsame/playwright-visual-regression-diff' },
-      runner: { name: 'playwright', browser: { name: 'chromium' } },
+      host: { os: { name: process.platform } },
+      runner: { name: 'playwright' },
+      target: { kind: 'browser', browser: { name: 'chromium' } },
     });
     const entry = manifest.entries.find((e) =>
-      e.test.titlePath.join(' ').endsWith('validates against the standard'),
+      e.test?.titlePath.join(' ').endsWith('validates against the standard'),
     );
     expect(entry).toMatchObject({
-      test: { filePath: 'smoke.spec.ts' },
+      // every path is relative to the directory of the manifest file
+      test: {
+        filePath: path
+          .relative(testInfo.project.outputDir, testInfo.file)
+          .split(path.sep)
+          .join('/'),
+      },
       renderer: { browser: 'chromium' },
-      platform: { browser: { name: 'chromium' } },
-      viewport: { width: 640, height: 400 },
+      target: {
+        browser: { name: 'chromium' },
+        viewport: { width: 640, height: 400 },
+      },
     });
     expect(entry?.hashes?.baseline).toMatch(/^[0-9a-f]{64}$/);
   });

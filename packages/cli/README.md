@@ -67,16 +67,16 @@ It finds the manifests below `dir` (default: here), serves the page on `127.0.0.
 
 The page is reachable only from this machine, at an address with a random token that the command prints, and it is gone when you press Ctrl-C.
 
-| Option              | What it does                                                  |
-| ------------------- | ------------------------------------------------------------- |
-| `--no-open`         | Print the address, don't open a browser                       |
-| `--out <file>`      | Write the page as one HTML file instead of serving it         |
-| `--port <n>`        | Serve on this port (default: a free one)                      |
-| `--repo-root <dir>` | The repository the manifests' paths belong to (default: here) |
+| Option              | What it does                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| `--no-open`         | Print the address, don't open a browser                                                |
+| `--out <file>`      | Write the page as one HTML file instead of serving it                                  |
+| `--port <n>`        | Serve on this port (default: a free one)                                               |
+| `--repo-root <dir>` | Apply the manifests' paths to this repository instead (default: next to each manifest) |
 
 `npx pixsame review --out report.html` writes the same page as one file with the images inside it: a report of the failed comparisons to keep or to upload from CI, for a Playwright or a Cypress run alike. It shows the pins and the lists, and has no **Replace baseline** button.
 
-Run it from the repository root. When the manifest's project is outside the directory you run it in, the page says so and asks for `--repo-root`.
+The paths in a manifest are relative to the manifest file, so the page finds the images next to it. For a manifest downloaded from CI, pass `--repo-root` to apply its paths to your checkout.
 
 ## `snap <url>`
 

@@ -16,15 +16,17 @@ export type {
   ManifestBrowser,
   ManifestCi,
   ManifestEntry,
-  ManifestEntryOptions,
+  ManifestEngine,
+  ManifestExtra,
   ManifestHashes,
+  ManifestHost,
   ManifestImage,
-  ManifestPlatform,
   ManifestRenderer,
   ManifestRendererBackend,
   ManifestRunner,
   ManifestStatus,
-  ManifestUpload,
+  ManifestTarget,
+  ManifestTool,
 } from 'visual-regression-manifest';
 
 export const initPlugin = (

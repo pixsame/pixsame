@@ -262,17 +262,19 @@ export const visualRegressionFixtures: Fixtures<
             titlePath: testInfo.titlePath.slice(1),
             retry: testInfo.retry,
           },
-          platform: {
-            osPlatform: process.platform,
+          target: {
+            kind: 'browser',
+            os: { name: process.platform },
             arch: process.arch,
             browser: {
               name: browserName,
               version: browser.version(),
               headless,
             },
+            ...(viewport && { viewport }),
           },
-          viewport,
-          entry: { options: toManifestOptions(cfg), renderer },
+          extra: { pixsame: { options: toManifestOptions(cfg) } },
+          entry: { renderer },
         },
         visualRegressionComparer,
       );

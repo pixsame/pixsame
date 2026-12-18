@@ -25,8 +25,8 @@ import {
   ManifestWriter,
   type ManifestEntry,
   type ManifestEntryInput,
-  type ManifestEntryPlatform,
-  type ManifestViewport,
+  type ManifestExtra,
+  type ManifestTarget,
 } from 'visual-regression-manifest';
 import { FILE_SUFFIX } from './constants';
 import { addPNGMetadata, isImageCurrentVersion } from './image.utils';
@@ -64,10 +64,12 @@ export type CompareInput = {
   name?: string;
   /** The test the screenshot belongs to, recorded on the manifest entry. */
   test?: { filePath: string; titlePath: string[]; retry: number };
-  platform?: ManifestEntryPlatform;
-  viewport?: ManifestViewport;
-  /** Entry fields the comparer cannot know: the resolved `options` and the `renderer`. */
-  entry?: Pick<ManifestEntryInput, 'options' | 'renderer'>;
+  /** What the screenshot shows, where it differs from the run's `target`. */
+  target?: ManifestTarget;
+  /** Entry `extra` the comparer cannot know, e.g. the resolved `matchImage` options under `pixsame.options`. */
+  extra?: ManifestExtra;
+  /** Entry fields the comparer cannot know: the `renderer`. */
+  entry?: Pick<ManifestEntryInput, 'renderer'>;
 };
 
 export type CompareResult = {
@@ -250,8 +252,8 @@ export const compareImages = async (
           diff: diffPath,
         },
         test: cfg.test,
-        platform: cfg.platform,
-        viewport: cfg.viewport,
+        target: cfg.target,
+        extra: cfg.extra,
         entry: cfg.entry,
         options: {
           limits: { maxDiffRatio: cfg.maxDiffThreshold },

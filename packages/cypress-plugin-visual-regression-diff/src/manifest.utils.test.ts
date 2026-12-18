@@ -23,9 +23,10 @@ import type { ImageInfo } from './image.utils';
 import type {
   Manifest,
   ManifestEntry,
-  ManifestEntryOptions,
+  ManifestExtra,
   ManifestRenderer,
   ManifestStatus,
+  ManifestTarget,
 } from './types';
 
 /** What a comparison hands the run's manifest writer; the comparer records exactly this. */
@@ -35,9 +36,8 @@ type ManifestRecordInput = {
   specPath?: string;
   testTitlePath?: string[];
   currentRetryNumber?: number;
-  platform?: ManifestEntry['platform'];
-  viewport?: ManifestEntry['viewport'];
-  options?: ManifestEntryOptions;
+  target?: ManifestTarget;
+  extra?: ManifestExtra;
   renderer?: ManifestRenderer;
   status: ManifestStatus;
   imgDiff: number;
@@ -66,9 +66,8 @@ const recordManifestEntry = (
         baselineWritten: input.baselineWritten,
         actualSize: input.imgNewSize,
         baselineSize: input.imgOldSize,
-        platform: input.platform,
-        viewport: input.viewport,
-        options: input.options,
+        target: input.target,
+        extra: input.extra,
         renderer: input.renderer,
         message: input.message,
       })
@@ -101,19 +100,23 @@ const config = async (
 // run-level data of `cfg`, detached from the machine's environment
 const startRun = (cfg: ManifestConfig) => initManifestRun(cfg, undefined, {});
 
-const platform = {
-  osPlatform: 'linux',
+const target: ManifestTarget = {
+  kind: 'browser',
+  os: { name: 'linux' },
   arch: 'x64',
   browser: { name: 'chrome', version: '130' },
+  viewport: { width: 1280, height: 720 },
 };
-const options: ManifestEntryOptions = {
-  imagesPath: '{spec_path}/__image_snapshots__',
-  maxDiffThreshold: 0.01,
-  diffConfig: {},
-  createMissingImages: true,
-  updateImages: false,
-  forceDeviceScaleFactor: true,
-  screenshotConfig: {},
+const extra: ManifestExtra = {
+  pixsame: {
+    options: {
+      imagesPath: '{spec_path}/__image_snapshots__',
+      createMissingImages: true,
+      updateImages: false,
+      forceDeviceScaleFactor: true,
+      screenshotConfig: {},
+    },
+  },
 };
 
 const readManifest = (cfg: ManifestConfig): Manifest =>
@@ -233,9 +236,8 @@ describe('recordManifestEntry', () => {
         imgDiff: 0.25,
         imgNewSize: { width: 250, height: 181 },
         imgOldSize: { width: 125, height: 125 },
-        platform,
-        viewport: { width: 1280, height: 720 },
-        options,
+        target,
+        extra,
         message: 'differs',
       }),
     );
@@ -243,22 +245,26 @@ describe('recordManifestEntry', () => {
     expect(entry).toEqual({
       name: 'home_#0',
       test: {
-        filePath: 'cypress/e2e/home.cy.ts',
+        // every path is relative to the manifest file (`cypress/screenshots`)
+        filePath: '../e2e/home.cy.ts',
         titlePath: ['home', 'renders'],
         retry: 0,
       },
       status: 'failed',
       comparison: { diffRatio: 0.25, maxDiffRatio: 0.01 },
       images: {
-        baseline: { path: 'shots/home_#0.png', width: 125, height: 125 },
-        actual: { path: 'shots/home_#0.actual.png', width: 250, height: 181 },
-        diff: { path: 'shots/home_#0.diff.png' },
+        baseline: { path: '../../shots/home_#0.png', width: 125, height: 125 },
+        actual: {
+          path: '../../shots/home_#0.actual.png',
+          width: 250,
+          height: 181,
+        },
+        diff: { path: '../../shots/home_#0.diff.png' },
       },
       baselineWritten: false,
       recordedAt: expect.any(String),
-      platform,
-      viewport: { width: 1280, height: 720 },
-      options,
+      target,
+      extra,
       renderer: { backend: 'native', browser: 'chrome', browserVersion: '130' },
       // the baseline does not exist on disk, so it has no hash
       hashes: { actual: fixtureHash, diff: fixtureHash },
@@ -269,22 +275,23 @@ describe('recordManifestEntry', () => {
       specVersion: MANIFEST_SPEC_VERSION,
       createdAt: expect.any(String),
       updatedAt: expect.any(String),
-      projectRoot: cfg.projectRoot,
-      platform: {
-        osPlatform: process.platform,
+      host: {
+        os: { name: process.platform, release: expect.any(String) },
         arch: process.arch,
-        osRelease: expect.any(String),
       },
       ci: null,
-      tool: { name: PLUGIN_NAME, version: pkg.version },
-      options: {},
+      tool: { name: PLUGIN_NAME, version: pkg.version, config: {} },
       runner: {
         name: 'cypress',
         version: '16.1.0',
-        testingType: 'e2e',
-        mode: 'run',
-        configFile: 'cypress.config.ts',
         baseUrl: 'http://localhost:3000',
+        configFile: '../../cypress.config.ts',
+        extra: { cypress: { testingType: 'e2e', mode: 'run' } },
+      },
+      target: {
+        kind: 'browser',
+        os: { name: process.platform },
+        arch: process.arch,
         viewport: { width: 1000, height: 660 },
       },
       summary: {
@@ -308,7 +315,7 @@ describe('recordManifestEntry', () => {
     const entry = recordManifestEntry(cfg, input(cfg, { status: 'created' }));
 
     expect(entry?.images).toEqual({
-      baseline: { path: 'shots/home_#0.png' },
+      baseline: { path: '../../shots/home_#0.png' },
       actual: { path: null },
       diff: { path: null },
     });
@@ -327,16 +334,13 @@ describe('recordManifestEntry', () => {
     };
 
     expect(
-      recordManifestEntry(cfg, input(cfg, { platform, renderer }))?.renderer,
+      recordManifestEntry(cfg, input(cfg, { target, renderer }))?.renderer,
     ).toEqual(renderer);
     expect(
       recordManifestEntry(
         cfg,
         input(cfg, {
-          platform: {
-            osPlatform: 'linux',
-            browser: { name: 'electron', version: '' },
-          },
+          target: { browser: { name: 'electron', version: '' } },
         }),
       )?.renderer,
     ).toEqual({ backend: 'native', browser: 'electron' });
@@ -358,7 +362,7 @@ describe('recordManifestEntry', () => {
     const [entry, ...rest] = getManifestEntries();
     expect(rest).toHaveLength(0);
     expect(entry.status).toBe('failed');
-    expect(entry.images.baseline.path).toBe('shots/home_#0.png');
+    expect(entry.images.baseline.path).toBe('../../shots/home_#0.png');
   });
 
   it('keeps a baseline outside projectRoot resolvable', async () => {
@@ -367,7 +371,8 @@ describe('recordManifestEntry', () => {
 
     const entry = recordManifestEntry(cfg, input(cfg, { imgOld: outside }));
 
-    expect(entry?.images.baseline.path).toBe('../ref.png');
+    // the manifest is two directories below the project root
+    expect(entry?.images.baseline.path).toBe('../../../ref.png');
   });
 
   it('purges entries of earlier attempts of the same test on retry', async () => {
@@ -430,7 +435,7 @@ describe('recordManifestEntry', () => {
 
     expect(
       readManifest(cfg).entries.map((e) => `${e.test.filePath}:${e.name}`),
-    ).toEqual(['a.cy.ts:b_#0', 'z.cy.ts:a_#0']);
+    ).toEqual(['../../a.cy.ts:b_#0', '../../z.cy.ts:a_#0']);
   });
 
   it('is a no-op when disabled', async () => {
@@ -453,9 +458,8 @@ describe('markManifestEntryApproved', () => {
         status: 'failed',
         imgDiff: 0.3,
         imgNewSize: { width: 10, height: 10 },
-        platform,
-        viewport: { width: 1280, height: 720 },
-        options,
+        target,
+        extra,
       }),
     );
     // approveImageTask moved the `.actual.png` over the baseline by now
@@ -469,21 +473,20 @@ describe('markManifestEntryApproved', () => {
     expect(entry).toMatchObject({
       name: 'home_#0',
       test: {
-        filePath: 'cypress/e2e/home.cy.ts',
+        filePath: '../e2e/home.cy.ts',
         titlePath: ['home', 'renders'],
       },
       status: 'approved',
       comparison: { diffRatio: 0.3, maxDiffRatio: 0.01 },
       images: {
-        baseline: { path: 'shots/home_#0.png' },
+        baseline: { path: '../../shots/home_#0.png' },
         actual: { path: null, width: 10, height: 10 },
         diff: { path: null },
       },
       baselineWritten: true,
       recordedAt: expect.any(String),
-      platform,
-      viewport: { width: 1280, height: 720 },
-      options,
+      target,
+      extra,
       renderer: { backend: 'native', browser: 'chrome', browserVersion: '130' },
       hashes: { baseline: fixtureHash },
     });
@@ -500,19 +503,21 @@ describe('markManifestEntryApproved', () => {
 
     expect(entry).toEqual({
       name: 'fresh_#0',
-      test: { filePath: 'cypress/e2e/fresh.cy.ts', titlePath: [], retry: 0 },
+      test: {
+        filePath: '../e2e/fresh.cy.ts',
+        titlePath: [],
+      },
       status: 'approved',
       comparison: { diffRatio: 0 },
       images: {
-        baseline: { path: 'shots/fresh_#0.png' },
+        baseline: { path: '../../shots/fresh_#0.png' },
         actual: { path: null },
         diff: { path: null },
       },
       baselineWritten: true,
       recordedAt: expect.any(String),
-      platform: undefined,
-      viewport: undefined,
-      options: undefined,
+      target: undefined,
+      extra: undefined,
       renderer: undefined,
       hashes: {},
       message: 'Baseline image was replaced with the approved screenshot.',
@@ -634,11 +639,15 @@ describe('run-level data', () => {
 
     expect(readManifest(cfg)).toMatchObject({
       ci: { provider: 'github', repositoryName: 'o/r' },
-      options: { updateImages: true },
+      tool: { config: { updateImages: true } },
       runner: {
-        mode: 'open',
-        specPattern: 'cypress/e2e/**/*.cy.ts',
-        retries: { runMode: 2, openMode: 0 },
+        extra: {
+          cypress: {
+            mode: 'open',
+            specPattern: 'cypress/e2e/**/*.cy.ts',
+            retries: { runMode: 2, openMode: 0 },
+          },
+        },
       },
     });
     expect(readManifest(cfg).runner).not.toHaveProperty('specs');
@@ -649,13 +658,13 @@ describe('run-level data', () => {
       isTextTerminal: undefined,
       isInteractive: false,
     });
-    expect(startRun(cfg).runner.mode).toBe('run');
+    expect(startRun(cfg).runner?.extra?.cypress.mode).toBe('run');
     expect(
       initManifestRun(
         { ...cfg, isTextTerminal: undefined, isInteractive: undefined },
         undefined,
         {},
-      ).runner.mode,
+      ).runner?.extra?.cypress.mode,
     ).toBe('open');
   });
 
@@ -694,28 +703,35 @@ describe('run-level data', () => {
 
     const manifest = readManifest(cfg);
     expect(manifest.createdAt > first.createdAt).toBe(true);
-    expect(manifest.platform.osVersion).toBe('Ubuntu - 24.04');
-    expect(manifest.runner).toEqual({
-      name: 'cypress',
-      version: '16.2.0',
-      testingType: 'e2e',
-      mode: 'run',
-      configFile: 'cypress.config.ts',
+    expect(manifest.host?.os.version).toBe('Ubuntu - 24.04');
+    expect(manifest.target).toMatchObject({
+      kind: 'browser',
       browser: {
         name: 'chrome',
         version: '130.0',
         family: 'chromium',
         headless: true,
       },
-      specs: ['cypress/e2e/a.cy.ts', 'cypress/e2e/b.cy.ts'],
-      specPattern: 'from-details',
-      baseUrl: 'http://localhost:3000',
       viewport: { width: 1000, height: 660 },
-      cloud: {
-        runUrl: 'https://cloud.cypress.io/runs/1',
-        group: 'g',
-        tag: 't',
-        parallel: true,
+    });
+    expect(manifest.runner).toEqual({
+      name: 'cypress',
+      version: '16.2.0',
+      baseUrl: 'http://localhost:3000',
+      configFile: '../../cypress.config.ts',
+      specs: ['../e2e/a.cy.ts', '../e2e/b.cy.ts'],
+      extra: {
+        cypress: {
+          testingType: 'e2e',
+          mode: 'run',
+          specPattern: 'from-details',
+          cloud: {
+            runUrl: 'https://cloud.cypress.io/runs/1',
+            group: 'g',
+            tag: 't',
+            parallel: true,
+          },
+        },
       },
     });
   });
@@ -725,7 +741,7 @@ describe('run-level data', () => {
     resetManifest({}, undefined, {});
     // simulate a process where only the entry gets recorded
     recordManifestEntry(cfg, input(cfg));
-    expect(readManifest(cfg).runner.name).toBe('cypress');
+    expect(readManifest(cfg).runner?.name).toBe('cypress');
   });
 });
 
@@ -739,7 +755,7 @@ describe('setManifestBrowser', () => {
     expect(existsSync(manifestPath)).toBe(false);
 
     recordManifestEntry(cfg, input(cfg));
-    expect(readManifest(cfg).runner.browser).toEqual({
+    expect(readManifest(cfg).target?.browser).toEqual({
       name: 'electron',
       version: '130',
     });
@@ -750,7 +766,7 @@ describe('setManifestBrowser', () => {
       family: 'firefox',
       isHeadless: false,
     });
-    expect(readManifest(cfg).runner.browser).toEqual({
+    expect(readManifest(cfg).target?.browser).toEqual({
       name: 'firefox',
       version: '131',
       family: 'firefox',

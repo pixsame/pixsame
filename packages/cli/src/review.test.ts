@@ -37,7 +37,7 @@ const project = async ({
   await writeFile(path.join(dir, 'shots', 'home_#0.png'), baselineBytes);
   await writeFile(path.join(dir, 'shots', 'home_#0.actual.png'), actualBytes);
   await writeFile(path.join(dir, 'shots', 'home_#0.diff.png'), png());
-  const manifest = JSON.parse(template.replace('__PROJECT_ROOT__', dir));
+  const manifest = JSON.parse(template);
   Object.assign(manifest.entries[0].extra.pixsame.analysis, analysis);
   if (hashes)
     manifest.entries[0].hashes = {
@@ -51,7 +51,7 @@ const project = async ({
 };
 
 const start = async () => {
-  review = await startReview({ roots: [dir], repoRoot: dir });
+  review = await startReview({ roots: [dir] });
   return review;
 };
 const get = (url: string, init?: RequestInit) => fetch(url, init);

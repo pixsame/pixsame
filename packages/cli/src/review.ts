@@ -53,8 +53,13 @@ type Source = {
 const NEEDS_LOOK = new Set(['failed', 'missing-baseline', 'approved']);
 const IGNORED_DIRS = ['node_modules', '.git', '.next', 'dist'];
 
-/** Every manifest entry that failed (or was approved from this page) below `roots`. */
-export const loadItems = (roots: string[]): Source[] => {
+/**
+ * Every manifest entry that failed (or was approved from this page) below
+ * `roots`. The paths of a manifest are relative to the directory of its file;
+ * `repoRoot` applies them to another checkout instead (a manifest downloaded
+ * from CI).
+ */
+export const loadItems = (roots: string[], repoRoot?: string): Source[] => {
   const sources: Source[] = [];
   const files = [
     ...new Set(
@@ -65,12 +70,13 @@ export const loadItems = (roots: string[]): Source[] => {
   ];
   for (const manifestFile of files) {
     const manifest = readManifestFile(manifestFile);
+    const base = repoRoot ?? path.dirname(path.resolve(manifestFile));
     for (const entry of manifest.entries) {
       if (!NEEDS_LOOK.has(entry.status)) continue;
       const files: Source['files'] = {};
       for (const kind of ['baseline', 'actual', 'diff'] as const) {
         const rel = entry.images[kind]?.path;
-        if (rel) files[kind] = path.resolve(manifest.projectRoot ?? '.', rel);
+        if (rel) files[kind] = path.resolve(base, rel);
       }
       const analysis = (
         entry.extra as
@@ -167,13 +173,16 @@ export type Review = {
 export const startReview = async ({
   roots,
   port = 0,
-  repoRoot = process.cwd(),
+  repoRoot,
 }: {
   roots: string[];
   port?: number;
   repoRoot?: string;
 }): Promise<Review> => {
-  const sources = loadItems(roots.map((root) => path.resolve(root)));
+  const sources = loadItems(
+    roots.map((root) => path.resolve(root)),
+    repoRoot,
+  );
   const token = randomBytes(16).toString('hex');
   const base = `/${token}`;
 

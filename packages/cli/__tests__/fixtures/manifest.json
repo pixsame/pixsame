@@ -1,44 +1,57 @@
 {
   "reportFormat": "visual-regression-manifest",
-  "specVersion": "1.0.0-beta.1",
+  "specVersion": "1.0.0-beta.3",
   "createdAt": "2026-11-17T01:20:44.722Z",
   "updatedAt": "2026-11-17T01:20:44.959Z",
-  "projectRoot": "__PROJECT_ROOT__",
-  "platform": {
-    "osPlatform": "darwin",
-    "arch": "arm64",
-    "osRelease": "24.6.0",
-    "osVersion": "Darwin Kernel Version 24.6.0: Sun Aug 23 20:37:17 PDT 2026; root:xnu-11417.140.69.712.69~1/RELEASE_ARM64_T6020"
+  "projectDir": "packages/playwright-visual-regression-diff",
+  "host": {
+    "os": {
+      "name": "darwin",
+      "version": "Darwin Kernel Version 24.6.0: Sun Aug 23 20:37:17 PDT 2026; root:xnu-11417.140.69.712.69~1/RELEASE_ARM64_T6020",
+      "release": "24.6.0"
+    },
+    "arch": "arm64"
   },
   "ci": null,
   "tool": {
     "name": "@pixsame/playwright-visual-regression-diff",
-    "version": "0.0.0"
-  },
-  "options": {
-    "maxDiffThreshold": 0.001
+    "version": "0.0.0",
+    "config": {
+      "maxDiffThreshold": 0.001
+    }
   },
   "runner": {
     "name": "playwright",
     "version": "1.63.0",
-    "mode": "run",
+    "baseUrl": null,
     "configFile": "playwright.config.ts",
+    "extra": {
+      "playwright": {
+        "mode": "run",
+        "retries": 0,
+        "testDir": ".",
+        "outputDir": "test-results",
+        "workers": 5,
+        "parallelIndex": 0,
+        "workerIndex": 0
+      }
+    }
+  },
+  "target": {
+    "kind": "browser",
+    "os": {
+      "name": "darwin"
+    },
+    "arch": "arm64",
     "browser": {
       "name": "chromium",
       "version": "153.0.8010.12",
       "headless": true
     },
-    "baseUrl": null,
     "viewport": {
       "width": 640,
       "height": 400
-    },
-    "retries": 0,
-    "testDir": ".",
-    "outputDir": "test-results",
-    "workers": 5,
-    "parallelIndex": 0,
-    "workerIndex": 0
+    }
   },
   "summary": {
     "entries": 1,
@@ -63,7 +76,12 @@
         "diffRatio": 0.127328125,
         "maxDiffRatio": 0.001,
         "colorThreshold": 0.1,
-        "colorMetric": "yiq"
+        "colorMetric": "yiq",
+        "engine": {
+          "name": "pixelmatch",
+          "version": "8.0.0"
+        },
+        "options": {}
       },
       "images": {
         "baseline": {
@@ -79,13 +97,20 @@
       "baselineWritten": false,
       "recordedAt": "2026-11-17T01:20:44.934Z",
       "duration": 99,
-      "platform": {
-        "osPlatform": "darwin",
+      "target": {
+        "kind": "browser",
+        "os": {
+          "name": "darwin"
+        },
         "arch": "arm64",
         "browser": {
           "name": "chromium",
           "version": "153.0.8010.12",
           "headless": true
+        },
+        "viewport": {
+          "width": 640,
+          "height": 400
         }
       },
       "extra": {
@@ -109,10 +134,18 @@
               "unexplained": []
             },
             "bundleKey": "moved-changed:0,40:added div.promo \"Free shipping\""
+          },
+          "options": {
+            "imagesPath": "{spec_path}/__image_snapshots__",
+            "title": "demo",
+            "createMissingImages": true,
+            "updateImages": false,
+            "forceDeviceScaleFactor": false,
+            "matchAgainstPath": "e2e/__image_snapshots__/demo_#0.png",
+            "screenshotConfig": {}
           }
         },
         "visualRegressionCompare": {
-          "engine": "pixelmatch",
           "diffPixels": 32596,
           "reason": {
             "code": "above-limit",
@@ -129,21 +162,6 @@
             }
           }
         }
-      },
-      "viewport": {
-        "width": 640,
-        "height": 400
-      },
-      "options": {
-        "imagesPath": "{spec_path}/__image_snapshots__",
-        "title": "demo",
-        "maxDiffRatio": 0.001,
-        "diffConfig": {},
-        "createMissingImages": true,
-        "updateImages": false,
-        "forceDeviceScaleFactor": false,
-        "matchAgainstPath": "/Users/jakubfreisler/Projects/Web/cypress-plugin-visual-regression-diff/packages/playwright-visual-regression-diff/e2e/__image_snapshots__/demo_#0.png",
-        "screenshotConfig": {}
       },
       "renderer": {
         "backend": "native",
