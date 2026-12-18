@@ -87,7 +87,7 @@ The number appended to snapshot filenames on retried attempts is now separated b
 |---|---|
 | `test name #0.png` | `test name_#0.png` |
 
-**Migration:** regenerate your baseline snapshots, or batch-rename existing files:
+**Migration:** run `npx @frsource/cypress-plugin-visual-regression-diff@latest migrate`, which renames the baselines for you. You can also regenerate your baseline snapshots, or batch-rename existing files:
 
 ```bash
 # Example rename (macOS/Linux)
@@ -100,9 +100,11 @@ done
 
 The `imagesDir` option was deprecated in v3 and has been fully removed. Use `imagesPath` instead.
 
+`imagesDir` was resolved next to each spec file, so keep the same location by prefixing the value with `{spec_path}/`:
+
 ```diff
-- pluginVisualRegressionImagesDir: 'cypress/__image_snapshots__'
-+ pluginVisualRegressionImagesPath: 'cypress/__image_snapshots__'
+- pluginVisualRegressionImagesDir: 'snaps'
++ pluginVisualRegressionImagesPath: '{spec_path}/snaps'
 ```
 
 For migration, look to the end of release note.

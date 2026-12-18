@@ -125,6 +125,32 @@ const runsIn = [
       </ol>
     </section>
 
+    <section class="px-container pb-8 md:pb-20" aria-labelledby="agents-title">
+      <div
+        class="px-glass grid grid-cols-1 items-center gap-6 !rounded-lg p-6 md:p-8 lg:grid-cols-12"
+      >
+        <div class="min-w-0 lg:col-span-8">
+          <p class="px-eyebrow">{{ t('agents.eyebrow') }}</p>
+          <h2
+            id="agents-title"
+            class="mt-3 text-[clamp(1.5rem,2.8vw,1.8rem)] leading-[1.16]"
+          >
+            {{ t('agents.home.title') }}
+          </h2>
+          <p
+            class="mt-3 max-w-[66ch] text-sm leading-relaxed text-muted md:text-base"
+          >
+            {{ t('agents.home.body') }}
+          </p>
+        </div>
+        <p class="lg:col-span-4 lg:text-right">
+          <PxButton variant="ghost" :to="localePath('/agents')"
+            >{{ t('agents.home.cta') }} →</PxButton
+          >
+        </p>
+      </div>
+    </section>
+
     <section class="px-container pb-24" aria-labelledby="pricing-title">
       <div class="grid items-end gap-8 lg:grid-cols-12">
         <div class="lg:col-span-4">

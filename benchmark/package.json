@@ -16,7 +16,7 @@
     "@pixsame/analysis": "workspace:*",
     "hyparquet": "^1.33.1",
     "pixsame": "workspace:*",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.65.2",
     "visual-regression-compare": "1.0.0-beta.4"
   }
 }

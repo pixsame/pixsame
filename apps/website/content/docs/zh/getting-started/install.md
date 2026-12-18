@@ -58,4 +58,4 @@ cy.matchImage();
 
 ## 正在使用 `@frsource`？
 
-该包从 `@frsource` 搬到了 `@pixsame`。只是改了名字，代码没有任何变化。请参阅[从 @frsource 迁移](/docs/getting-started/migrate-from-frsource)。
+该包从 `@frsource` 搬到了 `@pixsame`。从 4.x 迁移只是改了名字，代码没有任何变化；从 3.x 或更早版本迁移还包括升级到 4.x。请参阅[从 @frsource 迁移](/docs/getting-started/migrate-from-frsource)。

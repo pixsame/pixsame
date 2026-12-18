@@ -58,4 +58,4 @@ Przy pierwszym uruchomieniu nie ma z czym porównywać, więc `matchImage` po pr
 
 ## Przechodzisz z `@frsource`?
 
-Pakiet przeniósł się z `@frsource` do `@pixsame`. To zmiana nazwy, w kodzie nic się nie zmieniło. Zobacz [Migracja z @frsource](/docs/getting-started/migrate-from-frsource).
+Pakiet przeniósł się z `@frsource` do `@pixsame`. Z 4.x to tylko zmiana nazwy, w kodzie nic się nie zmieniło; z 3.x lub starszej to także aktualizacja do 4.x. Zobacz [Migracja z @frsource](/docs/getting-started/migrate-from-frsource).

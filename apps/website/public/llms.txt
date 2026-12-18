@@ -11,6 +11,13 @@
 - [Cypress plugin](https://pixsame.com/products/cypress-plugin): overview and changelog
 - [Manifest](https://visual-regression.dev/manifest): the runner-agnostic run manifest, specified on visual-regression.dev (`visual-regression-manifest` on npm); pixsame summary: https://pixsame.com/docs/reference/manifest
 
+## For coding agents
+
+- [pixsame for coding agents](https://pixsame.com/agents): `pixsame snap` says what an edit changed on a page, as text, without a test
+- [`snap` reference](https://github.com/pixsame/pixsame/blob/main/packages/cli/README.md#snap-url): options, output and exit codes
+- [`pixsame-verify` skill](https://github.com/pixsame/pixsame/tree/main/skills/pixsame-verify): the loop for an agent: capture, edit, capture with `--only`
+- [Benchmark](https://github.com/pixsame/pixsame/blob/main/benchmark/README.md): changes found from screenshots, accessibility snapshots and `snap` output, with pages, harness and raw answers
+
 ## Product
 
 - [Products](https://pixsame.com/products): what pixsame does

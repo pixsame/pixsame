@@ -486,6 +486,11 @@
       "title": "Let your agent check its own work.",
       "body": "One command in your project installs the skill that teaches the loop and the hook that makes sure it happens.",
       "reference": "Read the snap reference"
+    },
+    "home": {
+      "title": "Your agent can check its own edits.",
+      "body": "After an agent edits a component, pixsame snap says what changed on the page, as text: which element, which style, from what to what. It needs no test and uses the Chrome you already have.",
+      "cta": "pixsame for coding agents"
     }
   }
 }

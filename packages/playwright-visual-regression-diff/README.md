@@ -97,6 +97,16 @@ use: {
 }
 ```
 
+If you replace the `browser` fixture with one that attaches to a browser running elsewhere (for example with `connectOverCDP`), the manifest still records it as `native`. This matters only if you want to tell native (local) runs apart from native (external) ones. If you do, give the external baselines their own `imagesPath` in the config that uses that fixture, so they don't mix with ones rendered locally:
+
+```ts
+use: {
+  visualRegression: {
+    imagesPath: '{spec_path}/__image_snapshots__/external-{browser}',
+  }
+}
+```
+
 ## Remote browser in Docker
 
 Chrome hands text rasterisation to the OS, so a macOS screenshot never matches a Linux CI screenshot byte for byte. Playwright can split the runner from the browser, which is the cleanest fix: the tests, your dev server and your editor stay on the host, only the browser runs in a pinned image.
