@@ -4,9 +4,9 @@ import type { FullConfig, FullProject } from '@playwright/test';
 import {
   ManifestWriter,
   getManifestFileName,
-  type ManifestEntryOptions,
   type ManifestRenderer,
   type ManifestRunner,
+  type ManifestTarget,
 } from 'visual-regression-manifest';
 import { toPosix } from './fs.utils';
 import { readRemoteInfo } from './remote';
@@ -75,8 +75,9 @@ export const playwrightVersion = () =>
 /** This package's own version, for the manifest's `tool` block. */
 export const packageVersion = () => versionOf('../package.json');
 
-const relativeToRoot = (rootDir: string, p: string | undefined) =>
-  p ? toPosix(path.relative(rootDir, p)) || '.' : undefined;
+/** `p` relative to `dir`, `/` separators (`.` for `dir` itself); `undefined` for no path. */
+const relativeTo = (dir: string, p: string | undefined) =>
+  p ? toPosix(path.relative(dir, p)) || '.' : undefined;
 
 /**
  * Where the pixels came from: the remote Docker browser started by
@@ -115,13 +116,16 @@ export type ResolvedMatchImageOptions = {
   screenshotConfig: object;
 };
 
+/**
+ * What an entry records of the resolved options, under `extra.pixsame.options`;
+ * the limit and pixelmatch's `diffConfig` are recorded by the comparison itself
+ * (`comparison.maxDiffRatio` and `comparison.options`).
+ */
 export const toManifestOptions = (
   cfg: ResolvedMatchImageOptions,
-): ManifestEntryOptions => ({
+): Record<string, unknown> => ({
   imagesPath: cfg.imagesPath,
   ...(cfg.title !== undefined && { title: cfg.title }),
-  maxDiffRatio: cfg.maxDiffThreshold,
-  diffConfig: cfg.diffConfig as Record<string, unknown>,
   createMissingImages: cfg.createMissingImages,
   updateImages: cfg.updateImages,
   // Playwright screenshots come at the context's deviceScaleFactor (1 by default); nothing is rescaled
@@ -152,40 +156,67 @@ export type ManifestWorkerInput = {
   env?: NodeJS.ProcessEnv;
 };
 
-/** The `runner` block: Playwright's identity and the parts of the config that reproduce the run. */
-export const runnerFor = ({
-  config,
-  project,
-  parallelIndex,
-  workerIndex,
-  browser,
-}: ManifestWorkerInput): ManifestRunner => ({
+/**
+ * The `runner` block: Playwright's identity and the parts of the config that
+ * reproduce the run. Paths are relative to `manifestDir`, the directory of the
+ * manifest file.
+ */
+export const runnerFor = (
+  { config, project, parallelIndex, workerIndex }: ManifestWorkerInput,
+  manifestDir: string,
+): ManifestRunner => ({
   name: 'playwright',
   version: playwrightVersion(),
-  mode: 'run',
-  configFile: relativeToRoot(config.rootDir, config.configFile),
-  browser,
   baseUrl: project.use.baseURL ?? null,
-  viewport: project.use.viewport ?? undefined,
-  retries: project.retries,
-  project: project.name || undefined,
-  testDir: relativeToRoot(config.rootDir, project.testDir),
-  outputDir: relativeToRoot(config.rootDir, project.outputDir),
-  workers: config.workers,
-  shard: config.shard ?? undefined,
-  parallelIndex,
-  workerIndex,
+  configFile: relativeTo(manifestDir, config.configFile),
+  extra: {
+    playwright: {
+      mode: 'run',
+      retries: project.retries,
+      project: project.name || undefined,
+      testDir: relativeTo(manifestDir, project.testDir),
+      outputDir: relativeTo(manifestDir, project.outputDir),
+      workers: config.workers,
+      shard: config.shard ?? undefined,
+      parallelIndex,
+      workerIndex,
+    },
+  },
 });
 
-/** A `ManifestWriter` for one worker, with Playwright's `rootDir` as the project root. */
+/** What the worker's screenshots show: a page in the browser Playwright drives, on this machine. */
+export const targetFor = ({
+  project,
+  browser,
+}: Pick<ManifestWorkerInput, 'project' | 'browser'>): ManifestTarget => ({
+  kind: 'browser',
+  os: { name: process.platform },
+  arch: process.arch,
+  browser: {
+    name: browser.name,
+    version: browser.version,
+    headless: browser.headless,
+  },
+  ...(project.use.viewport && { viewport: project.use.viewport }),
+});
+
+/**
+ * A `ManifestWriter` for one worker. Playwright's `rootDir` is what relative
+ * file inputs resolve against; the manifest's own paths are relative to the
+ * directory of the manifest file.
+ */
 export const createManifestWriter = (
   manifestPath: string,
   input: ManifestWorkerInput,
 ) =>
   new ManifestWriter(manifestPath, {
     projectRoot: input.config.rootDir,
-    tool: { name: PACKAGE_NAME, version: packageVersion() },
-    options: input.options,
-    runner: runnerFor(input),
+    tool: {
+      name: PACKAGE_NAME,
+      version: packageVersion(),
+      config: input.options,
+    },
+    runner: runnerFor(input, path.dirname(path.resolve(manifestPath))),
+    target: targetFor(input),
     ...(input.env && { env: input.env }),
   });

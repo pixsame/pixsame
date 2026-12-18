@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 3fe7bc3e2013feea
+source: 20dd9f8a524b27a1
 ---
 
 ## 快速开始
@@ -99,14 +99,18 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
 ```jsonc
 {
   "reportFormat": "visual-regression-manifest",
-  "specVersion": "1.0.0-beta.1",
+  "specVersion": "1.0.0-beta.3",
   "createdAt": "2026-09-22T10:00:00.000Z",
   "updatedAt": "2026-09-22T10:03:12.481Z",
-  "projectRoot": "/home/runner/work/app/app",
-  "platform": {
-    "osPlatform": "linux",
+  "projectDir": "cypress/screenshots", // 该文件所在目录在仓库中的位置
+  "host": {
+    // 运行测试的机器
+    "os": {
+      "name": "linux",
+      "version": "Ubuntu - 24.04",
+      "release": "6.8.0-1021-azure",
+    },
     "arch": "x64",
-    "osRelease": "6.8.0-1021-azure",
   },
   "ci": {
     "provider": "github",
@@ -127,28 +131,38 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
     "buildUrl": "https://github.com/acme/app/actions/runs/1234567890/attempts/1",
     "runAttempt": "1",
     "job": "e2e",
-    "workspace": "/home/runner/work/app/app",
   },
   "tool": {
     "name": "@pixsame/cypress-plugin-visual-regression-diff",
     "version": "1.1.0",
+    // 全局 pluginVisualRegression* 选项，已去掉前缀
+    "config": { "updateImages": "failures-only" },
   }, // 写入该文件的工具
-  "options": { "updateImages": "failures-only" }, // 全局 pluginVisualRegression* 选项，已去掉前缀
   "runner": {
     "name": "cypress",
     "version": "16.1.0",
-    "testingType": "e2e",
-    "mode": "run",
-    "configFile": "cypress.config.ts",
+    "baseUrl": "http://localhost:3000",
+    "configFile": "../../cypress.config.ts",
+    "specs": ["../e2e/home.cy.ts"], // 仅在 run 模式下可知
+    "extra": {
+      "cypress": {
+        "testingType": "e2e",
+        "mode": "run",
+        "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
+      },
+    },
+  },
+  "target": {
+    // 截图所拍摄的对象
+    "kind": "browser",
+    "os": { "name": "linux" },
+    "arch": "x64",
     "browser": {
       "name": "chrome",
       "version": "130.0.0.0",
       "family": "chromium",
       "headless": true,
     },
-    "specs": ["cypress/e2e/home.cy.ts"],
-    "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
-    "baseUrl": "http://localhost:3000",
     "viewport": { "width": 1280, "height": 720 },
   },
   "summary": {
@@ -165,31 +179,38 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
     {
       "name": "home page renders_#0",
       "test": {
-        "filePath": "cypress/e2e/home.cy.ts",
+        "filePath": "../e2e/home.cy.ts",
         "titlePath": ["home page", "renders"],
         "retry": 0,
       },
       "status": "failed",
-      "comparison": { "diffRatio": 0.0231, "threshold": 0.01 },
+      "comparison": {
+        "diffRatio": 0.0231,
+        "maxDiffRatio": 0.01,
+        "engine": { "name": "pixelmatch" },
+        "options": { "threshold": 0.1 }, // 引擎的设置（`diffConfig`）
+      },
       "images": {
         "baseline": {
-          "path": "cypress/e2e/__image_snapshots__/home page renders_#0.png",
+          "path": "../e2e/__image_snapshots__/home page renders_#0.png",
           "width": 1280,
           "height": 720,
         },
         "actual": {
-          "path": "cypress/e2e/__image_snapshots__/home page renders_#0.actual.png",
+          "path": "../e2e/__image_snapshots__/home page renders_#0.actual.png",
           "width": 1280,
           "height": 720,
         },
         "diff": {
-          "path": "cypress/e2e/__image_snapshots__/home page renders_#0.diff.png",
+          "path": "../e2e/__image_snapshots__/home page renders_#0.diff.png",
         },
       },
       "baselineWritten": false,
       "recordedAt": "2026-09-22T10:03:12.480Z",
-      "platform": {
-        "osPlatform": "linux",
+      "target": {
+        // 仅包含与本次运行的 `target` 不同的部分，外加测试所用的浏览器和视口
+        "kind": "browser",
+        "os": { "name": "linux" },
         "arch": "x64",
         "browser": {
           "name": "chrome",
@@ -197,16 +218,18 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
           "family": "chromium",
           "headless": true,
         },
+        "viewport": { "width": 1280, "height": 720 },
       },
-      "viewport": { "width": 1280, "height": 720 },
-      "options": {
-        "imagesPath": "{spec_path}/__image_snapshots__",
-        "maxDiffThreshold": 0.01,
-        "diffConfig": {},
-        "createMissingImages": true,
-        "updateImages": false,
-        "forceDeviceScaleFactor": true,
-        "screenshotConfig": {},
+      "extra": {
+        "pixsame": {
+          "options": {
+            "imagesPath": "{spec_path}/__image_snapshots__",
+            "createMissingImages": true,
+            "updateImages": false,
+            "forceDeviceScaleFactor": true,
+            "screenshotConfig": {},
+          },
+        },
       },
       "renderer": {
         "backend": "native",
@@ -235,29 +258,30 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
 
 运行级字段：
 
-| 字段                     | 含义                                                                                                                                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createdAt`, `updatedAt` | 运行开始的时间以及文件最后一次被重写的时间（ISO 8601）                                                                                                                                                                |
-| `platform`               | `osPlatform`（`linux`、`darwin`、`win32`）、`arch`、内核的 `osRelease`，以及在 run 模式下，运行测试的机器的可读 `osVersion`                                                                                           |
-| `tool`                   | 写入该文件的工具：本插件及其版本                                                                                                                                                                                      |
-| `ci`                     | 在 GitHub Actions 和 GitLab CI 上从环境变量中检测得到；在其他 CI 系统上（只设置了 `CI`）为 `{ "provider": null }`，不在 CI 上时为 `null`。只有所列出的键会从环境中复制                                                |
-| `options`                | 来自 `expose`/`env` 的所有 `pluginVisualRegression*` 选项，已去掉前缀，值保持配置时的原样（CLI 传入的值仍是字符串）                                                                                                   |
-| `runner`                 | 运行测试的工具。`mode` 为 `run` 或 `open`；`browser` 是启动的浏览器；`specs` 仅在 run 模式下可知；`configFile` 和 `specs` 相对于 `projectRoot`。Cypress Cloud 运行还会包含 `cloud.runUrl`、`group`、`tag`、`parallel` |
-| `summary`                | 各状态的条目数量；`needsHuman` 等于 `failed` + `missingBaseline`，因此消费者无需读取条目即可做出决定                                                                                                                  |
+| 字段                     | 含义                                                                                                                                                                                                                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createdAt`, `updatedAt` | 运行开始的时间以及文件最后一次被重写的时间（ISO 8601）                                                                                                                                                                                                                                                            |
+| `projectDir`             | manifest 文件所在目录在仓库中的位置（使用 `/` 分隔，仓库根目录为 `""`）；不在 git 检出目录内时没有该字段                                                                                                                                                                                                          |
+| `host`                   | 运行测试的机器：`os.name`（`linux`、`darwin`、`win32`）、`os.release`（内核），在 run 模式下还有便于阅读的 `os.version`，以及 `arch`                                                                                                                                                                              |
+| `target`                 | 截图所拍摄的对象：`kind: "browser"`、操作系统和架构、启动的 `browser` 以及配置的 `viewport`                                                                                                                                                                                                                       |
+| `tool`                   | 写入该文件的工具：本插件及其版本；`config` 包含来自 `expose`/`env` 的每个 `pluginVisualRegression*` 选项，已去掉前缀，值保持配置时的样子（CLI 传入的值仍是字符串）                                                                                                                                                |
+| `ci`                     | 在 GitHub Actions 和 GitLab CI 上从环境变量中检测得到；在其他 CI 系统上（只设置了 `CI`）为 `{ "provider": null }`，不在 CI 上时为 `null`。只有所列出的键会从环境中复制                                                                                                                                            |
+| `runner`                 | 运行测试的工具：Cypress 及其版本、`baseUrl`、`configFile`，以及（仅在 run 模式下）`specs`，均相对于 manifest 文件。Cypress 特有的内容（`testingType`、取值为 `run` 或 `open` 的 `mode`、`specPattern`、`retries`，以及 Cypress Cloud 运行中的 `cloud.runUrl`、`group`、`tag`、`parallel`）位于 `extra.cypress` 下 |
+| `summary`                | 各状态的条目数量；`needsHuman` 等于 `failed` + `missingBaseline`，因此消费者无需读取条目即可做出决定                                                                                                                                                                                                              |
 
 面向消费者的说明：
 
-- 所有路径都相对于 `projectRoot`，并使用 `/` 作为分隔符；当 `imagesPath` 为绝对路径时，它们可能指向项目之外（`../…`）。`projectRoot` 是 Cypress 项目目录，不一定是仓库根目录：`ci.workspace` 是 checkout 目录，因此 `relative(ci.workspace, projectRoot)` 即为仓库内的路径前缀。
+- 所有路径都相对于 manifest 文件所在的目录，并使用 `/` 分隔，因此 manifest 可以连同它指向的文件一起移动；指向该目录之外的文件时以 `../` 开头（默认位置下为 `../../cypress/e2e/…`，规范化后为 `../e2e/…`）。`projectDir` 说明该目录在仓库中的位置，因此只拿到 manifest 的使用方也能把路径换算成仓库内的路径。
 - `failed` 和 `missing-baseline` 是需要人工处理的条目：将 `images.actual.path` 复制覆盖到 `images.baseline.path` 即可批准它们。
 - `baselineWritten` 表示该截图是否改动了工作区，与 `status` 无关。
 - 比较发现差异的条目带有 `extra.pixsame.analysis`（除非关闭了 `analysis`）：一个 `label`（`content-change`、`moved`、`moved-and-changed`、`noise-like`、`size-change` 或 `cross-os`）、一句话的 `description`、发生变化的 `regions` 及其边框，以及一个 `bundleKey`，以相同方式变化的条目其值相同。`@pixsame/analysis` 中的 `bundle()` 会按它对条目分组。当基准图带有页面布局快照时，`layout` 会列出发生移动的元素（`moves`，单位为 CSS 像素），并指出发生了什么变化（`causes`，例如 `added div.promo "Free shipping"`），`facts` 则逐条列出每一处变化，按元素和发生变化的样式给出（`button.checkout "Checkout": border-radius 8px → 4px`），最多二十条；前十条会打印在失败消息下方，并在审查浮层和 `npx pixsame review` 中以编号标注在图片上：将鼠标悬停在编号或列表中对应的行上，即可看到该元素的轮廓。在图片上没有位置的内容列在“Other findings”下。没有快照时，`pixels` 只根据像素列出找到的移动，而且只在答案明确时才给出：没有明显移动的截图不会得到任何关于移动的结论。如果基准图和截图来自不同的操作系统，而布局只显示由此造成的差异（另一种字体、位置略有不同的文本），标签为 `cross-os`。
-- 每个条目都带有自己的 `platform` 和 `viewport`，因此在拼接多份清单后，仍能区分来自机器矩阵中不同机器的条目。条目上的 `options` 是 `matchImage` 的精确输入（`imagesPath` 保留未展开的变量）；`comparison` 是比对结果。
-- `platform` 是测试运行的位置，`renderer` 是像素的来源。目前每张截图都由 Cypress 驱动的浏览器拍摄，因此 `renderer.backend` 为 `native`，`renderer.browser` 与 `platform.browser.name` 相同。该字段的存在是为了让本地浏览器以外的渲染器（固定版本的 Docker 镜像、托管渲染器）能通过 `rendererVersion` 和 `imageDigest` 标识自己，也为了让不得不回退到本地浏览器的运行能用 `renderer.fallback: true` 标记出来。请将渲染器不同的条目视为不同的基线。
+- 每个条目都写明它所针对的 `target`（浏览器、操作系统、视口），因此合并多个 manifest 之后，仍能区分来自多台机器矩阵的条目；运行级别的 `target` 是默认值，条目自己的键会覆盖它。条目上的 `extra.pixsame.options` 是解析后的 `matchImage` 输入（`imagesPath` 保留未展开的占位符）；`comparison` 是结果，其中上限为 `maxDiffRatio`，引擎的设置（`diffConfig`）为 `options`。
+- `host` 是测试运行的位置，`renderer` 是像素的来源。目前每张截图都由 Cypress 驱动的浏览器拍摄，所以 `renderer.backend` 为 `native`，`renderer.browser` 与 `target.browser.name` 相同。设置该字段是为了让本地浏览器之外的渲染器（固定的 Docker 镜像、托管渲染器）能通过 `rendererVersion` 和 `imageDigest` 表明身份，也让不得不回退到本地浏览器的运行可以用 `renderer.fallback: true` 标记。渲染器不同的条目应视为不同的基线。
 - `hashes` 保存 `images` 中每个在磁盘上存在的文件的 sha256。可用它跳过重新上传未变化的基线、检查 artifact 是否与清单一致，或找出产生了完全相同像素的两个条目。
 - 映射到 pull request：使用 `ci.repositoryName` 和 `ci.pullRequest.number`。在 GitHub 的 `pull_request` 事件中，`ci.commit` 是临时的合并提交，因此任何需要推送到 PR 分支的操作都必须使用 `ci.pullRequest.headSha` / `headRef`。工作流 artifact 可通过 `ci.buildId` 和 `ci.runAttempt` 找到。
-- 重现一次运行：`npx cypress run --<runner.testingType> --browser <runner.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>`，再为 `options` 中的每一项加上一个 `--expose "pluginVisualRegression<Key>=<value>"`。清单将这些内容按组成部分存储，而不是存成一条命令字符串，因此 shell 引号和包管理器由您自行决定。
+- 复现一次运行：`npx cypress run --<runner.extra.cypress.testingType> --browser <target.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>`（这些路径相对于 manifest 所在目录解析），再为 `tool.config` 的每一项加上一个 `--expose "pluginVisualRegression<Key>=<value>"`。manifest 把这些信息存为各个部分而不是一条命令字符串，因此 shell 引号的写法和包管理器由你自己决定。
 - 该文件在每次比对后都会重写，因此即使运行被中止，它也是完整的。当 spec 在多台机器上并行运行时，每台机器都会写入自己的清单；`**/visual-regression-manifest{,.*}.json`（包中的 `MANIFEST_FILE_GLOB`）可以在 artifact 中找到所有清单，`visual-regression-manifest` 中的 `readManifestFiles` + `mergeManifests` 会把它们合并成一个列表，并让较晚的 CI attempt 覆盖较早的。
-- 只有 `runner` 块和 `options` 的键是 Cypress 特有的；格式的其余部分与所有其他写入方共享。`specVersion` 遵循 semver，仅在格式发生破坏性变更时才提升主版本号；消费者应忽略不认识的键。由于字段名遵循 CTRF，包中的 `toCtrf` 可以把清单转换为 [CTRF](https://ctrf.io) 报告，供读取该格式的工具使用。
+- 只有 `runner.extra.cypress`、`tool.config` 和 `extra.pixsame` 是 Cypress 特有的；格式的其余部分与其他所有写入方共用。`specVersion` 遵循 semver，仅在格式发生破坏性变更时才提升主版本号；使用方应忽略不认识的键。由于字段名遵循 CTRF，包中的 `toCtrf` 可以把 manifest 转成 [CTRF](https://ctrf.io) 报告，供读取该格式的工具使用。
 - 为方便起见，`Manifest*` 类型从 `@pixsame/cypress-plugin-visual-regression-diff/plugins` 重新导出；它们就是 `visual-regression-manifest` 中的类型。
 
 清单默认开启。如需将它写到其他位置（路径相对于项目根目录解析）或关闭它，请使用 `pluginVisualRegressionManifestPath` 键（`false` 表示禁用，其他行为不变）：

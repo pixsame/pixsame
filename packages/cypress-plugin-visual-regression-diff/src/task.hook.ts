@@ -32,9 +32,9 @@ import {
 } from './screenshotPath.utils';
 import type {
   CompareImagesTaskReturn,
-  ManifestEntry,
-  ManifestEntryOptions,
+  ManifestExtra,
   ManifestRenderer,
+  ManifestTarget,
   OverlayPin,
   PendingDiffRecord,
 } from './types';
@@ -70,10 +70,11 @@ export type CompareImagesCfg = {
   specPath?: string;
   testTitlePath?: string[];
   currentRetryNumber?: number;
-  platform?: ManifestEntry['platform'];
-  viewport?: ManifestEntry['viewport'];
-  options?: ManifestEntryOptions;
-  /** Where the pixels of `imgNew` came from; a `native` renderer is derived from `platform` when omitted. */
+  /** What the screenshot shows (browser, viewport, OS), where it differs from the run's `target`. */
+  target?: ManifestTarget;
+  /** The resolved `matchImage` options, recorded as `extra.pixsame.options`. */
+  options?: Record<string, unknown>;
+  /** Where the pixels of `imgNew` came from; a `native` renderer is derived from `target.browser` when omitted. */
   renderer?: ManifestRenderer;
 };
 
@@ -162,17 +163,23 @@ const layoutOf = (
 
 /** What renders this screenshot: the machine and the browser Cypress drives (`cy.screenshot` draws in that browser). */
 const environmentOf = ({
-  platform,
-}: Pick<CompareImagesCfg, 'platform'>): Environment | undefined =>
-  platform?.osPlatform
+  target,
+}: Pick<CompareImagesCfg, 'target'>): Environment | undefined =>
+  target?.os?.name
     ? {
-        os: platform.osPlatform,
-        ...(platform.browser?.name && { browser: platform.browser.name }),
-        ...(platform.browser?.version && {
-          browserVersion: platform.browser.version,
+        os: target.os.name,
+        ...(target.browser?.name && { browser: target.browser.name }),
+        ...(target.browser?.version && {
+          browserVersion: target.browser.version,
         }),
       }
     : undefined;
+
+/** The resolved `matchImage` options go under the plugin's own `extra` namespace. */
+const manifestExtraOf = (
+  options: Record<string, unknown> | undefined,
+): ManifestExtra | undefined =>
+  options ? { pixsame: { options } } : undefined;
 
 export const compareImagesTask = async (
   cypressConfig: ManifestConfig,
@@ -222,9 +229,9 @@ export const compareImagesTask = async (
           titlePath: cfg.testTitlePath ?? [],
           retry: cfg.currentRetryNumber ?? 0,
         },
-        platform: cfg.platform,
-        viewport: cfg.viewport,
-        entry: { options: cfg.options, renderer: cfg.renderer },
+        target: cfg.target,
+        extra: manifestExtraOf(cfg.options),
+        entry: { renderer: cfg.renderer },
         options: {
           limits: { maxDiffRatio: cfg.maxDiffThreshold },
           engineOptions: { ...cfg.diffConfig },

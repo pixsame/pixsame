@@ -34,7 +34,8 @@ Commands:
     --no-open          Print the address, do not open a browser
     --out <file>       Write the page as one HTML file instead (a report to
                        keep; it cannot replace baselines)
-    --repo-root <dir>  The repository the manifests' paths belong to (default: here)
+    --repo-root <dir>  Apply the manifests' paths to this repository (default: the
+                       directory of each manifest file)
 
 ${SNAP_HELP}
 
@@ -301,7 +302,7 @@ const review = async (args: string[], io: Io): Promise<number> => {
         path.resolve(io.cwd, root),
       ),
       port,
-      repoRoot: path.resolve(io.cwd, repoRoot ?? '.'),
+      repoRoot: repoRoot ? path.resolve(io.cwd, repoRoot) : undefined,
     });
     const items = session.items();
     if (items.length === 0) {

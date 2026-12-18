@@ -7,6 +7,8 @@ import {
   toPosix,
   type EnvLike,
   type ManifestHeader,
+  type ManifestHost,
+  type ManifestTarget,
 } from 'visual-regression-manifest';
 import fs from 'fs';
 import { FILE_SUFFIX } from './constants';
@@ -142,76 +144,99 @@ const toManifestBrowser = (browser: ManifestBrowserInput): ManifestBrowser => ({
   ...(browser.isHeadless !== undefined && { headless: browser.isHeadless }),
 });
 
-const projectRelativeOrUndefined = (
-  projectRoot: string | undefined,
-  p: string | undefined,
-) =>
-  p && projectRoot
-    ? toPosix(path.relative(projectRoot, path.resolve(p)))
-    : undefined;
+/** `p` relative to `dir`, `/` separators; `undefined` for no path. */
+const relativeTo = (dir: string, p: string | undefined) =>
+  p ? toPosix(path.relative(dir, path.resolve(p))) : undefined;
 
 /**
  * Seeds the run-level manifest data from the Cypress config, the process and
  * the environment. `details` (from `before:run`) adds what is only known in
  * run mode: the spec list, the OS version, Cypress Cloud fields.
+ *
+ * Every path of the manifest is relative to the directory of the manifest
+ * file, so the config and spec paths are made relative to it here; the
+ * entries' paths are rebased by the writer.
  */
 export const initManifestRun = (
   config: ManifestConfig,
   details?: ManifestRunDetails,
   env: EnvLike = process.env,
 ): ManifestHeader => {
-  const mode: ManifestRunner['mode'] =
+  const mode: 'run' | 'open' =
     config.isTextTerminal === true ||
     (config.isTextTerminal === undefined && config.isInteractive === false)
       ? 'run'
       : 'open';
+  // Cypress always has one; a bare config (unit tests) gets the working directory
+  const projectRoot = config.projectRoot ?? process.cwd();
+  const manifestPath = getManifestPath(config);
+  const manifestDir = manifestPath
+    ? path.dirname(manifestPath)
+    : path.resolve(projectRoot);
+  const viewport =
+    config.viewportWidth && config.viewportHeight
+      ? { width: config.viewportWidth, height: config.viewportHeight }
+      : undefined;
   const runner: ManifestRunner = {
     name: 'cypress',
     version: details?.cypressVersion ?? config.version,
-    testingType: config.testingType,
-    mode,
-    configFile: projectRelativeOrUndefined(
-      config.projectRoot,
-      config.configFile,
-    ),
-    browser: details?.browser ? toManifestBrowser(details.browser) : undefined,
-    specs: details?.specs?.map((spec) => toPosix(spec.relative)),
-    specPattern: details?.specPattern ?? config.specPattern,
     baseUrl: config.baseUrl,
-    viewport:
-      config.viewportWidth && config.viewportHeight
-        ? { width: config.viewportWidth, height: config.viewportHeight }
-        : undefined,
-    retries: config.retries,
-    cloud: details?.runUrl
-      ? {
-          runUrl: details.runUrl,
-          group: details.group,
-          tag: details.tag,
-          parallel: details.parallel,
-        }
-      : undefined,
+    specs: details?.specs?.map((spec) =>
+      toPosix(
+        path.relative(manifestDir, path.resolve(projectRoot, spec.relative)),
+      ),
+    ),
+    configFile: relativeTo(manifestDir, config.configFile),
+    extra: {
+      cypress: {
+        testingType: config.testingType,
+        mode,
+        specPattern: details?.specPattern ?? config.specPattern,
+        retries: config.retries,
+        cloud: details?.runUrl
+          ? {
+              runUrl: details.runUrl,
+              group: details.group,
+              tag: details.tag,
+              parallel: details.parallel,
+            }
+          : undefined,
+      },
+    },
   };
-  const manifestPath = getManifestPath(config);
-  const header = {
-    // Cypress always has one; a bare config (unit tests) gets the working directory
-    projectRoot: config.projectRoot ?? process.cwd(),
-    platform: {
-      osPlatform: config.platform ?? process.platform,
-      arch: config.arch ?? process.arch,
-      osRelease: os.release(),
+  // the browser runs on the machine Cypress runs on
+  const host: ManifestHost = {
+    os: {
+      name: process.platform,
+      release: os.release(),
       ...(details?.system?.osVersion && {
-        osVersion: details.system.osVersion,
+        version: details.system.osVersion,
       }),
     },
+    arch: process.arch,
+  };
+  const target: ManifestTarget = {
+    kind: 'browser',
+    os: { name: config.platform ?? process.platform },
+    arch: config.arch ?? process.arch,
+    ...(details?.browser && { browser: toManifestBrowser(details.browser) }),
+    ...(viewport && { viewport }),
+  };
+  const header = {
+    projectRoot,
+    host,
     env,
-    tool: { name: PLUGIN_NAME, ...(version && { version }) },
-    options: getPluginOptions(config),
+    tool: {
+      name: PLUGIN_NAME,
+      ...(version && { version }),
+      config: getPluginOptions(config),
+    },
     runner,
+    target,
   };
   builder = manifestPath
     ? new ManifestWriter(manifestPath, header)
-    : new MemoryManifestWriter(path.join(header.projectRoot, 'unused'), header);
+    : new MemoryManifestWriter(path.join(projectRoot, 'unused'), header);
   return builder.header;
 };
 
@@ -240,7 +265,10 @@ export const setManifestBrowser = (
 ) => {
   if (!getManifestPath(config)) return;
   const current = getManifestWriter(config);
-  current.header.runner.browser = toManifestBrowser(browser);
+  current.header.target = {
+    ...current.header.target,
+    browser: toManifestBrowser(browser),
+  };
   if (current.size > 0) current.write();
 };
 

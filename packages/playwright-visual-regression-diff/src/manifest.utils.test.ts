@@ -6,10 +6,12 @@ import {
   MANIFEST_SPEC_VERSION,
   ManifestWriter,
   isManifestFileName,
+  manifestSchema,
   mergeManifests,
   parseManifestJson,
   readManifestFile,
   readManifestFiles,
+  validateAgainst,
   validateManifest,
 } from 'visual-regression-manifest';
 import { REMOTE_INFO_ENV_KEY } from './constants';
@@ -20,6 +22,7 @@ import {
   manifestPathFor,
   rendererFor,
   runnerFor,
+  targetFor,
   toManifestOptions,
   type ManifestWorkerInput,
 } from './manifest.utils';
@@ -143,9 +146,8 @@ describe('toManifestOptions', () => {
         screenshotConfig: { fullPage: true, mask: () => [] },
       }),
     ).toEqual({
+      // the limit and `diffConfig` are the comparison's: `comparison.maxDiffRatio` and `comparison.options`
       imagesPath: '{spec_path}/__image_snapshots__',
-      maxDiffRatio: 0.01,
-      diffConfig: { threshold: 0.1 },
       createMissingImages: true,
       updateImages: 'failures-only',
       forceDeviceScaleFactor: false,
@@ -167,24 +169,28 @@ describe('toManifestOptions', () => {
 });
 
 describe('createManifestWriter', () => {
-  it('describes the Playwright run in the runner block with rootDir-relative paths', async () => {
+  it('describes the Playwright run in the runner block with paths relative to the manifest', async () => {
     const { path: root } = await dir();
-    expect(runnerFor(workerInput(root))).toEqual({
+    // the manifest sits in `test-results`, so `.` is that directory
+    const manifestDir = path.join(root, 'test-results');
+    expect(runnerFor(workerInput(root), manifestDir)).toEqual({
       name: 'playwright',
       version: expect.any(String),
-      mode: 'run',
-      configFile: 'playwright.config.ts',
-      browser: { name: 'chromium', version: '131.0.0.0', headless: true },
       baseUrl: 'http://localhost:3000',
-      viewport: { width: 640, height: 400 },
-      retries: 1,
-      project: 'chromium',
-      testDir: 'tests',
-      outputDir: 'test-results',
-      workers: 2,
-      shard: undefined,
-      parallelIndex: 0,
-      workerIndex: 0,
+      configFile: '../playwright.config.ts',
+      extra: {
+        playwright: {
+          mode: 'run',
+          retries: 1,
+          project: 'chromium',
+          testDir: '../tests',
+          outputDir: '.',
+          workers: 2,
+          shard: undefined,
+          parallelIndex: 0,
+          workerIndex: 0,
+        },
+      },
     });
     expect(
       runnerFor(
@@ -202,15 +208,37 @@ describe('createManifestWriter', () => {
             use: {},
           },
         }),
+        root,
       ),
     ).toMatchObject({
       configFile: undefined,
       baseUrl: null,
-      viewport: undefined,
-      project: undefined,
-      testDir: '.',
-      shard: { current: 1, total: 2 },
+      extra: {
+        playwright: {
+          project: undefined,
+          testDir: '.',
+          outputDir: 'out',
+          shard: { current: 1, total: 2 },
+        },
+      },
     });
+  });
+
+  it('describes what the worker captures in the run target', () => {
+    expect(targetFor(workerInput('/root'))).toEqual({
+      kind: 'browser',
+      os: { name: process.platform },
+      arch: process.arch,
+      browser: { name: 'chromium', version: '131.0.0.0', headless: true },
+      viewport: { width: 640, height: 400 },
+    });
+    expect(
+      targetFor(
+        workerInput('/root', {
+          project: { ...workerInput('/root').project, use: {} },
+        }),
+      ),
+    ).not.toHaveProperty('viewport');
   });
 
   it('writes a manifest that validates against the standard and that consumers parse', async () => {
@@ -247,24 +275,25 @@ describe('createManifestWriter', () => {
       retry: 0,
       status: 'failed',
       diffRatio: 0.2,
-      threshold: 0.01,
+      maxDiffRatio: 0.01,
       baselineWritten: false,
       actualSize: { width: 2, height: 2 },
       baselineSize: { width: 1, height: 1 },
-      platform: {
-        osPlatform: 'linux',
-        arch: 'x64',
-        browser: { name: 'chromium', version: '131.0.0.0', headless: true },
+      target: {
+        viewport: { width: 640, height: 400 },
       },
-      viewport: { width: 640, height: 400 },
-      options: toManifestOptions({
-        imagesPath: '{spec_path}/__image_snapshots__',
-        maxDiffThreshold: 0.01,
-        diffConfig: {},
-        createMissingImages: true,
-        updateImages: false,
-        screenshotConfig: {},
-      }),
+      extra: {
+        pixsame: {
+          options: toManifestOptions({
+            imagesPath: '{spec_path}/__image_snapshots__',
+            maxDiffThreshold: 0.01,
+            diffConfig: {},
+            createMissingImages: true,
+            updateImages: false,
+            screenshotConfig: {},
+          }),
+        },
+      },
       renderer: rendererFor('chromium', '131.0.0.0', {}),
       message: '20% of pixels differ',
     });
@@ -281,33 +310,58 @@ describe('createManifestWriter', () => {
 
     const manifest = readManifestFile(manifestPath);
     expect(validateManifest(manifest)).toEqual([]);
+    // the JSON on disk, not the parsed manifest, against the schema of spec 1.0.0-beta.3
+    const onDisk = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    expect(onDisk.specVersion).toBe('1.0.0-beta.3');
+    expect(validateAgainst(manifestSchema, onDisk)).toEqual([]);
+    for (const gone of ['platform', 'projectRoot', 'options'])
+      expect(onDisk).not.toHaveProperty(gone);
     expect(() =>
       parseManifestJson(fs.readFileSync(manifestPath, 'utf8'), manifestPath),
     ).not.toThrow();
     expect(manifest).toMatchObject({
       reportFormat: 'visual-regression-manifest',
       specVersion: MANIFEST_SPEC_VERSION,
-      projectRoot: root,
-      tool: { name: PACKAGE_NAME, version: expect.any(String) },
+      host: { os: { name: process.platform } },
+      tool: {
+        name: PACKAGE_NAME,
+        version: expect.any(String),
+        config: { maxDiffThreshold: 0.02 },
+      },
       ci: {
         provider: 'github',
         repositoryName: 'o/r',
         pullRequest: { number: 7 },
       },
-      options: { maxDiffThreshold: 0.02 },
-      runner: { name: 'playwright', parallelIndex: 0, workerIndex: 0 },
+      runner: {
+        name: 'playwright',
+        extra: { playwright: { parallelIndex: 0, workerIndex: 0 } },
+      },
+      target: {
+        kind: 'browser',
+        browser: { name: 'chromium', version: '131.0.0.0', headless: true },
+        viewport: { width: 640, height: 400 },
+      },
     });
     expect(manifest.entries.map((e) => [e.name, e.status])).toEqual([
       ['home_#0', 'failed'],
       ['nav_#0', 'created'],
     ]);
     expect(manifest.entries[0]).toMatchObject({
-      test: { filePath: 'tests/home.spec.ts', titlePath: ['home', 'renders'] },
-      images: {
-        baseline: { path: 'tests/__image_snapshots__/home_#0.png', width: 1 },
-        actual: { path: 'tests/__image_snapshots__/home_#0.actual.png' },
-        diff: { path: 'tests/__image_snapshots__/home_#0.diff.png' },
+      // every path is relative to the manifest, which is in `test-results`
+      test: {
+        filePath: '../tests/home.spec.ts',
+        titlePath: ['home', 'renders'],
       },
+      images: {
+        baseline: {
+          path: '../tests/__image_snapshots__/home_#0.png',
+          width: 1,
+        },
+        actual: { path: '../tests/__image_snapshots__/home_#0.actual.png' },
+        diff: { path: '../tests/__image_snapshots__/home_#0.diff.png' },
+      },
+      target: { viewport: { width: 640, height: 400 } },
       renderer: { backend: 'native', browser: 'chromium' },
       hashes: { baseline: expect.stringMatching(/^[0-9a-f]{64}$/) },
     });
@@ -338,7 +392,7 @@ describe('createManifestWriter', () => {
       titlePath: ['home', name],
       retry,
       status,
-      platform: { osPlatform: 'linux', browser: { name: 'chromium' } },
+      target: { os: { name: 'linux' }, browser: { name: 'chromium' } },
     });
 
     // worker 0 ran two tests and failed on the second; Playwright then
@@ -386,7 +440,7 @@ describe('createManifestWriter', () => {
       run.entries.map((e) => [
         e.entry.name,
         e.entry.status,
-        e.entry.test.retry,
+        e.entry.test?.retry,
         path.basename(e.source.label as string),
       ]),
     ).toEqual([

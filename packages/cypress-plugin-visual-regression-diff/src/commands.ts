@@ -13,11 +13,7 @@ import {
 } from './dom.utils';
 import type pixelmatch from 'pixelmatch';
 import * as Base64 from '@frsource/base64';
-import type {
-  CompareImagesTaskReturn,
-  ManifestEntryOptions,
-  PendingDiffRecord,
-} from './types';
+import type { CompareImagesTaskReturn, PendingDiffRecord } from './types';
 
 declare global {
   interface Window {
@@ -153,15 +149,18 @@ const withoutFunctions = (obj: Record<string, unknown>) =>
     Object.entries(obj).filter(([, value]) => typeof value !== 'function'),
   );
 
-/** The resolved `matchImage` options as recorded in the run manifest. */
+/**
+ * The resolved `matchImage` options as recorded in the run manifest's
+ * `extra.pixsame.options`; the limit and the engine's `diffConfig` are
+ * recorded by the comparison itself (`comparison.maxDiffRatio` and
+ * `comparison.options`).
+ */
 export const toManifestOptions = (
   config: ReturnType<typeof getConfig>,
   options: Cypress.MatchImageOptions,
-): ManifestEntryOptions => ({
+): Record<string, unknown> => ({
   imagesPath: config.imagesPath,
   title: options.title,
-  maxDiffRatio: config.maxDiffThreshold,
-  diffConfig: config.diffConfig as Record<string, unknown>,
   createMissingImages: config.createMissingImages,
   updateImages: config.updateImages,
   forceDeviceScaleFactor: config.scaleFactor === 1,
@@ -308,12 +307,13 @@ Cypress.Commands.add(
               analysis,
               layout,
               // test context for the run manifest; the renderer is derived from
-              // `platform.browser` (`cy.screenshot` renders in the browser Cypress drives)
+              // `target.browser` (`cy.screenshot` renders in the browser Cypress drives)
               specPath: Cypress.spec.relative,
               testTitlePath: Cypress.currentTest.titlePath,
               currentRetryNumber,
-              platform: {
-                osPlatform: Cypress.platform,
+              target: {
+                kind: 'browser',
+                os: { name: Cypress.platform },
                 arch: Cypress.arch,
                 browser: {
                   name: Cypress.browser.name,
@@ -321,12 +321,12 @@ Cypress.Commands.add(
                   family: Cypress.browser.family,
                   headless: Cypress.browser.isHeadless,
                 },
+                viewport: {
+                  width: Cypress.config('viewportWidth'),
+                  height: Cypress.config('viewportHeight'),
+                },
               },
               options: toManifestOptions(config, options),
-              viewport: {
-                width: Cypress.config('viewportWidth'),
-                height: Cypress.config('viewportHeight'),
-              },
             },
             { log: false },
           )

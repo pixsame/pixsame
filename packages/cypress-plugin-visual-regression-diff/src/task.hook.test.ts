@@ -727,10 +727,15 @@ describe('run manifest', () => {
         readFileSync(getManifestPath(config) as string, 'utf8'),
       ) as Manifest
     ).entries;
+  const entryTarget = {
+    kind: 'browser',
+    os: { name: 'linux' },
+    arch: 'x64',
+    browser: { name: 'electron', version: '130' },
+    viewport: { width: 1000, height: 660 },
+  };
   const entryOptions = {
     imagesPath: '{spec_path}/shots',
-    maxDiffThreshold: 0.5,
-    diffConfig: {},
     createMissingImages: true,
     updateImages: false as const,
     forceDeviceScaleFactor: true,
@@ -757,12 +762,7 @@ describe('run manifest', () => {
       specPath: 'cypress/e2e/home.cy.ts',
       testTitlePath: ['home', 'renders'],
       currentRetryNumber: 0,
-      platform: {
-        osPlatform: 'linux',
-        arch: 'x64',
-        browser: { name: 'electron', version: '130' },
-      },
-      viewport: { width: 1000, height: 660 },
+      target: entryTarget,
       options: entryOptions,
       ...overrides,
     });
@@ -803,8 +803,8 @@ describe('run manifest', () => {
       expected: {
         status: 'failed',
         reason: 'above-limit',
-        actualPath: 'cypress/e2e/shots/home renders_#0.actual.png',
-        diffPath: 'cypress/e2e/shots/home renders_#0.diff.png',
+        actualPath: '../e2e/shots/home renders_#0.actual.png',
+        diffPath: '../e2e/shots/home renders_#0.diff.png',
         baselineWritten: false,
         diffRatio: failingDiffRatio,
         baselineSize: { width: 125, height: 125 },
@@ -866,7 +866,7 @@ describe('run manifest', () => {
       expected: {
         status: 'missing-baseline',
         reason: 'missing-baseline',
-        actualPath: 'cypress/e2e/shots/home renders_#0.actual.png',
+        actualPath: '../e2e/shots/home renders_#0.actual.png',
         diffPath: null,
         baselineWritten: false,
         diffRatio: 0,
@@ -887,7 +887,8 @@ describe('run manifest', () => {
       expect(entries[0]).toEqual({
         name: 'home renders_#0',
         test: {
-          filePath: 'cypress/e2e/home.cy.ts',
+          // relative to the manifest file, in `cypress/screenshots`
+          filePath: '../e2e/home.cy.ts',
           titlePath: ['home', 'renders'],
           retry: 0,
         },
@@ -897,10 +898,11 @@ describe('run manifest', () => {
           maxDiffRatio: overrides.maxDiffThreshold ?? 0.5,
           colorThreshold: 0.1,
           colorMetric: 'yiq',
+          engine: { name: 'pixelmatch' },
         },
         images: {
           baseline: {
-            path: 'cypress/e2e/shots/home renders_#0.png',
+            path: '../e2e/shots/home renders_#0.png',
             ...expected.baselineSize,
           },
           actual: {
@@ -915,14 +917,8 @@ describe('run manifest', () => {
         },
         baselineWritten: expected.baselineWritten,
         recordedAt: expect.any(String),
-        platform: {
-          osPlatform: 'linux',
-          arch: 'x64',
-          browser: { name: 'electron', version: '130' },
-        },
-        viewport: { width: 1000, height: 660 },
-        options: entryOptions,
-        // derived by the manifest builder from `platform.browser`
+        target: entryTarget,
+        // derived by the manifest builder from `target.browser`
         renderer: {
           backend: 'native',
           browser: 'electron',
@@ -939,19 +935,20 @@ describe('run manifest', () => {
         // why the entry got its status, from the comparer
         extra: {
           visualRegressionCompare: expect.objectContaining({
-            engine: 'pixelmatch',
             reason: expect.objectContaining({ code: expected.reason }),
           }),
-          // what changed, for a comparison that found differences
-          ...(expected.diffRatio && {
-            pixsame: {
+          pixsame: {
+            // the resolved matchImage options the browser side sent
+            options: entryOptions,
+            // what changed, for a comparison that found differences
+            ...(expected.diffRatio && {
               analysis: expect.objectContaining({
                 version: ANALYSIS_VERSION,
                 label: 'size-change',
                 description: expect.any(String),
               }),
-            },
-          }),
+            }),
+          },
         },
       });
       // the manifest mirrors the disk
@@ -995,13 +992,12 @@ describe('run manifest', () => {
       status: 'approved',
       baselineWritten: true,
       images: {
-        baseline: { path: 'cypress/e2e/shots/home renders_#0.png' },
+        baseline: { path: '../e2e/shots/home renders_#0.png' },
         actual: { path: null, width: 250, height: 181 },
         diff: { path: null },
       },
-      platform: { osPlatform: 'linux', browser: { name: 'electron' } },
-      viewport: { width: 1000, height: 660 },
-      options: entryOptions,
+      target: entryTarget,
+      extra: { pixsame: { options: entryOptions } },
     });
     expect(existsSync(cfg.imgNew)).toBe(false);
   });
