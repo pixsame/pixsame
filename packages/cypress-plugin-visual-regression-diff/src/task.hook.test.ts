@@ -1,11 +1,13 @@
-import { it, expect, describe, beforeEach, afterEach } from 'vitest';
+import { it, expect, describe, beforeEach, afterEach, vi } from 'vitest';
 import path from 'path';
 import { promises as fs, existsSync, readFileSync } from 'fs';
 import sharp from 'sharp';
+import { ANALYSIS_VERSION } from '@pixsame/analysis';
 import { dir, file, setGracefulCleanup, withFile } from 'tmp-promise';
 import {
   approveImageTask,
   compareImagesTask,
+  resetOldBaselineNotice,
   doesFileExistTask,
   getScreenshotPathInfoTask,
   CompareImagesCfg,
@@ -17,6 +19,12 @@ import {
 import { generateScreenshotPath } from './screenshotPath.utils';
 import { getPNGMetadata, isImageGeneratedByPlugin } from './image.utils';
 import { IMAGE_SNAPSHOT_PREFIX } from './constants';
+import {
+  getManifestEntries,
+  getManifestPath,
+  resetManifest,
+} from './manifest.utils';
+import type { Manifest } from './types';
 
 setGracefulCleanup();
 
@@ -78,12 +86,31 @@ describe('getScreenshotPathInfoTask', () => {
         specPath,
         currentRetryNumber: 0,
         testId: 'r1',
+        pathVariables: { os: 'linux', browser: 'electron' },
       }),
     ).toEqual({
       screenshotPath:
         '__cp-visual-regression-diff_snapshots__/nested/images/dir/some-title-withśpęćiał人物_#0.actual.png',
       title: 'some-title-withśpęćiał人物_#0.actual',
     });
+  });
+
+  it('supports the {spec_path}/.../{platform} layout', () => {
+    expect(
+      getScreenshotPathInfoTask({
+        titleFromOptions: 'some-title',
+        imagesPath: '{spec_path}/__image_snapshots__/{platform}',
+        specPath,
+        currentRetryNumber: 0,
+        testId: 'r1',
+        pathVariables: { os: 'darwin', browser: 'firefox' },
+      }).screenshotPath,
+    ).toBe(
+      path.join(
+        IMAGE_SNAPSHOT_PREFIX,
+        'some/nested/spec-path/__image_snapshots__/darwin-firefox/some-title_#0.actual.png',
+      ),
+    );
   });
 
   it('supports {spec_path} variable', () => {
@@ -94,6 +121,7 @@ describe('getScreenshotPathInfoTask', () => {
         specPath,
         currentRetryNumber: 0,
         testId: 'r1',
+        pathVariables: { os: 'linux', browser: 'electron' },
       }),
     ).toEqual({
       screenshotPath:
@@ -110,6 +138,7 @@ describe('getScreenshotPathInfoTask', () => {
         specPath,
         currentRetryNumber: 0,
         testId: 'r1',
+        pathVariables: { os: 'linux', browser: 'electron' },
       }),
     ).toEqual({
       screenshotPath:
@@ -124,6 +153,7 @@ describe('getScreenshotPathInfoTask', () => {
         specPath,
         currentRetryNumber: 0,
         testId: 'r1',
+        pathVariables: { os: 'linux', browser: 'electron' },
       }),
     ).toEqual({
       screenshotPath:
@@ -142,6 +172,7 @@ describe('cleanupImagesTask', () => {
         specPath: 'some/spec/path',
         currentRetryNumber: 0,
         testId: 'r1',
+        pathVariables: { os: 'linux', browser: 'electron' },
       });
       return path.join(
         projectRoot,
@@ -311,7 +342,7 @@ describe('approveImageTask', () => {
   });
 
   it('removes diff image and replaces old with new', async () => {
-    await approveImageTask({ img: newImgPath });
+    await approveImageTask({}, { img: newImgPath });
 
     expect((await fs.readFile(oldImgPath)).toString()).toBe(newFileContent);
     expect(existsSync(newImgPath)).toBe(false);
@@ -320,7 +351,7 @@ describe('approveImageTask', () => {
 
   it('writes to imgOld path when provided', async () => {
     const { path: customOldPath } = await file();
-    await approveImageTask({ img: newImgPath, imgOld: customOldPath });
+    await approveImageTask({}, { img: newImgPath, imgOld: customOldPath });
 
     expect((await fs.readFile(customOldPath)).toString()).toBe(newFileContent);
     expect(existsSync(newImgPath)).toBe(false);
@@ -338,8 +369,7 @@ describe('compareImagesTask', () => {
           ),
         ).resolves.toEqual({
           error: false,
-          message:
-            'Image diff factor (0%) is within boundaries of maximum threshold option 50%.',
+          message: 'Baseline image was replaced with the actual screenshot.',
           imgDiff: 0,
           imgDiffBase64: '',
           imgNewBase64: '',
@@ -360,7 +390,9 @@ describe('compareImagesTask', () => {
 
         expect(result).toMatchObject({
           error: false,
-          message: expect.stringContaining('was bigger than maximum threshold'),
+          message: expect.stringContaining(
+            'Baseline image was replaced with the actual screenshot.',
+          ),
         });
         expect(existsSync(cfg.imgOld)).toBe(true);
         expect(existsSync(cfg.imgNew)).toBe(false);
@@ -392,8 +424,7 @@ describe('compareImagesTask', () => {
           compareImagesTask({ testingType: 'e2e' }, cfg),
         ).resolves.toEqual({
           error: false,
-          message:
-            'Image diff factor (0%) is within boundaries of maximum threshold option 50%.',
+          message: 'Baseline image was created from the actual screenshot.',
           imgDiff: 0,
           imgDiffBase64: '',
           imgNewBase64: '',
@@ -414,7 +445,13 @@ describe('compareImagesTask', () => {
             compareImagesTask({ testingType: 'e2e' }, cfg),
           ).resolves.toEqual({
             error: true,
-            message: `Baseline image is missing at path: "${cfg.imgOld}". Provide a baseline image or enable "createMissingImages" option in plugin configuration.`,
+            // relative to the project root, which is the working directory here
+            message: `Baseline image is missing at path: "${path
+              .relative(process.cwd(), cfg.imgOld)
+              .split(path.sep)
+              .join(
+                '/',
+              )}". Provide a baseline image or enable "createMissingImages" option in plugin configuration.`,
             imgDiff: 0,
             imgDiffBase64: '',
             imgNewBase64: '',
@@ -439,9 +476,26 @@ describe('compareImagesTask', () => {
             error: true,
             imgDiff: expect.closeTo(0.7104309392265193, 10),
             message: expect.stringContaining(
-              'Image diff factor (71.044%) is bigger than maximum threshold option 50%.',
+              '32147 pixels (71%) differ; the limit is 50%.',
             ),
           });
+        });
+
+        it('says what changed, and nothing with analysis: false', async () => {
+          const described = await compareImagesTask(
+            { testingType: 'e2e' },
+            await generateConfig({ updateImages: false }),
+          );
+          expect(described?.description).toBe(
+            'The screenshot is 125 px wider and 56 px taller than the baseline.',
+          );
+
+          const plain = await compareImagesTask(
+            { testingType: 'e2e' },
+            await generateConfig({ updateImages: false, analysis: false }),
+          );
+          expect(plain?.description).toBeUndefined();
+          expect(plain?.message).toMatch(/actual 250x181\)\.$/);
         });
 
         it('resolves with an error message and images padded to the same size', async () => {
@@ -454,7 +508,7 @@ describe('compareImagesTask', () => {
             // lower than with includeAA: true (0.7104…): anti-aliased edges are skipped
             imgDiff: expect.closeTo(0.6858121546961325, 10),
             message:
-              'Image diff factor (68.582%) is bigger than maximum threshold option 50%.\nWarning: Images size mismatch - new screenshot is 250px by 181px while old one is 125px by 125 (width x height).',
+              '31033 pixels (68.6%) differ; the limit is 50%. Both images were padded to the same size (baseline 125x125, actual 250x181). The screenshot is 125 px wider and 56 px taller than the baseline.',
             maxDiffThreshold: 0.5,
           });
           const paddedSize = { width: 250, height: 181 };
@@ -484,8 +538,7 @@ describe('compareImagesTask', () => {
           expect(result).toMatchObject({
             error: false,
             imgDiff: 0,
-            message:
-              'Image diff factor (0%) is within boundaries of maximum threshold option 50%.',
+            message: 'Identical to the baseline.',
             maxDiffThreshold: 0.5,
           });
           const {
@@ -529,7 +582,7 @@ describe('compareImagesTask', () => {
       expect(getPNGMetadata(actualPng)?.testingType).toBe('component');
     });
 
-    // regression test for https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/issues/322
+    // regression test for https://github.com/pixsame/pixsame/issues/322
     it('does not rewrite a baseline that was created from an approved .actual.png', async () => {
       // approveImageTask derives the .diff path from the .actual suffix, so use real-looking names
       const { path: tmpDir } = await dir();
@@ -551,7 +604,7 @@ describe('compareImagesTask', () => {
         await compareImagesTask({ testingType: 'e2e' }, cfg),
       ).toMatchObject({ error: true });
       // 2. user approves it (GUI "Replace image" button or manual rename)
-      await approveImageTask({ img: cfg.imgNew, imgOld: cfg.imgOld });
+      await approveImageTask({}, { img: cfg.imgNew, imgOld: cfg.imgOld });
       const baselineAfterApprove = readFileSync(cfg.imgOld);
       expect(isImageGeneratedByPlugin(baselineAfterApprove)).toBe(true);
 
@@ -656,6 +709,311 @@ describe('compareImagesTask', () => {
   });
 });
 
+describe('run manifest', () => {
+  const manifestConfig = async () => {
+    const { path: projectRoot } = await dir();
+    return {
+      projectRoot,
+      screenshotsFolder: path.join(projectRoot, 'cypress', 'screenshots'),
+      testingType: 'e2e',
+      version: '16.1.0',
+      expose: {},
+      env: {},
+    } as Cypress.PluginConfigOptions;
+  };
+  const readEntries = (config: Cypress.PluginConfigOptions) =>
+    (
+      JSON.parse(
+        readFileSync(getManifestPath(config) as string, 'utf8'),
+      ) as Manifest
+    ).entries;
+  const entryTarget = {
+    kind: 'browser',
+    os: { name: 'linux' },
+    arch: 'x64',
+    browser: { name: 'electron', version: '130' },
+    viewport: { width: 1000, height: 660 },
+  };
+  const entryOptions = {
+    imagesPath: '{spec_path}/shots',
+    createMissingImages: true,
+    updateImages: false as const,
+    forceDeviceScaleFactor: true,
+    screenshotConfig: {},
+  };
+  // pixelmatch with the 4.x default includeAA: true (5.0 flips it to false)
+  // v5 compares with includeAA: false, so anti-aliased edges are skipped (0.7104 with includeAA: true)
+  const failingDiffRatio = expect.closeTo(0.6858, 3);
+  // real-looking names, so `.diff.png` siblings are derived like in production
+  const shotConfig = async (
+    config: Cypress.PluginConfigOptions,
+    overrides: Partial<CompareImagesCfg> = {},
+    { sameImage = false, stampedBaseline = true } = {},
+  ) => {
+    const shots = path.join(config.projectRoot, 'cypress', 'e2e', 'shots');
+    const imgNew = path.join(shots, 'home renders_#0.actual.png');
+    const imgOld = path.join(shots, 'home renders_#0.png');
+    await writeTmpFixture(imgNew, sameImage ? oldImgFixture : newImgFixture);
+    if (stampedBaseline) await writeTmpFixture(imgOld, oldImgFixture);
+    else await writeUnstampedFixture(imgOld, oldImgFixture);
+    return generateConfig({
+      imgNew,
+      imgOld,
+      specPath: 'cypress/e2e/home.cy.ts',
+      testTitlePath: ['home', 'renders'],
+      currentRetryNumber: 0,
+      target: entryTarget,
+      options: entryOptions,
+      ...overrides,
+    });
+  };
+
+  beforeEach(() => resetManifest({}, undefined, {}));
+
+  it('keeps the entries in memory and writes no file when the config has no projectRoot', async () => {
+    const cfg = await generateConfig({});
+    await compareImagesTask({ testingType: 'e2e' }, cfg);
+    expect(getManifestEntries()).toHaveLength(1);
+    expect(existsSync(path.join(process.cwd(), 'cypress', 'screenshots'))).toBe(
+      false,
+    );
+  });
+
+  it.each([
+    {
+      name: 'passed',
+      overrides: {},
+      files: { sameImage: true },
+      removeBaseline: false,
+      expected: {
+        status: 'passed',
+        reason: 'identical',
+        actualPath: null,
+        diffPath: null,
+        baselineWritten: false,
+        diffRatio: 0,
+        baselineSize: { width: 125, height: 125 },
+      },
+    },
+    {
+      name: 'failed',
+      overrides: {},
+      files: {},
+      removeBaseline: false,
+      expected: {
+        status: 'failed',
+        reason: 'above-limit',
+        actualPath: '../e2e/shots/home renders_#0.actual.png',
+        diffPath: '../e2e/shots/home renders_#0.diff.png',
+        baselineWritten: false,
+        diffRatio: failingDiffRatio,
+        baselineSize: { width: 125, height: 125 },
+      },
+    },
+    {
+      name: "updated via 'failures-only'",
+      overrides: {
+        updateImages: 'failures-only' as const,
+        maxDiffThreshold: 0,
+      },
+      files: {},
+      removeBaseline: false,
+      expected: {
+        status: 'updated',
+        reason: 'updated',
+        actualPath: null,
+        diffPath: null,
+        baselineWritten: true,
+        diffRatio: failingDiffRatio,
+        baselineSize: { width: 125, height: 125 },
+      },
+    },
+    {
+      name: 'updated via updateImages: true',
+      overrides: { updateImages: true as const },
+      files: {},
+      removeBaseline: false,
+      expected: {
+        status: 'updated',
+        reason: 'updated',
+        actualPath: null,
+        diffPath: null,
+        baselineWritten: true,
+        diffRatio: 0,
+        baselineSize: {},
+      },
+    },
+    {
+      name: 'created',
+      overrides: {},
+      files: {},
+      removeBaseline: true,
+      expected: {
+        status: 'created',
+        reason: 'created',
+        actualPath: null,
+        diffPath: null,
+        baselineWritten: true,
+        diffRatio: 0,
+        baselineSize: {},
+      },
+    },
+    {
+      name: 'missing-baseline',
+      overrides: { createMissingImages: false },
+      files: {},
+      removeBaseline: true,
+      expected: {
+        status: 'missing-baseline',
+        reason: 'missing-baseline',
+        actualPath: '../e2e/shots/home renders_#0.actual.png',
+        diffPath: null,
+        baselineWritten: false,
+        diffRatio: 0,
+        baselineSize: {},
+      },
+    },
+  ])(
+    'records a $name entry',
+    async ({ overrides, files, removeBaseline, expected }) => {
+      const config = await manifestConfig();
+      const cfg = await shotConfig(config, overrides, files);
+      if (removeBaseline) await fs.unlink(cfg.imgOld);
+
+      const result = await compareImagesTask(config, cfg);
+
+      const entries = readEntries(config);
+      expect(entries).toHaveLength(1);
+      expect(entries[0]).toEqual({
+        name: 'home renders_#0',
+        test: {
+          // relative to the manifest file, in `cypress/screenshots`
+          filePath: '../e2e/home.cy.ts',
+          titlePath: ['home', 'renders'],
+          retry: 0,
+        },
+        status: expected.status,
+        comparison: {
+          diffRatio: expected.diffRatio,
+          maxDiffRatio: overrides.maxDiffThreshold ?? 0.5,
+          colorThreshold: 0.1,
+          colorMetric: 'yiq',
+          engine: { name: 'pixelmatch' },
+        },
+        images: {
+          baseline: {
+            path: '../e2e/shots/home renders_#0.png',
+            ...expected.baselineSize,
+          },
+          actual: {
+            path: expected.actualPath,
+            // a passed comparison discards the actual image and its size with it
+            ...(expected.status !== 'passed' &&
+              (files.sameImage
+                ? { width: 125, height: 125 }
+                : { width: 250, height: 181 })),
+          },
+          diff: { path: expected.diffPath },
+        },
+        baselineWritten: expected.baselineWritten,
+        recordedAt: expect.any(String),
+        target: entryTarget,
+        // derived by the manifest builder from `target.browser`
+        renderer: {
+          backend: 'native',
+          browser: 'electron',
+          browserVersion: '130',
+        },
+        // hashed exactly when the file is on disk after the comparison
+        hashes: {
+          ...(existsSync(cfg.imgOld) && { baseline: expect.any(String) }),
+          ...(expected.actualPath && { actual: expect.any(String) }),
+          ...(expected.diffPath && { diff: expect.any(String) }),
+        },
+        message: result?.message,
+        duration: expect.any(Number),
+        // why the entry got its status, from the comparer
+        extra: {
+          visualRegressionCompare: expect.objectContaining({
+            reason: expect.objectContaining({ code: expected.reason }),
+          }),
+          pixsame: {
+            // the resolved matchImage options the browser side sent
+            options: entryOptions,
+            // what changed, for a comparison that found differences
+            ...(expected.diffRatio && {
+              analysis: expect.objectContaining({
+                version: ANALYSIS_VERSION,
+                label: 'size-change',
+                description: expect.any(String),
+              }),
+            }),
+          },
+        },
+      });
+      // the manifest mirrors the disk
+      expect(existsSync(cfg.imgNew)).toBe(expected.actualPath !== null);
+      expect(existsSync(cfg.imgNew.replace('.actual.png', '.diff.png'))).toBe(
+        expected.diffPath !== null,
+      );
+    },
+  );
+
+  it('reports a silently refreshed outdated baseline as passed + baselineWritten', async () => {
+    const config = await manifestConfig();
+    const cfg = await shotConfig(
+      config,
+      {},
+      { sameImage: true, stampedBaseline: false },
+    );
+
+    await compareImagesTask(config, cfg);
+
+    expect(readEntries(config)[0]).toMatchObject({
+      status: 'passed',
+      baselineWritten: true,
+    });
+    expect(isImageGeneratedByPlugin(readFileSync(cfg.imgOld))).toBe(true);
+  });
+
+  it('marks an entry approved after approveImageTask', async () => {
+    const config = await manifestConfig();
+    const cfg = await shotConfig(config);
+    expect(await compareImagesTask(config, cfg)).toMatchObject({ error: true });
+
+    await approveImageTask(config, {
+      img: cfg.imgNew,
+      imgOld: cfg.imgOld,
+      specPath: 'cypress/e2e/home.cy.ts',
+    });
+
+    expect(readEntries(config)[0]).toMatchObject({
+      name: 'home renders_#0',
+      status: 'approved',
+      baselineWritten: true,
+      images: {
+        baseline: { path: '../e2e/shots/home renders_#0.png' },
+        actual: { path: null, width: 250, height: 181 },
+        diff: { path: null },
+      },
+      target: entryTarget,
+      extra: { pixsame: { options: entryOptions } },
+    });
+    expect(existsSync(cfg.imgNew)).toBe(false);
+  });
+
+  it('drops the entries of a spec when cleanupImagesTask runs for it', async () => {
+    const config = await manifestConfig();
+    await compareImagesTask(config, await shotConfig(config));
+
+    cleanupImagesTask(config, { specPath: 'cypress/e2e/other.cy.ts' });
+    expect(readEntries(config)).toHaveLength(1);
+
+    cleanupImagesTask(config, { specPath: 'cypress/e2e/home.cy.ts' });
+    expect(readEntries(config)).toHaveLength(0);
+  });
+});
+
 describe('doesFileExistsTask', () => {
   it('checks whether file exists', () => {
     expect(doesFileExistTask({ path: 'some/random/path' })).toBe(false);
@@ -698,5 +1056,55 @@ describe('pendingDiffs tasks', () => {
     recordPendingDiffTask(record);
     expect(clearPendingDiffsTask()).toBeNull();
     expect(getPendingDiffsTask()).toHaveLength(0);
+  });
+});
+
+describe('compareImagesTask with an old baseline', () => {
+  const layout = {
+    size: { width: 250, height: 181 },
+    count: 1,
+    root: { tag: 'html', rect: [0, 0, 250, 181], kids: [] },
+  } as unknown as CompareImagesCfg['layout'];
+  const spy = () => vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+
+  it('flags a baseline that has no layout and tells the terminal once', async () => {
+    resetOldBaselineNotice();
+    const write = spy();
+    const first = await compareImagesTask(
+      { testingType: 'e2e' },
+      await generateConfig({ layout }),
+    );
+    const second = await compareImagesTask(
+      { testingType: 'e2e' },
+      await generateConfig({ layout }),
+    );
+    expect(first?.oldBaseline).toBe(true);
+    expect(second?.oldBaseline).toBe(true);
+    const told = write.mock.calls.filter(([text]) =>
+      String(text).includes('saved before page layouts were recorded'),
+    );
+    expect(told).toHaveLength(1);
+    expect(String(told[0][0])).toContain('npx pixsame baselines --update');
+    write.mockRestore();
+  });
+
+  it('says nothing when the baseline was replaced, when there is no layout or no baseline', async () => {
+    resetOldBaselineNotice();
+    const write = spy();
+    const replaced = await compareImagesTask(
+      { testingType: 'e2e' },
+      await generateConfig({ layout, updateImages: true }),
+    );
+    const noLayout = await compareImagesTask(
+      { testingType: 'e2e' },
+      await generateConfig({}),
+    );
+    const cfg = await generateConfig({ layout });
+    await fs.rm(cfg.imgOld);
+    const noBaseline = await compareImagesTask({ testingType: 'e2e' }, cfg);
+    for (const result of [replaced, noLayout, noBaseline])
+      expect(result).not.toHaveProperty('oldBaseline');
+    expect(write).not.toHaveBeenCalled();
+    write.mockRestore();
   });
 });

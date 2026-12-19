@@ -1,5 +1,12 @@
-import { FAB_BADGE_CLASS, FILE_SUFFIX, LINK_PREFIX, TASK } from './constants';
+import {
+  FAB_BADGE_CLASS,
+  FILE_SUFFIX,
+  LINK_PREFIX,
+  TASK,
+  type PathVariables,
+} from './constants';
 import { getBatchReviewMode, getExposedOption } from './config.utils';
+import { samePlacement, takeLayout, type LayoutPayload } from './layout.utils';
 import {
   injectDeterministicStyle,
   removeDeterministicStyle,
@@ -33,6 +40,12 @@ declare global {
       title?: string;
       matchAgainstPath?: string;
       showPassingImages?: boolean;
+      /**
+       * Describe what changed when a comparison finds differences (changed
+       * areas, a layout shift, rendering noise). On by default; it never
+       * changes whether the comparison passes.
+       */
+      analysis?: boolean;
       // IDEA: to be implemented if support for files NOT from filesystem needed
       // matchAgainst?: string | Buffer;
     };
@@ -98,6 +111,14 @@ const optionWithDefaults = <K extends keyof Cypress.MatchImageOptions>(
 const getImagesPath = (options: Cypress.MatchImageOptions) =>
   optionWithDefaults(options, 'imagesPath', '{spec_path}/__image_snapshots__');
 
+// what the `{platform}`, `{os}` and `{browser}` tokens of `imagesPath` expand
+// to; `cy.screenshot` renders in the browser Cypress drives (Electron unless
+// `--browser` says otherwise), so that is the browser
+export const getPathVariables = (): PathVariables => ({
+  os: Cypress.platform,
+  browser: Cypress.browser.name,
+});
+
 // `--expose key=false` on the CLI arrives as the string 'false'
 const isEnabled = (value: unknown) => value !== false && value !== 'false';
 
@@ -118,6 +139,35 @@ export const getConfig = (options: Cypress.MatchImageOptions) => ({
   diffConfig: optionWithDefaults(options, 'diffConfig', {}),
   screenshotConfig: optionWithDefaults(options, 'screenshotConfig', {}),
   matchAgainstPath: options.matchAgainstPath || undefined,
+  analysis: isEnabled(optionWithDefaults(options, 'analysis', true)),
+});
+
+// `cy.task` payloads are JSON-serialised, so callbacks such as
+// `onAfterScreenshot` would silently vanish; drop them explicitly instead
+const withoutFunctions = (obj: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.entries(obj).filter(([, value]) => typeof value !== 'function'),
+  );
+
+/**
+ * The resolved `matchImage` options as recorded in the run manifest's
+ * `extra.pixsame.options`; the limit and the engine's `diffConfig` are
+ * recorded by the comparison itself (`comparison.maxDiffRatio` and
+ * `comparison.options`).
+ */
+export const toManifestOptions = (
+  config: ReturnType<typeof getConfig>,
+  options: Cypress.MatchImageOptions,
+): Record<string, unknown> => ({
+  imagesPath: config.imagesPath,
+  title: options.title,
+  createMissingImages: config.createMissingImages,
+  updateImages: config.updateImages,
+  forceDeviceScaleFactor: config.scaleFactor === 1,
+  matchAgainstPath: config.matchAgainstPath,
+  screenshotConfig: withoutFunctions(
+    config.screenshotConfig as Record<string, unknown>,
+  ),
 });
 
 Cypress.Commands.add(
@@ -126,9 +176,12 @@ Cypress.Commands.add(
   (subject, options = {}) => {
     const $el = subject as JQuery<HTMLElement> | undefined;
     let title: string;
+    // what the page looked like, for the analysis; set while the screenshot is taken
+    let layout: LayoutPayload | undefined;
     /* c8 ignore next */
     let pendingPassingRecord: PendingDiffRecord | null = null;
 
+    const config = getConfig(options);
     const {
       deterministicRendering,
       scaleFactor,
@@ -139,7 +192,8 @@ Cypress.Commands.add(
       diffConfig,
       screenshotConfig,
       matchAgainstPath,
-    } = getConfig(options);
+      analysis,
+    } = config;
 
     // the document of the tested page (AUT), undefined before the first visit
     const autDocument = () =>
@@ -152,6 +206,14 @@ Cypress.Commands.add(
     };
     // a style left behind by an aborted screenshot must never stack up
     removeStyle();
+    const layoutOptions = () => ({
+      subject: $el?.[0],
+      capture: (screenshotConfig as { capture?: string }).capture,
+      clip: (screenshotConfig as { clip?: unknown }).clip,
+    });
+    const autWindow = () =>
+      autDocument()?.defaultView as
+        (Window & { eval: (code: string) => unknown }) | null | undefined;
 
     const test = (
       cy as unknown as {
@@ -173,6 +235,7 @@ Cypress.Commands.add(
               options.title || Cypress.currentTest.titlePath.join(' '),
             imagesPath,
             specPath: Cypress.spec.relative,
+            pathVariables: getPathVariables(),
             currentRetryNumber,
             testId,
           },
@@ -192,9 +255,21 @@ Cypress.Commands.add(
                 removeDeterministicStyle(doc);
                 if (deterministicRendering) injectDeterministicStyle(doc);
               }
+              // after the deterministic style, so it is the page as captured
+              const win = autWindow();
+              layout =
+                analysis && win ? takeLayout(win, layoutOptions()) : undefined;
               screenshotConfig.onBeforeScreenshot?.(el);
             },
             onAfterScreenshot(el, props) {
+              const win = autWindow();
+              // Cypress may have scrolled between the snapshot and the capture
+              if (
+                layout &&
+                (!win || !samePlacement(win, layoutOptions(), layout))
+              ) {
+                layout = undefined;
+              }
               removeStyle();
               imgPath = props.path;
               screenshotConfig.onAfterScreenshot?.(el, props);
@@ -229,6 +304,29 @@ Cypress.Commands.add(
               updateImages,
               maxDiffThreshold,
               diffConfig,
+              analysis,
+              layout,
+              // test context for the run manifest; the renderer is derived from
+              // `target.browser` (`cy.screenshot` renders in the browser Cypress drives)
+              specPath: Cypress.spec.relative,
+              testTitlePath: Cypress.currentTest.titlePath,
+              currentRetryNumber,
+              target: {
+                kind: 'browser',
+                os: { name: Cypress.platform },
+                arch: Cypress.arch,
+                browser: {
+                  name: Cypress.browser.name,
+                  version: Cypress.browser.version,
+                  family: Cypress.browser.family,
+                  headless: Cypress.browser.isHeadless,
+                },
+                viewport: {
+                  width: Cypress.config('viewportWidth'),
+                  height: Cypress.config('viewportHeight'),
+                },
+              },
+              options: toManifestOptions(config, options),
             },
             { log: false },
           )
@@ -266,6 +364,8 @@ Cypress.Commands.add(
                       imgNewBase64: res.imgNewBase64,
                       imgOldBase64: res.imgOldBase64,
                       error: res.error,
+                      pins: res.pins,
+                      rest: res.rest,
                     }),
                   ),
                 )})`
@@ -307,6 +407,10 @@ Cypress.Commands.add(
             imgOldBase64: res.imgOldBase64 ?? '',
             imgDiffBase64: res.imgDiffBase64 ?? '',
             message: res.message ?? '',
+            description: res.description,
+            pins: res.pins,
+            rest: res.rest,
+            oldBaseline: res.oldBaseline,
             deferred,
           };
 

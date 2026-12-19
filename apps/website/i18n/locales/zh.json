@@ -1,0 +1,496 @@
+{
+  "meta": {
+    "reviewed": false
+  },
+  "seo": {
+    "title": "pixsame：面向 Cypress 和 Playwright 的视觉回归测试",
+    "description": "两个运行器共用一种开放的清单格式，固定版本的渲染器让截图逐字节一致，取证式差异分析，并在 Pull Request 中完成基线审批。"
+  },
+  "nav": {
+    "menu": "菜单",
+    "home": "pixsame 首页",
+    "product": "产品",
+    "docs": "文档",
+    "pricing": "价格",
+    "changelog": "更新日志",
+    "githubStars": "GitHub 上有 {count} 个星标",
+    "signIn": "登录",
+    "install": "安装插件",
+    "agents": "面向智能体"
+  },
+  "a11y": {
+    "skip": "跳到正文",
+    "language": "语言",
+    "close": "关闭"
+  },
+  "theme": {
+    "toLight": "切换到浅色模式",
+    "toDark": "切换到深色模式"
+  },
+  "hero": {
+    "eyebrow": "开源 · MIT · Cypress 和 Playwright",
+    "title": "始终与自身一致的视觉回归。",
+    "tagline": "same same. 精确到像素。",
+    "body": "两个运行器共用一种开放的清单格式。固定版本的渲染器让本地与 CI 截图逐字节一致。用取证式差异分析取代一团红色色块，基线审批直接在 Pull Request 中完成。",
+    "copy": "复制",
+    "copied": "已复制",
+    "docs": "阅读文档",
+    "soonNote": "现已可用：Cypress 插件、Playwright 插件和清单格式。即将推出：固定渲染器、取证式差异分析和在 Pull Request 中审批。"
+  },
+  "detect": {
+    "demo": "AI 检测流程示意",
+    "label": "AI 检测 · PR #2841",
+    "live": "演示",
+    "analysing": "正在分析 2 个区域",
+    "box1": "布局偏移 · +4px y · Δ0.42%",
+    "box2": "文本重排 · 价格行",
+    "row": {
+      "geometry": "几何向量",
+      "reflow": "文本重排",
+      "aa": "抗锯齿噪点"
+    },
+    "verdictLabel": "结论 · 置信度 0.94",
+    "verdict": "一处几何改动，而不是 5,812 条发现。符合“提高导航密度”的意图。",
+    "approve": "批准基线",
+    "hold": "暂缓"
+  },
+  "runs": {
+    "label": "支持"
+  },
+  "features": {
+    "title": "功能",
+    "available": "已提供",
+    "manifest": {
+      "title": "共享清单",
+      "body": "Cypress 与 Playwright 共用一种开放的清单格式，报告、机器人和审查工具可搭配任一运行器。"
+    },
+    "renderer": {
+      "title": "固定渲染器",
+      "body": "字体、抗锯齿和 GPU 差异都被固定，本地与 CI 截图因此逐字节一致。"
+    },
+    "forensic": {
+      "title": "取证式差异",
+      "body": "每处变化都会被归类为几何、文本重排或抗锯齿噪点，而不是一团红色色块。"
+    },
+    "approve": {
+      "title": "批准",
+      "body": "在 Pull Request 或 pixsame 平台中审查变更，由团队自行选择。两种方式批准的是同一批基线。"
+    }
+  },
+  "pricing": {
+    "title": "该免费的免费，该付费的随规模付费。",
+    "body": "核心开源且免费。团队可增加云端渲染和托管的基线历史；企业版另含 AI 自动评估器、SSO 和 SLA。",
+    "soon": "即将推出",
+    "compare": "比较套餐",
+    "note": "团队版和企业版即将推出。价格仅供参考，发布前可能调整。",
+    "tiers": {
+      "core": {
+        "name": "Core",
+        "price": "$0",
+        "unit": "",
+        "desc": "MIT 许可，可自行托管"
+      },
+      "team": {
+        "name": "Team",
+        "price": "$29",
+        "unit": "/开发者/月",
+        "desc": "云端渲染、30 天托管历史、含技术支持，可按需启用 AI 自动评估器"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "联系我们",
+        "unit": "",
+        "desc": "AI 自动评估器、SSO、SLA、48 小时内随叫随到的技术支持"
+      }
+    },
+    "table": {
+      "caption": "各套餐功能",
+      "capability": "功能",
+      "rows": {
+        "renderer": {
+          "label": "固定渲染器",
+          "core": "本地",
+          "team": "本地",
+          "enterprise": "本地"
+        },
+        "cloud": {
+          "label": "云端渲染",
+          "core": "—",
+          "team": "每月 5000 次",
+          "enterprise": "待定"
+        },
+        "evaluator": {
+          "label": "AI 自动评估器",
+          "core": "—",
+          "team": "有限额度，按用量付费",
+          "enterprise": "包含"
+        },
+        "history": {
+          "label": "托管基线历史",
+          "core": "—",
+          "team": "30 天",
+          "enterprise": "待定"
+        },
+        "support": {
+          "label": "支持",
+          "core": "社区",
+          "team": "包含",
+          "enterprise": "随叫随到，48 小时内响应"
+        }
+      }
+    },
+    "oss": {
+      "title": "开源，永久免费。",
+      "body": "所有运行在你本机和 CI 中的部分均采用 MIT 许可证。下面这些包现在就能用，或即将可用，且无需付费。",
+      "available": "已提供",
+      "cypress": "Cypress 插件",
+      "cypressBody": "面向 Cypress 的视觉回归：matchImage、运行器内的差异查看器，以及保存在你仓库中的基线。",
+      "manifest": "运行清单",
+      "manifestBody": "开放的、与运行器无关的 JSON 格式，用于描述每一次截图比较，规范位于 visual-regression.dev。",
+      "playwright": "Playwright plugin",
+      "playwrightBody": "与之相同的比较引擎和清单，用于 Playwright 项目。",
+      "renderer": "固定渲染器",
+      "rendererBody": "锁定浏览器、字体集和 GPU 路径，让本地与 CI 截图逐字节一致。",
+      "githubApp": "GitHub App",
+      "githubAppBody": "以检查形式展示差异，并直接在 Pull Request 中批准新基线。",
+      "vitest": "Vitest runner",
+      "vitestBody": "与之相同的比较引擎和清单，用于 Vitest 项目。"
+    }
+  },
+  "product": {
+    "crumb": "固定渲染器",
+    "title": "面向视觉回归的统一生态。",
+    "body": "pixsame 是一组不断壮大的开源工具，让视觉回归测试值得信赖：共享的格式、渲染器，以及在 Pull Request 中完成审查。Cypress 插件、Playwright 插件和清单现已可用，其余部分正在路上。",
+    "status": "Cypress 和 Playwright 插件：已提供 · 其余：即将推出",
+    "start": "安装插件",
+    "stats": {
+      "manifest": {
+        "value": "v1",
+        "label": "开放的清单格式"
+      },
+      "runners": {
+        "value": "3",
+        "label": "运行器：现有 Cypress 和 Playwright，Vitest 即将支持"
+      },
+      "license": {
+        "value": "MIT",
+        "label": "开源许可证"
+      }
+    },
+    "cypressCta": "了解 Cypress 插件",
+    "soon": {
+      "title": "即将推出",
+      "body": "生态的每个组成部分，以及它们如何协同工作。将鼠标悬停或聚焦在某个部分上即可查看它的作用，点击链接进入其页面。",
+      "eyebrow": "生态"
+    },
+    "groups": {
+      "runners": "测试运行器",
+      "standard": "共享格式",
+      "review": "Review"
+    },
+    "map": {
+      "cypress": {
+        "name": "Cypress 插件",
+        "body": "面向 Cypress 的 matchImage，带运行器内的差异查看器和批量审查。现已可用。"
+      },
+      "playwright": {
+        "name": "Playwright plugin",
+        "body": "相同的比较引擎和清单，用于 Playwright 项目。基线保留在你的仓库中。现已可用。"
+      },
+      "manifest": {
+        "name": "运行清单",
+        "body": "开放的、与运行器无关的 JSON 格式，描述每一次截图比较。现已可用。"
+      },
+      "renderer": {
+        "name": "渲染器",
+        "body": "字体、抗锯齿和 GPU 差异会被自动消除，本地与 CI 截图因此逐字节一致。"
+      },
+      "platform": {
+        "name": "变更审查平台",
+        "body": "服务器端渲染，加上面向整个团队的在线图像、差异与基线管理器。"
+      },
+      "evaluator": {
+        "name": "AI 自动评估器",
+        "body": "为每处变更分类并自动批准常规改动，让你只需关注真正重要的部分。"
+      },
+      "githubApp": {
+        "name": "GitHub App",
+        "body": "在 Pull Request 中以检查形式展示差异，并可一键批准新基线。"
+      },
+      "vitest": {
+        "name": "Vitest runner",
+        "body": "相同的比较引擎和清单，用于 Vitest 浏览器模式。基线保留在你的仓库中。"
+      }
+    },
+    "available": "已提供"
+  },
+  "soon": {
+    "status": "即将推出",
+    "githubApp": {
+      "title": "用于视觉审查的 GitHub 应用。",
+      "body": "检查运行和带图像差异的 Pull Request 评论，并可一键在 PR 中批准变更的基线。",
+      "b1": "图像差异直接显示在 PR 讨论中",
+      "b2": "无需离开 GitHub 即可批准或拒绝基线",
+      "b3": "兼容任一运行器的共享清单"
+    },
+    "playwright": {
+      "title": "面向 Playwright 的视觉回归。",
+      "body": "与 Cypress 插件相同的比较引擎和清单，用于 Playwright 项目。基线保留在你的仓库中。",
+      "b1": "基线保存在你的仓库",
+      "b2": "截图变化时显示差异",
+      "b3": "写出共享的运行清单"
+    },
+    "platform": {
+      "title": "pixsame 平台。",
+      "body": "服务器端渲染，加上在线图像与差异查看和管理工具，让整个团队都能审查和管理基线。",
+      "b1": "服务器渲染器，截图逐字节一致",
+      "b2": "在线图像、差异与基线管理器",
+      "b3": "AI auto-evaluator 自动处理常规变更（企业版提供，团队版有限额）"
+    },
+    "vitest": {
+      "title": "面向 Vitest 的视觉回归。",
+      "body": "与 Cypress 插件相同的比较引擎和清单，用于 Vitest 项目。基线保留在你的仓库中。",
+      "b1": "基线保存在你的仓库",
+      "b2": "截图变化时显示差异",
+      "b3": "写出共享的运行清单"
+    }
+  },
+  "waitlist": {
+    "title": "发布时通知我",
+    "emailLabel": "电子邮箱",
+    "placeholder": "you{'@'}company.com",
+    "submit": "通知我",
+    "sending": "正在发送…",
+    "success": "谢谢！我们已给你发送了一封邮件，请点击其中的按钮确认加入；之后准备好时我们只会再发一封邮件通知你。",
+    "error": "出了点问题，请重试。",
+    "consent": "我同意在该产品发布时以及之后收到关于它的邮件更新，包括与之相关的 pixsame 生态变化。我可随时撤回同意。详见{privacy}。",
+    "consentRequired": "请勾选此项以加入候补名单。"
+  },
+  "docs": {
+    "groups": {
+      "getting-started": "快速开始",
+      "reference": "参考",
+      "integrations": "集成"
+    },
+    "onThisPage": "本页内容",
+    "menu": "文档菜单",
+    "draft": "本页为机器翻译，尚未经过人工审校。以英文版本为准。",
+    "fallback": "本页尚未翻译，您正在阅读英文版本。"
+  },
+  "changelog": {
+    "body": "pixsame Cypress 插件的发布说明。",
+    "source": "Cypress 插件发布记录",
+    "title": "Cypress 插件更新日志",
+    "crumb": "Changelog",
+    "page": "第 {n} 页，共 {total} 页",
+    "prev": "Newer",
+    "next": "Older",
+    "pagination": "更新日志分页"
+  },
+  "legal": {
+    "updated": "Last updated: 17 October 2026",
+    "englishNotice": "法律文件仅以英文发布。英文是这些文件的工作语言，以免翻译引入错误。"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "body": "该页面不存在或已移动。",
+    "home": "返回首页"
+  },
+  "footer": {
+    "tagline": "始终与自身一致的视觉回归测试。",
+    "product": "产品",
+    "resources": "资源",
+    "legal": "法律",
+    "githubApp": "GitHub 应用",
+    "playwright": "Playwright",
+    "platform": "平台",
+    "privacy": "隐私",
+    "terms": "条款",
+    "brand": "Brand",
+    "vitest": "Vitest",
+    "contact": "联系我们",
+    "by": "由"
+  },
+  "crumb": {
+    "label": "面包屑导航",
+    "home": "首页"
+  },
+  "cypress": {
+    "crumb": "Cypress 插件",
+    "eyebrow": "开源 · MIT · Cypress",
+    "title": "面向 Cypress 的视觉回归。",
+    "body": "在任意测试中截图，与基线比较，并直接在 Cypress 运行器里查看差异。同时适用于 e2e 和组件测试。",
+    "docs": "阅读文档",
+    "changelog": "Changelog",
+    "npm": "npm",
+    "onThisPage": "本页内容",
+    "migrate": "从 {'@'}frsource 迁移"
+  },
+  "changelogs": {
+    "title": "更新日志",
+    "body": "每个 pixsame 集成的发布说明。"
+  },
+  "contact": {
+    "title": "联系我们",
+    "heading": "与我们联系",
+    "intro": "有问题、反馈或项目想法？欢迎来信。",
+    "name": "姓名",
+    "email": "电子邮箱",
+    "message": "留言",
+    "submit": "发送消息",
+    "sending": "发送中…",
+    "success": "谢谢！我们会尽快回复。",
+    "error": "出了点问题。请重试，或直接给我们发邮件。",
+    "required": "请填写此项。",
+    "invalidEmail": "请输入有效的电子邮箱。",
+    "unavailable": "联系表单暂不可用，请直接给我们发邮件。",
+    "emailLabel": "邮箱",
+    "company": "公司",
+    "taxIds": "税号",
+    "consent": "我同意使用我的信息来回复我的留言。详见{privacy}。",
+    "consentRequired": "请勾选此项以发送留言。"
+  },
+  "company": {
+    "name": "FRS JAKUB FREISLER",
+    "address1": "al. Kijowska 48/24",
+    "address2": "30-079 Kraków, 波兰",
+    "vat": "PL6783179514",
+    "nip": "6783179514",
+    "email": "pixsame{'@'}frsource.org"
+  },
+  "translate": {
+    "broken": "翻译有问题？帮助我们，自己动手修改。",
+    "missing": "还没有翻译？帮助我们，自己动手翻译。"
+  },
+  "agents": {
+    "seoTitle": "面向编程智能体的 pixsame：这次修改改变了什么？",
+    "seoDescription": "pixsame snap 逐个元素地告诉编程智能体，它的修改让页面发生了哪些变化。在我们的基准测试中，Claude 和 Gemini 漏掉的变化远少于只看截图时，成本只有三分之一。",
+    "eyebrow": "面向编程智能体",
+    "title": "看截图，智能体只能猜。pixsame 直接告诉它。",
+    "tagline": "一条命令，逐个元素说明一次修改让页面发生了哪些变化。",
+    "body": "智能体修改了一个组件，想知道页面看起来是否依然正常。只有两张截图时，它得自己找出差异。pixsame snap 把差异以文本形式输出：哪个元素、哪项样式、从什么值变成什么值，以及哪些它本来没打算动的地方也变了。",
+    "benchmarkCta": "查看数据",
+    "terminal": {
+      "label": "智能体读到的内容",
+      "demo": "一次修改之后 pixsame snap 的输出示例"
+    },
+    "stats": {
+      "label": "四个数字看基准测试",
+      "claude": {
+        "value": "18 → 3",
+        "label": "290 处变化中 Claude Sonnet 5.5 漏掉的数量：先看两张截图，再用 snap"
+      },
+      "gemini": {
+        "value": "24 → 0",
+        "label": "同样的 290 处变化中 Gemini 4 Carbon 漏掉的数量"
+      },
+      "cost": {
+        "value": "1/3",
+        "label": "Claude 根据 snap 输出检查一次的成本，相当于看两张截图的三分之一。Gemini 则不到五分之一。"
+      },
+      "invented": {
+        "value": "13 → 0",
+        "label": "36 组完全相同的截图中，Gemini 列出了差异的组数：单独判断时，以及配合 pixsame 时"
+      }
+    },
+    "bench": {
+      "eyebrow": "基准测试",
+      "title": "两个模型，在我们的页面和别人的页面上。",
+      "body": "每个模型都拿到两次同样的已改动页面：一次是两张截图，一次附上 pixsame 对它们的描述。我们统计的是它没有找到的变化。页面、测试框架和每一个回答都在仓库里。",
+      "screenshots": "两张截图",
+      "pixsame": "配合 pixsame",
+      "missed": "漏掉 {count} 处",
+      "ours": {
+        "title": "我们的页面",
+        "body": "290 处单项 CSS 变化，分布在十个页面上，snap 从未针对这些页面做过调整"
+      },
+      "diffspot": {
+        "title": "DiffSpot",
+        "body": "234 组有变化的真实网页，来自 Tencent 的一项基准测试"
+      },
+      "note1": "DiffSpot 只提供截图，不提供页面，所以 snap 无法在那里运行。DiffSpot 的柱形显示的是 pixsame 的像素比较。",
+      "note2": "Claude 在 Claude Code 中运行，Gemini 通过其 API 运行。Claude 在我们页面上的柱形来自最终那次运行，当时三处遗漏尚未修复。Gemini 是在修复之后运行的，此时 Claude 看截图漏掉 17 处，看 snap 输出则没有遗漏。",
+      "note3": "每处变化都只是一个元素上的一个 CSS 属性。真实的修改涉及的会更多。",
+      "link": "阅读完整的基准测试"
+    },
+    "blind": {
+      "eyebrow": "截图失灵的地方",
+      "title": "几像素的间距，在截图上看不出来。",
+      "body": "两个模型都能从截图中很好地读出颜色和大幅度的移动。它们漏掉的是细微之处，而修改无意间弄坏的恰恰是这些。",
+      "lineHeight": {
+        "title": "行高",
+        "body": "看截图时，Claude 和 Gemini 都只在 10 例中找到 1 例，用 snap 时 10 例全部找到。"
+      },
+      "letterSpacing": {
+        "title": "字间距",
+        "body": "看截图时，Gemini 在 10 例中找到 5 例，用 snap 时 10 例全部找到。"
+      },
+      "padding": {
+        "title": "内边距",
+        "body": "看截图时，Claude 在 10 例中找到 7 例，用 snap 时 10 例全部找到。"
+      },
+      "invented": {
+        "title": "并不存在的差异",
+        "body": "在 36 组完全相同的截图中，Gemini 有 13 组列出了差异；pixsame 告诉它没有任何像素不同之后，一组也没有。"
+      }
+    },
+    "loop": {
+      "eyebrow": "工作原理",
+      "title": "捕获，修改，再捕获。",
+      "before": {
+        "title": "修改之前",
+        "body": "智能体对即将修改的页面运行 snap。第一次捕获就是之后各次捕获的比较对象。"
+      },
+      "after": {
+        "title": "修改之后",
+        "body": "再运行一次同样的命令。它输出的每一行都是一个事实：某个元素被添加、移除、移动或改变了尺寸，或者某项样式从一个值变成了另一个值。"
+      },
+      "only": {
+        "title": "还有别的地方变了吗？",
+        "body": "通过 --only，智能体指明它打算修改的元素。其余的一切都会标记为 OUTSIDE 并最先输出，命令以退出码 1 结束。"
+      },
+      "hook": {
+        "title": "如果智能体忘了看呢",
+        "body": "pixsame init --hook 会为 Claude Code 添加一个 Stop hook。在智能体结束工作之前，它捕获过的页面会被再次检查，它还没看到的变化会被告知给它。这个钩子绝不会困住智能体：开发服务器没有运行时，它什么也不说。"
+      }
+    },
+    "facts": {
+      "eyebrow": "配置",
+      "title": "无需事先配置。",
+      "noTest": {
+        "title": "不需要测试",
+        "body": "只要是开发服务器能响应的地址，它都能用。"
+      },
+      "chrome": {
+        "title": "用已有的 Chrome",
+        "body": "不下载任何东西，在 Cypress 项目中也一样。"
+      },
+      "git": {
+        "title": "不提交任何东西",
+        "body": "捕获结果保存在 .pixsame/snaps 中，这个文件夹会让 git 忽略它自己。"
+      },
+      "flicker": {
+        "title": "闪动不计入",
+        "body": "每次捕获都会进行两遍。时钟或轮播图在两遍之间的不同，不会被报告为变化。"
+      },
+      "skills": {
+        "title": "任何能读取技能的智能体",
+        "body": "pixsame-verify 技能遵循 Agent Skills 格式，Claude Code、Cursor、Codex 和 Copilot 都能读取这种格式。"
+      },
+      "free": {
+        "title": "免费，MIT",
+        "body": "命令和技能都是开源的。"
+      }
+    },
+    "cta": {
+      "title": "让智能体自己检查自己的工作。",
+      "body": "在项目中运行一条命令，就能安装教会智能体这套流程的技能，以及确保流程得到执行的钩子。",
+      "reference": "阅读 snap 参考文档"
+    },
+    "home": {
+      "title": "让智能体自己检查它的修改。",
+      "body": "智能体修改组件之后，pixsame snap 用文本说明页面上变了什么：哪个元素、哪项样式、从什么值变成什么值。不需要测试，用的是已有的 Chrome。",
+      "cta": "面向编程智能体的 pixsame"
+    }
+  }
+}

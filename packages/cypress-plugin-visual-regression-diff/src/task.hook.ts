@@ -1,27 +1,57 @@
 import fs from 'fs';
-import pixelmatch from 'pixelmatch';
+import type pixelmatch from 'pixelmatch';
 
 type PixelmatchOptions = NonNullable<Parameters<typeof pixelmatch>[5]>;
 import { moveFile } from 'move-file';
 import path from 'path';
-import { FILE_SUFFIX, TASK } from './constants';
+import { FILE_SUFFIX, TASK, type PathVariables } from './constants';
 import { getPluginConfig } from './version.utils';
 import {
-  cleanupUnused,
-  decodePNG,
-  encodePNG,
-  getImageSize,
-  scaleImage,
-  isImageCurrentVersion,
-  addPNGMetadata,
-} from './image.utils';
+  analysisOf,
+  OLD_BASELINES_NOTICE,
+  pinsOf,
+  pngSize,
+  readLayout,
+  withAnalysis,
+  writeLayout,
+  type Environment,
+  type Layout,
+} from '@pixsame/analysis';
+import type { LayoutPayload } from './layout.utils';
+import { getComparer } from './compare.utils';
+import { cleanupUnused, scaleImage, addPNGMetadata } from './image.utils';
+import {
+  dropSpecEntries,
+  getManifestWriter,
+  markManifestEntryApproved,
+  type ManifestConfig,
+} from './manifest.utils';
 import {
   generateScreenshotPath,
   resetScreenshotNameCache,
 } from './screenshotPath.utils';
-import type { CompareImagesTaskReturn, PendingDiffRecord } from './types';
+import type {
+  CompareImagesTaskReturn,
+  ManifestExtra,
+  ManifestRenderer,
+  ManifestTarget,
+  OverlayPin,
+  PendingDiffRecord,
+} from './types';
 
 let pendingDiffs: PendingDiffRecord[] = [];
+
+let toldAboutOldBaselines = false;
+/** Says once per run, in the terminal, that a baseline has no page layout. */
+const noteOldBaseline = () => {
+  if (toldAboutOldBaselines) return;
+  toldAboutOldBaselines = true;
+  process.stderr.write(`[pixsame] ${OLD_BASELINES_NOTICE}\n`);
+};
+/** Lets the next run tell again; for tests. */
+export const resetOldBaselineNotice = () => {
+  toldAboutOldBaselines = false;
+};
 
 export type CompareImagesCfg = {
   scaleFactor: number;
@@ -32,9 +62,21 @@ export type CompareImagesCfg = {
   updateImages: boolean | 'failures-only';
   maxDiffThreshold: number;
   diffConfig: PixelmatchOptions;
+  /** Describe what changed when the comparison finds differences. Default `true`. */
+  analysis?: boolean;
+  /** The page as the screenshot was taken, from the browser. */
+  layout?: LayoutPayload;
+  // test context, only used for the run manifest
+  specPath?: string;
+  testTitlePath?: string[];
+  currentRetryNumber?: number;
+  /** What the screenshot shows (browser, viewport, OS), where it differs from the run's `target`. */
+  target?: ManifestTarget;
+  /** The resolved `matchImage` options, recorded as `extra.pixsame.options`. */
+  options?: Record<string, unknown>;
+  /** Where the pixels of `imgNew` came from; a `native` renderer is derived from `target.browser` when omitted. */
+  renderer?: ManifestRenderer;
 };
-
-const round = (n: number) => Math.ceil(n * 1000) / 1000;
 
 const unlinkSyncSafe = (path: string) =>
   fs.existsSync(path) && fs.unlinkSync(path);
@@ -46,15 +88,11 @@ const diffPathFor = (actualPath: string) => {
   return diffPath === actualPath ? null : diffPath;
 };
 
-const removeStaleDiff = (actualPath: string) => {
-  const diffPath = diffPathFor(actualPath);
-  if (diffPath) unlinkSyncSafe(diffPath);
-};
-
 export const getScreenshotPathInfoTask = (cfg: {
   titleFromOptions: string;
   imagesPath: string;
   specPath: string;
+  pathVariables: PathVariables;
   currentRetryNumber: number;
   testId: string;
 }) => {
@@ -63,23 +101,32 @@ export const getScreenshotPathInfoTask = (cfg: {
   return { screenshotPath, title: path.basename(screenshotPath, '.png') };
 };
 
-export const cleanupImagesTask = (config: Cypress.PluginConfigOptions) => {
+export const cleanupImagesTask = (
+  config: Cypress.PluginConfigOptions,
+  { specPath }: { specPath?: string } = {},
+) => {
   if (getPluginConfig(config, 'pluginVisualRegressionCleanupUnusedImages')) {
     cleanupUnused(config);
   }
 
   resetScreenshotNameCache();
+  if (specPath) dropSpecEntries(config, specPath);
 
   return null;
 };
 
-export const approveImageTask = async ({
-  img,
-  imgOld,
-}: {
-  img: string;
-  imgOld?: string;
-}) => {
+export const approveImageTask = async (
+  config: ManifestConfig,
+  {
+    img,
+    imgOld,
+    specPath,
+  }: {
+    img: string;
+    imgOld?: string;
+    specPath?: string;
+  },
+) => {
   const oldImg = imgOld ?? img.replace(FILE_SUFFIX.actual, '');
   unlinkSyncSafe(oldImg);
 
@@ -87,152 +134,169 @@ export const approveImageTask = async ({
   unlinkSyncSafe(diffImg);
 
   await moveFile(img, oldImg);
+  markManifestEntryApproved(config, { img, imgOld: oldImg, specPath });
 
   return null;
 };
 
+/**
+ * The layout from the browser with the scale of the image that was really
+ * written: device scale, a forced scale factor and cropping all show up in it,
+ * so it is measured, never assumed.
+ */
+const layoutOf = (
+  payload: LayoutPayload | undefined,
+  png: Uint8Array,
+  env?: Environment,
+): Layout | undefined => {
+  const image = pngSize(png);
+  if (!payload || !image || payload.size.width <= 0) return;
+  const scale = image.width / payload.size.width;
+  return {
+    ...(env && { env }),
+    size: { width: payload.size.width, height: image.height / scale },
+    scale,
+    count: payload.count,
+    root: payload.root,
+  };
+};
+
+/** What renders this screenshot: the machine and the browser Cypress drives (`cy.screenshot` draws in that browser). */
+const environmentOf = ({
+  target,
+}: Pick<CompareImagesCfg, 'target'>): Environment | undefined =>
+  target?.os?.name
+    ? {
+        os: target.os.name,
+        ...(target.browser?.name && { browser: target.browser.name }),
+        ...(target.browser?.version && {
+          browserVersion: target.browser.version,
+        }),
+      }
+    : undefined;
+
+/** The resolved `matchImage` options go under the plugin's own `extra` namespace. */
+const manifestExtraOf = (
+  options: Record<string, unknown> | undefined,
+): ManifestExtra | undefined =>
+  options ? { pixsame: { options } } : undefined;
+
 export const compareImagesTask = async (
-  cypressConfig: { testingType?: string },
+  cypressConfig: ManifestConfig,
   cfg: CompareImagesCfg,
 ): Promise<CompareImagesTaskReturn> => {
-  const messages = [] as string[];
   // Stamp the screenshot with plugin metadata exactly once, so that every file
-  // derived from it (baseline via moveFile, kept .actual.png, manual rename)
-  // carries FRSOURCE_CPVRD_V and won't be silently rewritten on the next run.
-  const rawImgNewBuffer = addPNGMetadata(
-    cypressConfig,
-    await scaleImage(fs.readFileSync(cfg.imgNew), cfg.scaleFactor),
+  // derived from it (baseline, kept .actual.png, manual rename) carries
+  // FRSOURCE_CPVRD_V and won't be silently rewritten on the next run.
+  const scaledImgNew = await scaleImage(
+    fs.readFileSync(cfg.imgNew),
+    cfg.scaleFactor,
   );
-  fs.writeFileSync(cfg.imgNew, rawImgNewBuffer);
-  let imgDiff: number | undefined;
-  let imgNewBase64: string, imgOldBase64: string, imgDiffBase64: string;
-  let error = false;
-
-  if (fs.existsSync(cfg.imgOld) && cfg.updateImages !== true) {
-    const rawImgOldBuffer = fs.readFileSync(cfg.imgOld);
-    const [imgNewSize, imgOldSize] = await Promise.all([
-      getImageSize(rawImgNewBuffer),
-      getImageSize(rawImgOldBuffer),
-    ]);
-    const isImgSizeDifferent =
-      imgNewSize.height !== imgOldSize.height ||
-      imgNewSize.width !== imgOldSize.width;
-
-    const size = {
-      width: Math.max(imgNewSize.width, imgOldSize.width),
-      height: Math.max(imgNewSize.height, imgOldSize.height),
-    };
-    const { width, height } = size;
-
-    // both images are decoded straight to the common size, so the same-size
-    // case is just a decode and the mismatch case pads in the same pass
-    const [imgNew, imgOld] = await Promise.all([
-      decodePNG(rawImgNewBuffer, imgNewSize, size),
-      decodePNG(rawImgOldBuffer, imgOldSize, size),
-    ]);
-
-    const diff = Buffer.alloc(width * height * 4);
-    // pixelmatch's own default: anti-aliased edge pixels are detected and not
-    // counted, which removes most of the cross-OS text rendering noise
-    const diffConfig = Object.assign({ includeAA: false }, cfg.diffConfig);
-
-    const diffPixels = pixelmatch(
-      imgNew,
-      imgOld,
-      diff,
-      width,
-      height,
-      diffConfig,
+  const layout =
+    cfg.analysis === false
+      ? undefined
+      : layoutOf(cfg.layout, scaledImgNew, environmentOf(cfg));
+  const markedImgNew = addPNGMetadata(cypressConfig, scaledImgNew);
+  // the layout goes into the PNG, so it is there when this screenshot becomes a baseline
+  const stampedImgNew = layout
+    ? Buffer.from(writeLayout(markedImgNew, layout))
+    : markedImgNew;
+  const baselineBytes =
+    layout && fs.existsSync(cfg.imgOld)
+      ? fs.readFileSync(cfg.imgOld)
+      : undefined;
+  const baselineLayout = baselineBytes ? readLayout(baselineBytes) : undefined;
+  // a baseline that exists but carries no layout of this version
+  const hadNoLayout = baselineBytes !== undefined && !baselineLayout;
+  const comparer = await getComparer(
+    getManifestWriter(cypressConfig),
+    cypressConfig,
+  );
+  const compare = () =>
+    comparer.compare(
+      {
+        name: path
+          .basename(cfg.imgNew)
+          .replace(`${FILE_SUFFIX.actual}.png`, ''),
+        actual: stampedImgNew,
+        files: {
+          baseline: cfg.imgOld,
+          actual: cfg.imgNew,
+          diff: diffPathFor(cfg.imgNew) ?? undefined,
+        },
+        test: {
+          filePath: cfg.specPath ?? '',
+          titlePath: cfg.testTitlePath ?? [],
+          retry: cfg.currentRetryNumber ?? 0,
+        },
+        target: cfg.target,
+        extra: manifestExtraOf(cfg.options),
+        entry: { renderer: cfg.renderer },
+        options: {
+          limits: { maxDiffRatio: cfg.maxDiffThreshold },
+          engineOptions: { ...cfg.diffConfig },
+          update:
+            cfg.updateImages === true
+              ? 'all'
+              : cfg.updateImages === 'failures-only'
+                ? 'failures-only'
+                : 'none',
+          onMissingBaseline: cfg.createMissingImages ? 'create' : 'fail',
+        },
+      },
+      { include: ['baseline', 'actual', 'diff'] },
     );
-    imgDiff = diffPixels / (width * height);
+  const { entry, images } = await (cfg.analysis === false
+    ? compare()
+    : withAnalysis(compare, {
+        layout:
+          layout && baselineLayout
+            ? { baseline: baselineLayout, actual: layout }
+            : undefined,
+        environment: { baseline: baselineLayout?.env, actual: layout?.env },
+      }));
 
-    if (isImgSizeDifferent) {
-      messages.push(
-        `Warning: Images size mismatch - new screenshot is ${imgNewSize.width}px by ${imgNewSize.height}px while old one is ${imgOldSize.width}px by ${imgOldSize.height} (width x height).`,
-      );
-    }
+  // a replaced baseline got its layout just now
+  const oldBaseline = hadNoLayout && entry.status !== 'updated';
+  if (oldBaseline) noteOldBaseline();
 
-    if (imgDiff > cfg.maxDiffThreshold) {
-      messages.unshift(
-        `Image diff factor (${round(
-          imgDiff * 100,
-        )}%) is bigger than maximum threshold option ${round(cfg.maxDiffThreshold * 100)}%.`,
-      );
-      error = true;
-    }
+  // each change that has a place on the screenshot, in percent of it
+  const analysis = analysisOf(entry);
+  const found = analysis?.facts ? pinsOf(analysis) : undefined;
+  const size =
+    found?.pins.length && images.actual ? pngSize(images.actual) : undefined;
+  const pins: OverlayPin[] | undefined =
+    found && size
+      ? found.pins.map(({ number, kind, side, text, boxes }) => ({
+          number,
+          kind,
+          side,
+          text,
+          boxes: boxes.map((box) => ({
+            left: (box.x / size.width) * 100,
+            top: (box.y / size.height) * 100,
+            width: (box.width / size.width) * 100,
+            height: (box.height / size.height) * 100,
+          })),
+        }))
+      : undefined;
 
-    const diffBuffer = await encodePNG(diff, size);
-    // the images only need re-encoding when they were padded - otherwise the
-    // PNG bytes already in hand are exactly the compared image
-    const [imgNewPNG, imgOldPNG] = isImgSizeDifferent
-      ? await Promise.all([encodePNG(imgNew, size), encodePNG(imgOld, size)])
-      : [rawImgNewBuffer, rawImgOldBuffer];
-    imgNewBase64 = imgNewPNG.toString('base64');
-    imgDiffBase64 = diffBuffer.toString('base64');
-    imgOldBase64 = imgOldPNG.toString('base64');
-
-    if (error && cfg.updateImages === 'failures-only') {
-      await moveFile(cfg.imgNew, cfg.imgOld);
-      // a diff image left by an earlier failed attempt is stale now
-      removeStaleDiff(cfg.imgNew);
-      error = false;
-      messages[0] = messages[0].replace(
-        'is bigger than maximum threshold option',
-        'was bigger than maximum threshold option (baseline updated):',
-      );
-    } else if (error) {
-      fs.writeFileSync(
-        cfg.imgNew.replace(FILE_SUFFIX.actual, FILE_SUFFIX.diff),
-        addPNGMetadata(cypressConfig, diffBuffer),
-      );
-    } else {
-      removeStaleDiff(cfg.imgNew);
-      if (!isImageCurrentVersion(rawImgOldBuffer)) {
-        await moveFile(cfg.imgNew, cfg.imgOld);
-      } else {
-        // don't overwrite file if it's the same (imgDiff < cfg.maxDiffThreshold && !isImgSizeDifferent)
-        fs.unlinkSync(cfg.imgNew);
-      }
-    }
-  } else {
-    // there is no "old screenshot" or screenshots should be immediately updated
-    imgDiff = 0;
-    imgNewBase64 = '';
-    imgDiffBase64 = '';
-    imgOldBase64 = '';
-    if (cfg.createMissingImages) {
-      await moveFile(cfg.imgNew, cfg.imgOld);
-      removeStaleDiff(cfg.imgNew);
-    } else {
-      error = true;
-      messages.unshift(
-        `Baseline image is missing at path: "${cfg.imgOld}". Provide a baseline image or enable "createMissingImages" option in plugin configuration.`,
-      );
-    }
-  }
-
-  if (typeof imgDiff !== 'undefined') {
-    if (!error) {
-      messages.unshift(
-        `Image diff factor (${round(
-          imgDiff * 100,
-        )}%) is within boundaries of maximum threshold option ${round(cfg.maxDiffThreshold * 100)}%.`,
-      );
-    }
-
-    return {
-      error,
-      message: messages.join('\n'),
-      imgDiff,
-      imgNewBase64,
-      imgDiffBase64,
-      imgOldBase64,
-      maxDiffThreshold: cfg.maxDiffThreshold,
-    };
-  }
-
-  /* c8 ignore next */
-  return null;
+  // the images of a comparison that ran; a created or replaced baseline has none to show
+  const base64 = (bytes?: Uint8Array) =>
+    bytes && images.baseline ? Buffer.from(bytes).toString('base64') : '';
+  return {
+    error: entry.status === 'failed' || entry.status === 'missing-baseline',
+    message: entry.message ?? '',
+    imgDiff: entry.comparison.diffRatio,
+    imgNewBase64: base64(images.actual),
+    imgDiffBase64: base64(images.diff),
+    imgOldBase64: base64(images.baseline),
+    maxDiffThreshold: cfg.maxDiffThreshold,
+    description: analysis?.description,
+    ...(pins && { pins }),
+    ...(found?.rest.length && { rest: found.rest }),
+    ...(oldBaseline && { oldBaseline }),
+  };
 };
 
 export const doesFileExistTask = ({ path }: { path: string }) =>
@@ -257,7 +321,7 @@ export const initTaskHook = (config: Cypress.PluginConfigOptions) => ({
   [TASK.getScreenshotPathInfo]: getScreenshotPathInfoTask,
   [TASK.cleanupImages]: cleanupImagesTask.bind(undefined, config),
   [TASK.doesFileExist]: doesFileExistTask,
-  [TASK.approveImage]: approveImageTask,
+  [TASK.approveImage]: approveImageTask.bind(undefined, config),
   [TASK.compareImages]: compareImagesTask.bind(undefined, config),
   [TASK.processImgPath]: processImgPathTask,
   [TASK.recordPendingDiff]: recordPendingDiffTask,

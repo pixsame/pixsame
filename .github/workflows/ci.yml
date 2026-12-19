@@ -1,4 +1,8 @@
 name: CI
+# Always triggered, because the required status checks (lint, test, test-integration-coverage) must
+# report on every PR: a workflow skipped by `paths-ignore` leaves them pending and blocks the merge.
+# The `changes` job decides instead, and a job skipped by `if` counts as passing.
+# The website has its own workflow (website.yml) with the opposite path filter.
 on:
   pull_request:
     branches:
@@ -7,9 +11,54 @@ on:
     branches:
       - main
 
+env:
+  # The plugin jobs never need the website or its Nuxt toolchain (billed minutes).
+  PLUGIN_INSTALL_FILTER: --filter '!@pixsame/website' --filter '!@pixsame/ui-layer'
+
 jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      plugin: ${{ steps.filter.outputs.plugin }}
+      conformance: ${{ steps.conformance.outputs.conformance }}
+    steps:
+      # On push the filter diffs commits locally; on pull_request it uses the API.
+      - uses: actions/checkout@v7
+        if: github.event_name != 'pull_request'
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          predicate-quantifier: every
+          filters: |
+            plugin:
+              - '**'
+              - '!apps/**'
+              - '!packages/ui-layer/**'
+              - '!.github/workflows/website.yml'
+
+      # The conformance suite spawns real Cypress and Playwright runs (the most
+      # expensive job), so it only runs when one of the adapters, the suite or
+      # what installs them changes.
+      - uses: dorny/paths-filter@v4
+        id: conformance
+        with:
+          filters: |
+            conformance:
+              - 'packages/cypress-plugin-visual-regression-diff/**'
+              - 'packages/playwright-visual-regression-diff/**'
+              - 'packages/analysis/**'
+              - 'packages/conformance/**'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/setup/**'
+
   lint:
     name: lint
+    needs: [changes]
+    if: ${{ needs.changes.outputs.plugin == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -18,31 +67,41 @@ jobs:
         with:
           # the only job that saves the cache (fastest job, never on the critical path)
           save-cache: 'true'
+          install-filter: ${{ env.PLUGIN_INSTALL_FILTER }}
       - run: pnpm lint:ci
       - run: pnpm format:ci
 
   test:
     name: test
+    needs: [changes]
+    if: ${{ needs.changes.outputs.plugin == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: pnpm --filter cypress-plugin-visual-regression-diff -r build
+        with:
+          install-filter: ${{ env.PLUGIN_INSTALL_FILTER }}
+      # with its workspace dependencies (@pixsame/analysis)
+      - run: pnpm --filter 'cypress-plugin-visual-regression-diff...' -r build
       - name: Test e2e
         run: pnpm test:e2e:ci
       - name: Test component-testing
         run: pnpm test:ct:ci
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: test
           path: |
             examples/next/**/*.png
             examples/next/**/*.jpg
             examples/next/**/*.jpeg
+            examples/next/cypress/screenshots/visual-regression-manifest.*.json
 
   test-integration-coverage:
     name: test-integration-coverage
+    needs: [changes]
+    if: ${{ needs.changes.outputs.plugin == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -51,6 +110,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
+        with:
+          install-filter: ${{ env.PLUGIN_INSTALL_FILTER }}
+      - name: Build the package the adapters import
+        run: pnpm --filter @pixsame/analysis build
       - name: Test integration (with coverage)
         run: pnpm test:integration:ci
       - name: Upload coverage to Qlty
@@ -59,6 +122,29 @@ jobs:
         with:
           oidc: true
           files: ${{github.workspace}}/packages/*/coverage/lcov.info
+
+  conformance:
+    name: conformance
+    needs: [changes]
+    if: ${{ needs.changes.outputs.conformance == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          install-filter: ${{ env.PLUGIN_INSTALL_FILTER }}
+      - name: Build the adapters
+        run: pnpm --filter '@pixsame/cypress-plugin-visual-regression-diff...' --filter '@pixsame/playwright-visual-regression-diff...' build
+      - name: Cache Playwright browsers 📦
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: v1-${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Install Chromium for Playwright
+        run: pnpm --filter @pixsame/conformance exec playwright install --with-deps chromium
+      - name: Run the conformance suite
+        run: pnpm --filter @pixsame/conformance test:conformance:ci
 
   prepare-release:
     name: detect changes, bump package versions, generate changelog and commit it to main branch
@@ -79,23 +165,30 @@ jobs:
           default-branch: main
           monorepo-tags: true
 
-  build-and-release:
-    name: build and release
+  release:
+    name: release (stable when release-please cut one, otherwise a canary)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: [prepare-release]
-    if: needs.prepare-release.outputs.releases_created
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) + provenance
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with:
-          registry-url: 'https://registry.npmjs.org'
+          install-filter: ${{ env.PLUGIN_INSTALL_FILTER }}
       - name: Build packages to get cross-references working 🔧
         run: pnpm build
-      - name: Release package
-        run: pnpm publish -r
+      - name: Release packages under latest
+        if: ${{ needs.prepare-release.outputs.releases_created == 'true' }}
+        run: node scripts/publish.mjs
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish a canary of this commit under the canary dist-tag
+        if: ${{ needs.prepare-release.outputs.releases_created != 'true' }}
+        run: node scripts/publish.mjs --canary
+        env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

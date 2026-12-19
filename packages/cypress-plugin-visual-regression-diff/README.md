@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://www.npmjs.com/package/@frsource/cypress-plugin-visual-regression-diff">
-    <img src="https://img.shields.io/npm/v/@frsource/cypress-plugin-visual-regression-diff.svg" alt="NPM version badge">
+  <a href="https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff">
+    <img src="https://img.shields.io/npm/v/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="NPM version badge">
   </a>
-  <a href="https://www.npmjs.com/package/@frsource/cypress-plugin-visual-regression-diff">
-    <img src="https://img.shields.io/npm/dt/@frsource/cypress-plugin-visual-regression-diff.svg" alt="NPM total downloads badge">
+  <a href="https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff">
+    <img src="https://img.shields.io/npm/dt/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="NPM total downloads badge">
   </a>
   <a href="https://qlty.sh/gh/FRSOURCE/projects/cypress-plugin-visual-regression-diff">
     <img src="https://qlty.sh/gh/FRSOURCE/projects/cypress-plugin-visual-regression-diff/maintainability.svg" alt="Qlty maintainability badge">
@@ -14,17 +14,19 @@
   <a href="https://github.com/semantic-release/semantic-release">
     <img src="https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg" alt="semantic-relase badge">
   </a>
-  <a href="https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/FRSOURCE/cypress-plugin-visual-regression-diff.svg" alt="license MIT badge">
+  <a href="https://github.com/pixsame/pixsame/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/pixsame/pixsame.svg" alt="license MIT badge">
   </a>
 </p>
 
 <p align="center">
-  <img src="https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/blob/main/assets/logo.svg" alt="Cypress Plugin Visual Regression Diff logo" height="120px"/>
+  <img src="https://github.com/pixsame/pixsame/blob/main/assets/logo.svg" alt="Cypress Plugin Visual Regression Diff logo" height="120px"/>
 </p>
 
 <h1 align="center">Plugin for Cypress - Visual Regression Diff</h1>
 <p align="center">Perform visual regression test with a nice GUI as help. 💅 <i>Only&nbsp;for&nbsp;Cypress!</i> Both e2e and component-testing compatible 💪</p>
+
+> 📣 **We've just become pixsame, and our ecosystem is growing!** Read the [official announcement](https://github.com/pixsame/pixsame/issues/437) for more details.
 
 <p align="center">
   <a href="#getting-started">Getting Started</a>
@@ -33,9 +35,11 @@
   ·
   <a href="#faq">FAQ</a>
   ·
-  <a href="https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/issues">File an Issue</a>
+  <a href="#migrating-from-frsourcecypress-plugin-visual-regression-diff">Migrating from @frsource</a>
   ·
-  <a href="https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/discussions">Have a question or an idea?</a>
+  <a href="https://github.com/pixsame/pixsame/issues">File an Issue</a>
+  ·
+  <a href="https://github.com/pixsame/pixsame/discussions">Have a question or an idea?</a>
   <br>
 </p>
 
@@ -62,13 +66,13 @@ The plugin requires Node.js 20.9 or newer. You can install this library using yo
 
 ```bash
 # npm
-npm install --save-dev @frsource/cypress-plugin-visual-regression-diff
+npm install --save-dev @pixsame/cypress-plugin-visual-regression-diff
 
 # yarn
-yarn add -D @frsource/cypress-plugin-visual-regression-diff
+yarn add -D @pixsame/cypress-plugin-visual-regression-diff
 
 # pnpm
-pnpm add -D @frsource/cypress-plugin-visual-regression-diff
+pnpm add -D @pixsame/cypress-plugin-visual-regression-diff
 ```
 
 Next, you need to import the library:
@@ -77,19 +81,18 @@ Next, you need to import the library:
 
 ```ts
 // typescript / ES6
-import '@frsource/cypress-plugin-visual-regression-diff';
+import '@pixsame/cypress-plugin-visual-regression-diff';
 
 // javascript
-require('@frsource/cypress-plugin-visual-regression-diff');
+require('@pixsame/cypress-plugin-visual-regression-diff');
 ```
 
-- secondly:
-  - (for Cypress 10.0+) in `cypress.config.js` (or `cypress.config.ts`):
+- secondly, in `cypress.config.js` (or `cypress.config.ts`):
 
 ```ts
 // typescript / ES6
 import { defineConfig } from 'cypress';
-import { initPlugin as initVisualRegressionPlugin } from '@frsource/cypress-plugin-visual-regression-diff/plugins';
+import { initPlugin as initVisualRegressionPlugin } from '@pixsame/cypress-plugin-visual-regression-diff/plugins';
 
 export default defineConfig({
   // initPlugin must be called in the section where it is used: e2e or component
@@ -104,33 +107,6 @@ export default defineConfig({
     },
   },
 });
-```
-
-- (for Cypress <10.0) in your plugins file (located by default in `cypress/plugins/index.js`):
-
-```ts
-// typescript / ES6
-import { initPlugin as initVisualRegressionPlugin } from '@frsource/cypress-plugin-visual-regression-diff/plugins';
-
-export default function (
-  on: Cypress.PluginEvents,
-  config: Cypress.PluginConfigOptions,
-) {
-  initVisualRegressionPlugin(on, config);
-
-  return config;
-}
-
-// javascript
-const {
-  initPlugin: initVisualRegressionPlugin,
-} = require('@frsource/cypress-plugin-visual-regression-diff/plugins');
-
-module.exports = function (on, config) {
-  initVisualRegressionPlugin(on, config);
-
-  return config;
-};
 ```
 
 That's it - now let's see how to use the library in [usage section](#usage).
@@ -167,6 +143,214 @@ npx cypress run --expose "pluginVisualRegressionCleanupUnusedImages=true"
 npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
 ```
 
+## Run manifest (CI integration)
+
+From 1.1 on, every run writes a JSON manifest listing each `matchImage` comparison: which test it came from, whether it passed, failed, created or updated its baseline, the diff ratio, and the project-relative paths of the baseline, `.actual.png` and `.diff.png` files. Next to the entries it records where the run happened (CI provider, repository, commit, pull request, run id) and what it ran with (browser, specs, config file, plugin options), so a tool reading the file can report on the right PR, download the right artifact, or re-run the same comparisons. It is meant for CI tooling (PR comments, review dashboards, approval bots) that runs after Cypress is done.
+
+The format is an open, runner-agnostic standard built upon [CTRF](https://ctrf.io) and documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest). The npm package [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) ships the JSON Schema, the TypeScript types, a validating reader, a merger for the manifests of a whole run and converters for tools that write no manifest of their own (Playwright's `toHaveScreenshot`, Vitest, jest-image-snapshot, BackstopJS, CTRF reports, plain image files). Build your tooling on that package rather than on this plugin.
+
+By default the file lands next to your other Cypress artifacts, at `<screenshotsFolder>/visual-regression-manifest.<testingType>.json` (e.g. `cypress/screenshots/visual-regression-manifest.e2e.json`). Upload it together with your snapshots directory as a CI artifact.
+
+```jsonc
+{
+  "reportFormat": "visual-regression-manifest",
+  "specVersion": "1.0.0-beta.3",
+  "createdAt": "2026-09-22T10:00:00.000Z",
+  "updatedAt": "2026-09-22T10:03:12.481Z",
+  "projectDir": "cypress/screenshots", // where the directory of this file is inside the repository
+  "host": {
+    // the machine that ran the tests
+    "os": {
+      "name": "linux",
+      "version": "Ubuntu - 24.04",
+      "release": "6.8.0-1021-azure",
+    },
+    "arch": "x64",
+  },
+  "ci": {
+    "provider": "github",
+    "repositoryName": "acme/app",
+    "repositoryUrl": "https://github.com/acme/app",
+    "commit": "0f1e2d…", // on pull_request events: the merge commit
+    "ref": "refs/pull/42/merge",
+    "branchName": "feat/new-header",
+    "pullRequest": {
+      "number": 42,
+      "headSha": "9a8b7c…",
+      "headRef": "feat/new-header",
+      "baseRef": "main",
+    },
+    "event": "pull_request",
+    "buildId": "1234567890",
+    "buildName": "CI",
+    "buildUrl": "https://github.com/acme/app/actions/runs/1234567890/attempts/1",
+    "runAttempt": "1",
+    "job": "e2e",
+  },
+  "tool": {
+    "name": "@pixsame/cypress-plugin-visual-regression-diff",
+    "version": "1.1.0",
+    // global pluginVisualRegression* options, prefix stripped
+    "config": { "updateImages": "failures-only" },
+  }, // what wrote the file
+  "runner": {
+    "name": "cypress",
+    "version": "16.1.0",
+    "baseUrl": "http://localhost:3000",
+    "configFile": "../../cypress.config.ts",
+    "specs": ["../e2e/home.cy.ts"], // only known in run mode
+    "extra": {
+      "cypress": {
+        "testingType": "e2e",
+        "mode": "run",
+        "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
+      },
+    },
+  },
+  "target": {
+    // what the screenshots are pictures of
+    "kind": "browser",
+    "os": { "name": "linux" },
+    "arch": "x64",
+    "browser": {
+      "name": "chrome",
+      "version": "130.0.0.0",
+      "family": "chromium",
+      "headless": true,
+    },
+    "viewport": { "width": 1280, "height": 720 },
+  },
+  "summary": {
+    "entries": 1,
+    "passed": 0,
+    "failed": 1,
+    "missingBaseline": 0,
+    "created": 0,
+    "updated": 0,
+    "approved": 0,
+    "needsHuman": 1,
+  },
+  "entries": [
+    {
+      "name": "home page renders_#0",
+      "test": {
+        "filePath": "../e2e/home.cy.ts",
+        "titlePath": ["home page", "renders"],
+        "retry": 0,
+      },
+      "status": "failed",
+      "comparison": {
+        "diffRatio": 0.0231,
+        "maxDiffRatio": 0.01,
+        "engine": { "name": "pixelmatch" },
+        "options": { "threshold": 0.1 }, // the engine's settings (`diffConfig`)
+      },
+      "images": {
+        "baseline": {
+          "path": "../e2e/__image_snapshots__/home page renders_#0.png",
+          "width": 1280,
+          "height": 720,
+        },
+        "actual": {
+          "path": "../e2e/__image_snapshots__/home page renders_#0.actual.png",
+          "width": 1280,
+          "height": 720,
+        },
+        "diff": {
+          "path": "../e2e/__image_snapshots__/home page renders_#0.diff.png",
+        },
+      },
+      "baselineWritten": false,
+      "recordedAt": "2026-09-22T10:03:12.480Z",
+      "target": {
+        // only what differs from the run's `target`, plus the browser and viewport the test ran with
+        "kind": "browser",
+        "os": { "name": "linux" },
+        "arch": "x64",
+        "browser": {
+          "name": "chrome",
+          "version": "130.0.0.0",
+          "family": "chromium",
+          "headless": true,
+        },
+        "viewport": { "width": 1280, "height": 720 },
+      },
+      "extra": {
+        "pixsame": {
+          "options": {
+            "imagesPath": "{spec_path}/__image_snapshots__",
+            "createMissingImages": true,
+            "updateImages": false,
+            "forceDeviceScaleFactor": true,
+            "screenshotConfig": {},
+          },
+        },
+      },
+      "renderer": {
+        "backend": "native",
+        "browser": "chrome",
+        "browserVersion": "130.0.0.0",
+      },
+      "hashes": {
+        "baseline": "3b7e…", // sha256 of the files listed in `images`, only for files that exist
+        "actual": "9d21…",
+        "diff": "c0ff…",
+      },
+      "message": "2310 pixels (2.31%) differ; the limit is 1%.",
+    },
+  ],
+}
+```
+
+| `status`           | meaning                                                          | `images.actual.path` | `images.diff.path` |
+| ------------------ | ---------------------------------------------------------------- | -------------------- | ------------------ |
+| `passed`           | within threshold                                                 | `null`               | `null`             |
+| `failed`           | above threshold, `.actual.png` and `.diff.png` kept for review   | path                 | path               |
+| `missing-baseline` | no baseline and `createMissingImages: false`                     | path                 | `null`             |
+| `created`          | no baseline, `.actual.png` became the baseline                   | `null`               | `null`             |
+| `updated`          | baseline overwritten (`updateImages: true` or `'failures-only'`) | `null`               | `null`             |
+| `approved`         | baseline replaced from the headed review UI ("Replace image")    | `null`               | `null`             |
+
+Run-level fields:
+
+| field                    | meaning                                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createdAt`, `updatedAt` | when the run started and when the file was last rewritten (ISO 8601)                                                                                                                                                                                                                                                               |
+| `projectDir`             | where the directory of the manifest file is inside the repository (`/` separators, `""` for the repository root); absent outside a git checkout                                                                                                                                                                                    |
+| `host`                   | the machine that ran the tests: `os.name` (`linux`, `darwin`, `win32`), `os.release` (kernel) and, in run mode, the human-readable `os.version`, plus `arch`                                                                                                                                                                       |
+| `target`                 | what the screenshots are pictures of: `kind: "browser"`, the OS and architecture, the launched `browser` and the configured `viewport`                                                                                                                                                                                             |
+| `tool`                   | what wrote the file: this plugin and its version; `config` holds every `pluginVisualRegression*` option from `expose`/`env`, prefix stripped, values as configured (CLI values stay strings)                                                                                                                                       |
+| `ci`                     | detected from environment variables on GitHub Actions and GitLab CI; `{ "provider": null }` on other CI systems (only `CI` is set), `null` when not on CI. Only the listed keys are ever copied from the environment                                                                                                               |
+| `runner`                 | what ran the tests: Cypress and its version, `baseUrl`, `configFile` and (in run mode only) `specs`, relative to the manifest file. What is Cypress-specific (`testingType`, `mode` of `run` or `open`, `specPattern`, `retries` and, for Cypress Cloud runs, `cloud.runUrl`, `group`, `tag`, `parallel`) is under `extra.cypress` |
+| `summary`                | counts of the entries per status; `needsHuman` is `failed` + `missingBaseline`, so a consumer can decide without reading the entries                                                                                                                                                                                               |
+
+Notes for consumers:
+
+- All paths are relative to the directory of the manifest file and use `/` separators, so a manifest can be moved together with the files it points at; they start with `../` for files outside that directory (for the default location, `../../cypress/e2e/…`, normalized to `../e2e/…`). `projectDir` says where that directory is inside the repository, so a consumer that only has the manifest can turn a path into a repository path.
+- `failed` and `missing-baseline` are the entries that need a human: copying `images.actual.path` over `images.baseline.path` approves them.
+- `baselineWritten` tells whether the working tree changed for that screenshot, regardless of `status`.
+- An entry whose comparison found differences carries `extra.pixsame.analysis` (unless `analysis` is off): a `label` (`content-change`, `moved`, `moved-and-changed`, `noise-like`, `size-change` or `cross-os`), a one-sentence `description`, the changed `regions` with their boxes, and a `bundleKey` that is equal for entries that changed in the same way. `bundle()` from `@pixsame/analysis` groups entries by it. When the baseline carries a layout snapshot of the page, `layout` lists the elements that moved (`moves`, in CSS pixels) and names what changed (`causes`, e.g. `added div.promo "Free shipping"`), and `facts` holds every change on its own, by element and by the style that changed (`button.checkout "Checkout": border-radius 8px → 4px`), twenty at most; the first ten are printed under the failure message and pinned as numbers on the images in the review overlay and in `npx pixsame review`: hover a number or its line in the list to see the element outlined. What has no place on the image is listed under "Other findings". Without one, `pixels` lists moves found from the pixels alone, and only when that answer is definite: a screenshot that does not show a clear move gets no claim about moves. When the baseline and the screenshot come from different operating systems and the layout shows only what that causes (another font, text sitting a little differently), the label is `cross-os`.
+- Every entry states the `target` it was taken for (browser, OS, viewport), so entries from a matrix of machines can be told apart after concatenating several manifests; the run-level `target` is the default and an entry's own keys replace it. `extra.pixsame.options` on an entry is the resolved `matchImage` input (`imagesPath` keeps its tokens unexpanded); `comparison` is the result, with the limit as `maxDiffRatio` and the engine's settings (`diffConfig`) as `options`.
+- `host` is where the test ran, `renderer` is where the pixels came from. Today every screenshot is taken by the browser Cypress drives, so `renderer.backend` is `native` and `renderer.browser` repeats `target.browser.name`. The field exists so that a renderer other than the local browser (a pinned Docker image, a hosted renderer) can identify itself with `rendererVersion` and `imageDigest`, and so that a run that had to fall back to the local browser can be flagged with `renderer.fallback: true`. Treat entries with different renderers as different baselines.
+- `hashes` holds the sha256 of each file in `images` that exists on disk. Use it to skip re-uploading unchanged baselines, to check that an artifact matches the manifest, or to spot two entries that produced identical pixels.
+- Mapping to a pull request: use `ci.repositoryName` and `ci.pullRequest.number`. On GitHub `pull_request` events `ci.commit` is the temporary merge commit, so anything that pushes to the PR branch must use `ci.pullRequest.headSha` / `headRef`. The workflow artifact is found via `ci.buildId` and `ci.runAttempt`.
+- Reproducing a run: `npx cypress run --<runner.extra.cypress.testingType> --browser <target.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>` (the paths resolve against the manifest's directory), plus one `--expose "pluginVisualRegression<Key>=<value>"` per entry of `tool.config`. The manifest stores these as parts rather than a command string, so shell quoting and the package manager stay your choice.
+- The file is rewritten after every comparison, so it is complete even when the run is aborted. When specs run in parallel on several machines, each machine writes its own manifest; `**/visual-regression-manifest{,.*}.json` (`MANIFEST_FILE_GLOB` in the package) finds all of them in an artifact, and `readManifestFiles` + `mergeManifests` from `visual-regression-manifest` turn them into one list with a later CI attempt winning over an earlier one.
+- Only `runner.extra.cypress`, `tool.config` and `extra.pixsame` are Cypress-specific; the rest of the format is shared with every other writer. `specVersion` follows semver and its major is bumped on breaking changes to the format only; consumers ignore keys they do not know. Because the field names follow CTRF, `toCtrf` from the package turns a manifest into a [CTRF](https://ctrf.io) report for tooling that reads that format.
+- The `Manifest*` types are re-exported from `@pixsame/cypress-plugin-visual-regression-diff/plugins` for convenience; they are the ones from `visual-regression-manifest`.
+
+The manifest is on by default. To write it somewhere else (paths are resolved against the project root) or to turn it off, use the `pluginVisualRegressionManifestPath` key (`false` disables it, nothing else changes):
+
+```bash
+# Cypress 15.10+
+npx cypress run --expose "pluginVisualRegressionManifestPath=reports/visual-regression.json"
+npx cypress run --expose "pluginVisualRegressionManifestPath=false"
+# Cypress <15.10 (deprecated in 15.10, removed in 16)
+npx cypress run --env "pluginVisualRegressionManifestPath=false"
+```
+
+When you run both e2e and component tests with a custom path, include the testing type in it yourself; the runs would otherwise overwrite each other's file.
+
 ## Configuration
 
 Configure the plugin:
@@ -198,13 +382,28 @@ cy.matchImage({
   // relative path are resolved against project root
   // absolute paths (both on unix and windows OS) supported
   // path separators will be normalised by the plugin depending on OS, you should always use / as path separator, e.g.: C:/my-directory/nested for windows-like drive notation
-  // There are one special variable available to be used in the path:
-  // - {spec_path} - relative path leading from project root to the current spec file directory (e.g. `/src/components/my-tested-component`)
+  // These variables can be used in the path:
+  // - {spec_path} - relative path leading from project root to the current spec file directory (e.g. `/src/components/my-tested-component`); has to be a whole path segment
+  // - {platform} - `{os}-{browser}`, e.g. `linux-chrome`, `darwin-electron`, `win32-firefox`
+  // - {os} - Cypress.platform: `linux`, `darwin` or `win32`
+  // - {browser} - the browser Cypress runs the spec in (Cypress.browser.name): `electron` unless `--browser` says otherwise, `chrome`, `firefox`, `edge`, ...
+  // {platform}, {os} and {browser} can also be part of a segment (`shots-{platform}`); `matchAgainstPath` is never expanded
+  // Use them to keep baselines of different OSes/browsers apart, see "Per-platform baselines" below
   // default: '{spec_path}/__image_snapshots__'
   imagesPath: 'this-might-be-your-custom/maybe-nested-directory',
   // maximum threshold above which the test should fail
   // default: 0.01
   maxDiffThreshold: 0.1,
+  // describe what changed when a comparison finds differences, e.g. "One element moved down by 40 px. Changed: added div.promo "Free shipping"."
+  // the sentence ends the failure message, shows in the review carousel and is recorded in the run manifest
+  // it never changes whether the comparison passes
+  // to name the elements, the plugin stores a snapshot of the page's layout (element boxes, text, a hash of each look; 6 to 40 KB)
+  // inside every baseline PNG. It covers viewport captures, full-page captures of a page that fits the window and elements that fit it;
+  // taller captures are stitched by Cypress and keep the pixel-only analysis
+  // a baseline made before that keeps working and gets its snapshot the next time `updateImages` replaces it
+  // a run tells you once when it meets one, and the review carousel shows a line about it; `npx pixsame baselines --update` adds the snapshots
+  // default: true
+  analysis: false,
   // forces scale factor to be set as value "1"
   // helps with screenshots being scaled 2x on high-density screens like Mac Retina
   // default: true
@@ -228,10 +427,12 @@ cy.matchImage({
 
 ```bash
 # Cypress 15.10+
-npx cypress run --expose "pluginVisualRegressionUpdateImages=true" --expose "pluginVisualRegressionDiffConfig={\"threshold\":0.01}"
+npx cypress run --expose "pluginVisualRegressionUpdateImages=true,pluginVisualRegressionDiffConfig={\"threshold\":0.01}"
 # Cypress <15.10 (deprecated in 15.10, removed in 16)
 npx cypress run --env "pluginVisualRegressionUpdateImages=true,pluginVisualRegressionDiffConfig={\"threshold\":0.01}"
 ```
+
+Pass several options in one flag, separated by commas. When `--expose` (or `--env`) is repeated, Cypress keeps only the last occurrence.
 
 ```ts
 // cypress.config.ts (Cypress 15.10+)
@@ -259,9 +460,66 @@ export default defineConfig({
 
 For more ways of setting expose variables [take a look here](https://on.cypress.io/expose).
 
+## Per-platform baselines
+
+Chrome hands text rasterization to the operating system, so the same page never renders byte-for-byte identically on macOS, Linux and Windows, and browsers differ from each other on top of that. A baseline recorded on a developer's Mac therefore rarely matches the screenshot a Linux CI job takes of the same page. `imagesPath` understands three tokens that keep the baselines of different platforms apart instead of letting them overwrite each other:
+
+| token        | expands to                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{os}`       | `Cypress.platform`: `linux`, `darwin` or `win32`                                                                                            |
+| `{browser}`  | `Cypress.browser.name`, the browser Cypress runs the spec in: `electron` unless you pass `--browser`, else `chrome`, `firefox`, `edge`, ... |
+| `{platform}` | `{os}-{browser}`, e.g. `linux-chrome`, `darwin-electron`                                                                                    |
+
+Every screenshot is taken by the browser Cypress drives, so `{browser}` is that browser; `cypress run` without `--browser` uses Electron, which is why the folder is `darwin-electron` and not `darwin-chrome` unless CI passes `--browser chrome`.
+
+They are opt-in: the default `imagesPath` stays `{spec_path}/__image_snapshots__`, a single set of baselines for everyone. That is the right layout when every run happens on the same OS and browser (for instance inside a container, see the FAQ) or when the remaining drift stays under your `maxDiffThreshold`. To split by platform, add the token globally:
+
+```bash
+# Cypress 15.10+
+npx cypress run --expose "pluginVisualRegressionImagesPath={spec_path}/__image_snapshots__/{platform}"
+# Cypress <15.10 (deprecated in 15.10, removed in 16)
+npx cypress run --env "pluginVisualRegressionImagesPath={spec_path}/__image_snapshots__/{platform}"
+```
+
+```ts
+// cypress.config.ts (Cypress 15.10+; use `env` instead of `expose` on Cypress <15.10)
+export default defineConfig({
+  expose: {
+    pluginVisualRegressionImagesPath:
+      '{spec_path}/__image_snapshots__/{platform}',
+  },
+});
+```
+
+```
+cypress/e2e/__image_snapshots__/
+├── darwin-electron/   # what `cypress open` writes on a Mac
+│   └── home page renders_#0.png
+└── linux-chrome/      # what your CI job writes
+    └── home page renders_#0.png
+```
+
+Things to decide once you split:
+
+- **Which baselines to commit.** Most teams commit only the CI platform and keep local ones out of git, so every developer gets their own set without polluting the repository:
+
+  ```gitignore
+  # ignore every platform folder except the one CI produces
+  **/__image_snapshots__/*/
+  !**/__image_snapshots__/linux-chrome/
+  ```
+
+  New CI baselines then need to be produced on CI and committed from there (or approved from a PR, see [Run manifest](#run-manifest-ci-integration)).
+
+- **Splitting only by browser or only by OS.** Use `{browser}` or `{os}` on their own, e.g. `{spec_path}/__image_snapshots__/{browser}`.
+
+- **Cleanup deletes the other platforms' baselines.** `pluginVisualRegressionCleanupUnusedImages` globs the whole project for plugin-made PNGs and knows nothing about platforms: a run on `darwin-electron` treats every file under `linux-chrome/` as unused and deletes it. Keep it off on machines that hold more than one platform's folder (a developer's checkout with committed CI baselines is exactly that) and enable it only where a single platform's baselines live, typically the CI job that produces them. If it does bite, the deleted folders come back with `git checkout -- <folder>`.
+
+Where this is heading: the plan for [#212](https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/issues/212) is a renderer that produces the pixels in a pinned Docker image no matter where Cypress runs, so local and CI images stop drifting by construction. `{browser}` then names the renderer's browser rather than the one Cypress drives, and `{platform}` remains useful for keeping several rendered browsers apart rather than for local-vs-CI drift. The manifest already records both sides: `platform` is where the test ran, `renderer` is where the pixels came from.
+
 ## Batch Review Mode
 
-Batch Review Mode is **enabled by default**. It lets you run a full test suite without stopping on the first visual diff failure. Instead, all failing snapshots are collected and presented in an interactive review UI after the tests complete — so you can approve or skip changes in bulk.
+Batch Review Mode is **enabled by default**. It lets you run a full test suite without stopping on the first visual diff failure. Instead, all failing snapshots are collected and presented in an interactive review UI after the tests complete, so you can approve or skip changes in bulk.
 
 ### Additions in headed mode (non-CI environments)
 
@@ -271,9 +529,9 @@ A floating action button (FAB) appears in the bottom-right corner of the Cypress
 - Once all tests finish, an error is thrown with the total count of failures.
 - Clicking the FAB opens a carousel where you can review each failing snapshot side-by-side (new vs. old) and either **replace** the baseline or **skip** the change.
 
-![Batch Review Mode demo](https://raw.githubusercontent.com/FRSOURCE/cypress-plugin-visual-regression-diff/main/assets/batch-review-mode.gif)
+![Batch Review Mode demo](https://raw.githubusercontent.com/pixsame/pixsame/main/assets/batch-review-mode.gif)
 
-> Note: Before version 5 of `@frsource/cypress-plugin-visual-regression-diff` Batch Review Mode was opt-in. See the [migration guide](https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#4x---5x) if you upgrade from 4.x.
+> Note: Before version 2 of `@pixsame/cypress-plugin-visual-regression-diff` Batch Review Mode was opt-in. See the [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#4x---5x) if you upgrade from 4.x.
 
 ### How to disable
 
@@ -338,7 +596,7 @@ Toggling the checkbox in the runner is remembered in the browser's local storage
 
 Browsers hand text rasterisation to the operating system (CoreText on macOS, DirectWrite on Windows, FreeType on Linux), so the same page never renders byte-for-byte identical on a developer's laptop and a Linux CI runner. The plugin cannot make that go away entirely, but the `deterministicRendering` preset (enabled by default) removes the part of the noise that lives inside the browser:
 
-- **Chrome, Chromium, Edge** are launched with `--font-render-hinting=none --disable-font-subpixel-positioning --disable-lcd-text --force-color-profile=srgb --disable-gpu` (text without OS hinting and subpixel tricks, no colour management, CPU rasterisation), plus `--hide-scrollbars` in headless mode. The list is exported as `DETERMINISTIC_RENDERING_CHROMIUM_ARGS` from `@frsource/cypress-plugin-visual-regression-diff/constants`.
+- **Chrome, Chromium, Edge** are launched with `--font-render-hinting=none --disable-font-subpixel-positioning --disable-lcd-text --force-color-profile=srgb --disable-gpu` (text without OS hinting and subpixel tricks, no colour management, CPU rasterisation), plus `--hide-scrollbars` in headless mode. The list is exported as `DETERMINISTIC_RENDERING_CHROMIUM_ARGS` from `@pixsame/cypress-plugin-visual-regression-diff/constants`.
 - **Firefox** gets the `gfx.webrender.software` preference (CPU rendering). Firefox has no cross-platform switch for font hinting, so text may still differ between operating systems.
 - **Every browser**: for the duration of a `matchImage` screenshot a `<style>` element is injected into the tested page that hides the text caret, disables CSS transitions, animations and smooth scrolling, and hides scrollbars. It is removed right after the screenshot.
 - The comparison runs `pixelmatch` with `includeAA: false`, so anti-aliased edge pixels are detected and not counted as differences.
@@ -443,7 +701,7 @@ Cypress only supports a single handler per event. If multiple plugins register t
 
 ```ts
 import { defineConfig } from 'cypress';
-import { initPlugin as initVisualRegressionPlugin } from '@frsource/cypress-plugin-visual-regression-diff/plugins';
+import { initPlugin as initVisualRegressionPlugin } from '@pixsame/cypress-plugin-visual-regression-diff/plugins';
 import fix from 'cypress-on-fix';
 
 export default defineConfig({
@@ -533,36 +791,99 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
 
 <details><summary>How to include the browser name in image filenames (for cross-browser testing)?</summary>
 
-Different browsers may render fonts and elements slightly differently. To keep separate baseline images per browser, override `matchImage` in your support file (`cypress/support/commands.ts`) to set a browser-specific `imagesPath`:
+Use the `{browser}` token in `imagesPath`; it expands to the name of the browser that rendered the screenshot (`chrome`, `firefox`, `electron`, ...):
 
 ```ts
-Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
-  originalFn(subject, {
-    imagesPath: `{spec_path}/__image_snapshots__/${Cypress.browser.name}`,
-    ...options,
-  }),
-);
+cy.matchImage({ imagesPath: '{spec_path}/__image_snapshots__/{browser}' });
 ```
 
-This creates separate image directories per browser (e.g. `__image_snapshots__/chrome/`, `__image_snapshots__/firefox/`).
+Or globally:
+
+```bash
+# Cypress 15.10+
+npx cypress run --expose "pluginVisualRegressionImagesPath={spec_path}/__image_snapshots__/{browser}"
+# Cypress <15.10 (deprecated in 15.10, removed in 16)
+npx cypress run --env "pluginVisualRegressionImagesPath={spec_path}/__image_snapshots__/{browser}"
+```
+
+This creates separate image directories per browser (`__image_snapshots__/chrome/`, `__image_snapshots__/firefox/`). See [Per-platform baselines](#per-platform-baselines) for `{platform}` and `{os}`, which also split by operating system, for which folders to commit, and for why `pluginVisualRegressionCleanupUnusedImages` must stay off on a machine that holds more than one browser's folder (it would delete the other browsers' baselines).
 
 </details>
 
 <details><summary>How to generate an HTML report showing baseline, diff, and actual images?</summary>
 
-The plugin provides a built-in visual comparison overlay in the Cypress UI — clicking "See comparison" on a failed test shows the baseline, diff, and actual images side by side.
+The plugin provides a built-in visual comparison overlay in the Cypress UI: clicking "See comparison" on a failed test shows the baseline, diff, and actual images side by side.
 
 For CI or sharable HTML reports, integrate with a reporter such as [`cypress-mochawesome-reporter`](https://www.npmjs.com/package/cypress-mochawesome-reporter). See [How do I integrate with mochawesome or other reporters that embed screenshot images?](#how-do-i-integrate-with-mochawesome-or-other-reporters-that-embed-screenshot-images) for setup details.
 
 </details>
 
+## Migrating from `@frsource/cypress-plugin-visual-regression-diff`
+
+This plugin used to be published as `@frsource/cypress-plugin-visual-regression-diff`. It now lives in the [pixsame](https://github.com/pixsame) organization and is published as `@pixsame/cypress-plugin-visual-regression-diff`. New installs can skip this section and go to [Getting started](#getting-started).
+
+From 4.x, only the name changes. `@pixsame` 1.0.0 is the code of `@frsource` 4.3.0, so your baseline images, configuration and `cy.*` commands keep working as they are. From 3.x or older, the move also includes the upgrade to 4.x, covered in [From 3.x or older](#from-3x-or-older).
+
+The `@frsource` package ships a command that does the migration. It renames the dependency in every `package.json` below the current directory, updates imports and type references in your config and support files, and reinstalls with the package manager it finds:
+
+```bash
+npx @frsource/cypress-plugin-visual-regression-diff@latest migrate
+```
+
+Keep the `@latest`. Without it `npx` runs the copy installed in your project, and versions before 4.3 have no `migrate` command.
+
+It lists the files it would change and asks before writing anything. Pass `--dry-run` to only see the list, `--yes` to skip the question (required in CI) and `--no-install` to skip the install step.
+
+### From 3.x or older
+
+Moving from 3.x also means taking the 4.x upgrade, which changed four things:
+
+- 4.0 names baseline files `name_#0.png`, where 3.x wrote `name #0.png`. The command renames every image that 3.x wrote under the old name, wherever it is in the project, along with the `.actual` and `.diff` files next to it. It does not touch images the plugin did not write. If the new name is already taken, it leaves the file alone and lists it.
+- 4.0 removed `imagesDir`. The command lists the places that use it, and you edit those yourself: `imagesDir: 'snaps'` becomes `imagesPath: '{spec_path}/snaps'` (as a plugin option: `pluginVisualRegressionImagesPath`).
+- 4.0 needs Cypress 13 or newer. If the Cypress you have installed, or the range in your `package.json`, is older, the command stops before writing anything.
+- On Cypress 15.10 or newer, 4.1 reads plugin options from `expose`, no longer from `env`. If you upgrade Cypress that far, move every `pluginVisualRegression*` key from `env`, `cypress.env.json` and `--env` to `expose`, or the plugin ignores them. The command lists the lines that set such keys. The [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x) has the details.
+
+Run it with `--dry-run` first to see the renames. After the upgrade, the first passing run writes every baseline again in the 4.x format, so expect all of them to show as modified in git.
+
+If you already renamed the package by hand, you can still run the command: it renames the baselines that 3.x left behind.
+
+### By hand
+
+Swap the package and replace the name in your imports:
+
+```bash
+npm uninstall @frsource/cypress-plugin-visual-regression-diff
+npm install --save-dev @pixsame/cypress-plugin-visual-regression-diff
+```
+
+```diff
+-import '@frsource/cypress-plugin-visual-regression-diff';
++import '@pixsame/cypress-plugin-visual-regression-diff';
+-import { initPlugin } from '@frsource/cypress-plugin-visual-regression-diff/plugins';
++import { initPlugin } from '@pixsame/cypress-plugin-visual-regression-diff/plugins';
+```
+
+If you list the package in `compilerOptions.types` of a `tsconfig.json`, rename it there too. From 3.x or older, make the four changes above by hand as well.
+
+## Commercial support
+
+The plugin is free and MIT-licensed, and it stays that way. It's also maintained by one person in his spare time, so if your team needs more than best-effort answers on the issue tracker, here's what I offer:
+
+- **Setup and migration, fixed price.** I get the plugin (or its GitHub App) running in your CI, sort out the "works on my Mac, fails on Linux" baselines, and hand over a short write-up. Usually one to two days.
+- **Priority support, monthly.** A private channel, a response within one business day, and your issues at the top of the pile. Covers the plugin, the manifest tooling and the GitHub App.
+- **Feature work and consulting, hourly.** A missing option, an adapter for your runner, or just an hour to look at why your screenshots drift.
+
+Write to [pixsame@frsource.org](mailto:pixsame@frsource.org) with a sentence about your setup and I'll reply with a quote. If you only want to say thanks, the Sponsor button at the top of this repository does that (GitHub Sponsors, Patreon or Buy Me a Coffee), and every sponsor is listed in the release notes.
+
+Security problems have their own path: see [SECURITY.md](https://github.com/pixsame/pixsame/blob/main/SECURITY.md).
+
 ## Questions
 
-Don’t hesitate to ask a question directly on the [discussions board](https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/discussions)!
+Don’t hesitate to ask a question directly on the [discussions board](https://github.com/pixsame/pixsame/discussions)!
 
 ## Changelog
 
-Changes for every release are documented in the [release notes](https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/releases) and [CHANGELOG files of every package](https://github.com/FRSOURCE/cypress-plugin-visual-regression-diff/tree/main/packages).
+Changes for every release are documented in the [release notes](https://github.com/pixsame/pixsame/releases) and [CHANGELOG files of every package](https://github.com/pixsame/pixsame/tree/main/packages).
 
 ## License
 

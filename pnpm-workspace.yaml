@@ -1,11 +1,17 @@
 packages:
   - 'packages/*'
+  - 'apps/*'
   - 'examples/*'
+  - 'benchmark'
 allowBuilds:
   cypress: true
+  esbuild: true
   ffmpeg-static: true
+  unrs-resolver: false
 minimumReleaseAgeExclude:
   - prettier@3.9.0
+  - visual-regression-manifest@1.0.0-beta.5
+  - visual-regression-compare@1.0.0-beta.5
 overrides:
   "@rollup/pluginutils@4.2.1>picomatch": "4.0.7"
 patchedDependencies:
