@@ -18,7 +18,7 @@ Playwright ships `toHaveScreenshot()`, and it is good. This package adds three t
 npm i -D @pixsame/playwright-visual-regression-diff
 ```
 
-`@playwright/test` >= 1.40 is a peer dependency. Node.js >= 20.9. Pre-releases are published on the `next` dist-tag: `npm i -D @pixsame/playwright-visual-regression-diff@next`.
+`@playwright/test` >= 1.40 is a peer dependency. Node.js >= 20.9. Pre-releases are published on the `beta` and `canary` dist-tags.
 
 ## Use
 
@@ -150,7 +150,7 @@ Things to know:
 
 ## Run manifest
 
-Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin. Each worker process writes `<outputDir>/visual-regression-manifest.playwright.w<workerIndex>.json`, so upload `outputDir` as a CI artifact. Use `visualRegressionManifestPath` to write it elsewhere or `false` to turn it off. Entries record where the pixels came from (`renderer`: `native` or `docker`), and entries with different renderers are different baselines.
+Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin. Each worker process writes `<outputDir>/visual-regression-manifest.playwright.w<workerIndex>.json`, so upload `outputDir` as a CI artifact. Use `visualRegressionManifestPath` to write it elsewhere (each worker still gets its own `.w<n>` suffix) or `false` to turn it off. Entries record where the pixels came from (`renderer.backend`: `native` or `docker`), and entries with different renderers are different baselines.
 
 Build tooling on the [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) package (types, reader, writer and merger). The `visualRegressionManifest` worker fixture exposes the underlying `ManifestWriter` if you want to record something yourself.
 

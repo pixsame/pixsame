@@ -1,5 +1,10 @@
 /playwright /products/playwright-plugin 301
-/pl/playwright /pl/products/playwright-plugin 301
-/de/playwright /de/products/playwright-plugin 301
-/zh/playwright /zh/products/playwright-plugin 301
-/zh-tw/playwright /zh-tw/products/playwright-plugin 301
+/playwright/ /products/playwright-plugin 301
+pl/playwright /pl/products/playwright-plugin 301
+pl/playwright/ /pl/products/playwright-plugin 301
+de/playwright /de/products/playwright-plugin 301
+de/playwright/ /de/products/playwright-plugin 301
+zh/playwright /zh/products/playwright-plugin 301
+zh/playwright/ /zh/products/playwright-plugin 301
+zh-tw/playwright /zh-tw/products/playwright-plugin 301
+zh-tw/playwright/ /zh-tw/products/playwright-plugin 301
