@@ -169,8 +169,8 @@
         "label": "Otwarty format manifestu"
       },
       "runners": {
-        "value": "3",
-        "label": "Runnery: dziś Cypress i Playwright, wkrótce Vitest"
+        "value": "2",
+        "label": "Runnery dziś: Cypress i Playwright. Vitest w kolejce"
       },
       "license": {
         "value": "MIT",
@@ -178,9 +178,10 @@
       }
     },
     "cypressCta": "Zobacz wtyczkę do Cypressa",
+    "playwrightCta": "Zobacz wtyczkę do Playwrighta",
     "soon": {
-      "title": "Wkrótce",
-      "body": "Wszystkie elementy ekosystemu i to, jak do siebie pasują. Najedź na element lub zaznacz go, żeby zobaczyć, co robi, i przejdź do jego strony.",
+      "title": "Jak elementy do siebie pasują",
+      "body": "Wszystkie elementy: co jest już dostępne, a co dopiero będzie. Najedź na element lub zaznacz go, żeby zobaczyć, co robi, i przejdź do jego strony.",
       "eyebrow": "Ekosystem"
     },
     "groups": {
@@ -232,13 +233,6 @@
       "b1": "Różnice obrazów w dyskusji w PR",
       "b2": "Akceptuj lub odrzucaj wzorce bez wychodzenia z GitHuba",
       "b3": "Działa ze wspólnym manifestem z dowolnego runnera"
-    },
-    "playwright": {
-      "title": "Regresja wizualna dla Playwright.",
-      "body": "Ten sam silnik porównań i manifest co we wtyczce Cypress, dla projektów Playwright. Wzorce zostają w Twoim repozytorium.",
-      "b1": "Wzorce przechowywane w repozytorium",
-      "b2": "Różnice pokazywane, gdy zrzuty się zmienią",
-      "b3": "Zapisuje manifest przebiegu testów używając wspólnego formatu"
     },
     "platform": {
       "title": "Platforma pixsame.",
@@ -325,6 +319,12 @@
     "npm": "npm",
     "onThisPage": "Na tej stronie",
     "migrate": "Migracja z {'@'}frsource"
+  },
+  "playwright": {
+    "crumb": "Wtyczka do Playwrighta",
+    "eyebrow": "Open source · MIT · Playwright",
+    "title": "Regresja wizualna dla Playwrighta.",
+    "body": "Wywołaj matchImage w dowolnym teście. Zrobi zrzut ekranu i porówna go ze wzorcem z poprzedniego uruchomienia, a gdy się różnią, powie, co się zmieniło, i dołączy diff do raportu Playwrighta. Przeglądarka może działać w Dockerze, dzięki czemu zrzuty lokalne i z CI się zgadzają."
   },
   "changelogs": {
     "title": "Listy zmian",

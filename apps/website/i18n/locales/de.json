@@ -169,8 +169,8 @@
         "label": "Offenes Manifest-Format"
       },
       "runners": {
-        "value": "3",
-        "label": "Runner: heute Cypress und Playwright, bald Vitest"
+        "value": "2",
+        "label": "Runner heute: Cypress und Playwright. Vitest folgt"
       },
       "license": {
         "value": "MIT",
@@ -178,9 +178,10 @@
       }
     },
     "cypressCta": "Cypress-Plugin ansehen",
+    "playwrightCta": "Playwright-Plugin ansehen",
     "soon": {
-      "title": "Demnächst",
-      "body": "Alle Teile des Ökosystems und wie sie zusammenspielen. Fahren Sie mit der Maus über einen Teil oder fokussieren Sie ihn, um zu sehen, was er tut, und folgen Sie dem Link zur zugehörigen Seite.",
+      "title": "Wie die Teile zusammenpassen",
+      "body": "Jedes Teil, was schon verfügbar ist und was noch kommt. Fahren Sie mit der Maus über ein Teil oder fokussieren Sie es, um zu sehen, was es tut, und folgen Sie dem Link zur zugehörigen Seite.",
       "eyebrow": "Das Ökosystem"
     },
     "groups": {
@@ -232,13 +233,6 @@
       "b1": "Bild-Diffs direkt in der PR-Diskussion",
       "b2": "Baselines freigeben oder ablehnen, ohne GitHub zu verlassen",
       "b3": "Funktioniert mit dem gemeinsamen Manifest jedes Runners"
-    },
-    "playwright": {
-      "title": "Visuelle Regression für Playwright.",
-      "body": "Dieselbe Vergleichs-Engine und dasselbe Manifest wie das Cypress-Plugin, für Playwright-Projekte. Baselines bleiben in Ihrem Repo.",
-      "b1": "Baselines im eigenen Repository",
-      "b2": "Ein Diff erscheint, wenn sich Screenshots ändern",
-      "b3": "Schreibt das gemeinsame Run-Manifest"
     },
     "platform": {
       "title": "Die pixsame-Plattform.",
@@ -325,6 +319,12 @@
     "npm": "npm",
     "onThisPage": "Auf dieser Seite",
     "migrate": "Von {'@'}frsource migrieren"
+  },
+  "playwright": {
+    "crumb": "Playwright-Plugin",
+    "eyebrow": "Open Source · MIT · Playwright",
+    "title": "Visuelle Regression für Playwright.",
+    "body": "Rufen Sie matchImage in jedem Test auf. Es macht einen Screenshot, vergleicht ihn mit der Baseline vom letzten Mal und sagt bei Abweichungen, was sich geändert hat, und hängt das Diff an den Playwright-Report an. Der Browser kann in Docker laufen, sodass lokale und CI-Screenshots übereinstimmen."
   },
   "changelogs": {
     "title": "Changelogs",

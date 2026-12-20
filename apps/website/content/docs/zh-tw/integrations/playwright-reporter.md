@@ -1,27 +1,13 @@
 ---
 title: Playwright 外掛
-description: 與 Cypress 外掛相同的比對引擎與 manifest，提供給 Playwright 使用。
+description: "pixsame 的 Playwright 外掛：matchImage、Playwright 報告中的差異，以及存放在您儲存庫中的基準影像。"
 order: 3
 reviewed: false
 ---
 
 # Playwright 外掛
 
-Playwright 外掛已發布為 `@pixsame/playwright-visual-regression-diff`。它沿用 Cypress 外掛的比對引擎，寫出相同的 [manifest](/docs/reference/manifest)，並把基準影像放在你的儲存庫裡，和測試擺在一起。目前版本是 0.x，所以選項在 1.0 之前仍可能變動。
+Playwright 外掛目前是 0.x 版，因此選項在 1.0 之前可能還會變動。它與 Cypress 外掛使用相同的比對和相同的[清單](/docs/reference/manifest)，也可以在 Docker 中執行瀏覽器，讓本機與 CI 的截圖一致。
 
-```bash
-npm install --save-dev @pixsame/playwright-visual-regression-diff
-```
-
-從這個套件匯入 `test`，然後呼叫 `matchImage` fixture：
-
-```ts
-import { test } from '@pixsame/playwright-visual-regression-diff';
-
-test('home page', async ({ page, matchImage }) => {
-  await page.goto('/');
-  await matchImage();
-});
-```
-
-選項、依瀏覽器區分的基準，以及 Docker 中的遠端瀏覽器，都寫在[套件的 README](https://github.com/pixsame/pixsame/tree/main/packages/playwright-visual-regression-diff#readme) 裡。
+- 安裝與設定、所有選項、依瀏覽器區分的基準影像，以及遠端瀏覽器都在[產品頁面](/products/playwright-plugin)。
+- [清單](/docs/reference/manifest)頁面說明一次執行會記錄什麼，以及規格在哪裡。

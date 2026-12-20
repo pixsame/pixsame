@@ -47,3 +47,14 @@ export const readmeHeadingIds = (markdown) =>
     .map((line) => slug(line.replace(/^#+ /, '')));
 
 export { README_LOCALES } from './readme-locales.mjs';
+
+// The Playwright plugin page renders the Playwright package README the same way: everything from
+// the first section up to "Development" (the title, the status note and the maintainer sections are
+// GitHub material). It has no translations yet, so other locales show the English text.
+export const slicePlaywrightReadme = (markdown) => {
+  const start = markdown.indexOf('\n## Why not');
+  const end = markdown.indexOf('\n## Development');
+  if (start === -1)
+    throw new Error('README.md: "## Why not" heading not found');
+  return markdown.slice(start, end === -1 ? undefined : end);
+};

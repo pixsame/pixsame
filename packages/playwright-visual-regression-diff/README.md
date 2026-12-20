@@ -1,16 +1,16 @@
 # pixsame for Playwright
 
-Published as `@pixsame/playwright-visual-regression-diff`. Visual regression testing for [Playwright](https://playwright.dev) with the same `matchImage` flow, baseline layout, run manifest and CI tooling as [`@frsource/cypress-plugin-visual-regression-diff`](../cypress-plugin-visual-regression-diff/README.md), plus an optional remote browser in Docker so that the pixels you approve locally are the pixels CI produces.
+Published as `@pixsame/playwright-visual-regression-diff`. Visual regression testing for [Playwright](https://playwright.dev): call `matchImage` in a test, and it compares the screenshot with a baseline kept in your repo, shows a diff when it changes and describes what changed in words. It uses the same comparison, baseline format and [run manifest](https://visual-regression.dev/manifest) as the [Cypress plugin](../cypress-plugin-visual-regression-diff/README.md), so baselines and CI tooling work for both runners.
 
-> Status: 0.x, published on the `next` dist-tag. The API below is small on purpose and may still change before 1.0.
+> Status: 0.x. The API is small on purpose and may still change before 1.0.
 
-## Why another Playwright screenshot tool
+## Why not `toHaveScreenshot()`
 
-Playwright ships `toHaveScreenshot()`, and it is good. This package exists for teams that already use the Cypress plugin (or its GitHub App) and want one baseline format, one manifest and one review workflow across both runners:
+Playwright ships `toHaveScreenshot()`, and it is good. This package adds three things on top:
 
-- The comparison is the same: `pixelmatch` with `includeAA: false`, the same padding for size mismatches, the same `<name>_#n.png` / `.actual.png` / `.diff.png` files, the same PNG marker. So a baseline recorded by the Cypress plugin is a valid baseline here and vice versa. One default differs until the plugin's 5.0: the 4.x plugin compares with `includeAA: true`, so a diff that passes here can still fail there by a few anti-aliased pixels unless you set `diffConfig: { includeAA: false }` on the Cypress side too.
-- The run manifest is the same too. Every comparison lands in a `visual-regression-manifest.playwright.w<n>.json` next to Playwright's test results, written through [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest), the runner-agnostic [standard](https://visual-regression.dev/manifest) the GitHub App and other consumers read. Only the `runner` block is Playwright-specific.
-- `remoteBrowser()` runs the browser inside the official Playwright image and keeps the test runner, your app and your editor native, so local and CI screenshots come from the same browser build, fonts and rasteriser.
+- **What changed, in words.** A failed comparison says "One element moved down by 40 px" and lists each change by element and style, instead of only a pixel count.
+- **The same pixels everywhere.** `remoteBrowser()` runs the browser inside the official Playwright image and keeps the test runner, your app and your editor native, so local and CI screenshots come from the same browser build, fonts and rasteriser.
+- **One review flow.** Every comparison lands in the shared run manifest, so a PR bot or `npx pixsame review` reads Playwright and Cypress runs alike.
 
 ## Install
 
@@ -150,25 +150,9 @@ Things to know:
 
 ## Run manifest
 
-Each worker process writes `<outputDir>/visual-regression-manifest.playwright.w<workerIndex>.json` (Playwright clears `outputDir` at the start of a run, so there are never stale files). The label is Playwright's `workerIndex`, which is unique for the whole run: after a test failure Playwright restarts the worker, and the new process gets a new file instead of overwriting the one with the failure in it. A configured `visualRegressionManifestPath: 'reports/run.json'` gets the same treatment (`reports/run.w0.json`, `reports/run.w1.json`, ...). The file is written through [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest), which owns the format: the JSON Schema, the TypeScript types, a validating reader and a merger that treats the files of several workers like the manifests of several machines. Consumers glob `**/visual-regression-manifest{,.*}.json` (`MANIFEST_FILE_GLOB` in that package), so the GitHub App and other tooling built for the Cypress plugin pick these files up unchanged.
+Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin. Each worker process writes `<outputDir>/visual-regression-manifest.playwright.w<workerIndex>.json`, so upload `outputDir` as a CI artifact. Use `visualRegressionManifestPath` to write it elsewhere or `false` to turn it off. Entries record where the pixels came from (`renderer`: `native` or `docker`), and entries with different renderers are different baselines.
 
-Two blocks are worth calling out:
-
-- `runner`: `{ name: 'playwright', version, mode: 'run', configFile, browser, baseUrl, viewport, retries, project, testDir, outputDir, workers, shard, parallelIndex, workerIndex }`.
-- `renderer` (per entry): where the pixels came from. `{ backend: 'native', browser, browserVersion }` for a locally installed browser; `{ backend: 'docker', browser, browserVersion, rendererVersion, imageDigest }` when `remoteBrowser()` is in use, where `rendererVersion` is the Playwright version of the image and `imageDigest` its content digest. Entries with different renderers are different baselines; the GitHub App keys and labels them separately.
-
-Every entry records the resolved `matchImage` options in the shared vocabulary (`imagesPath`, `maxDiffThreshold`, `diffConfig`, `createMissingImages`, `updateImages`, `title`, `matchAgainstPath`, `screenshotConfig` without callbacks). `forceDeviceScaleFactor` is always `false` here: Playwright screenshots come at the context's `deviceScaleFactor`.
-
-The `visualRegressionManifest` worker fixture exposes the underlying `ManifestWriter` (`null` when `visualRegressionManifestPath: false`) if you want to record something yourself.
-
-## Relation to the Cypress plugin and what is next
-
-This package is the Playwright adapter from the renderer design that drives v5 of the Cypress plugin. Cypress cannot drive a remote browser, so there the plan is a DOM-snapshot sidecar; Playwright can, so the remote browser came first here. Planned next, in this order:
-
-1. A shared core package for the comparison and the path tokens (today that code is mirrored between the two packages; the manifest is already shared through `visual-regression-manifest`).
-2. `{browser}` naming the renderer's browser explicitly once several renderers per run are possible.
-3. DOM-snapshot capture (`page.evaluate` + `page.on('response')`) for the hosted renderer and for uploading snapshots alongside images.
-4. A `toMatchImage()` matcher for people who prefer `expect(page).toMatchImage()` over the fixture.
+Build tooling on the [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) package (types, reader, writer and merger). The `visualRegressionManifest` worker fixture exposes the underlying `ManifestWriter` if you want to record something yourself.
 
 ## Development
 

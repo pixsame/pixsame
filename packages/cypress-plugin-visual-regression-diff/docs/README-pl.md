@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 20dd9f8a524b27a1
+source: 8b34f66a26df07ec
 ---
 
 ## Pierwsze kroki
@@ -90,211 +90,20 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
 
 ## Manifest uruchomienia (integracja z CI)
 
-Od wersji 1.1 każde uruchomienie zapisuje manifest JSON z listą wszystkich porównań `matchImage`: z którego testu pochodzi dane porównanie, czy przeszło, oblało, utworzyło lub zaktualizowało swój baseline, jaki był współczynnik diffa oraz ścieżki (względem projektu) do plików baseline, `.actual.png` i `.diff.png`. Obok wpisów zapisuje też, gdzie odbyło się uruchomienie (dostawca CI, repozytorium, commit, pull request, id uruchomienia) i z czym zostało uruchomione (przeglądarka, pliki spec, plik konfiguracyjny, opcje pluginu), dzięki czemu narzędzie czytające plik może zaraportować wynik do właściwego PR-a, pobrać właściwy artefakt albo ponownie uruchomić te same porównania. Manifest jest przeznaczony dla narzędzi CI (komentarze w PR-ach, dashboardy do przeglądu, boty zatwierdzające), które działają po zakończeniu Cypressa.
+Każde uruchomienie zapisuje manifest JSON z listą wszystkich porównań `matchImage`: z którego testu pochodzi porównanie, wynik, stosunek różnic oraz ścieżki plików baseline, `.actual.png` i `.diff.png`, a także informacje o tym, gdzie uruchomienie się odbyło (dostawca CI, repozytorium, commit, pull request). Czyta go narzędzia CI, takie jak komentarze w PR, panele przeglądu i boty zatwierdzające, po zakończeniu pracy Cypressa.
 
-Format to otwarty, niezależny od runnera standard oparty na [CTRF](https://ctrf.io) i udokumentowany na [visual-regression.dev/manifest](https://visual-regression.dev/manifest). Pakiet npm [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) dostarcza JSON Schema, typy TypeScript, walidujący reader, merger dla manifestów z całego uruchomienia oraz konwertery dla narzędzi, które nie piszą własnego manifestu (`toHaveScreenshot` z Playwrighta, Vitest, jest-image-snapshot, BackstopJS, raporty CTRF, zwykłe pliki obrazów). Swoje narzędzia buduj na tym pakiecie, a nie na tym pluginie.
+Format jest otwartym standardem niezależnym od runnera, udokumentowanym na [visual-regression.dev/manifest](https://visual-regression.dev/manifest). Pakiet [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) zawiera JSON Schema, typy, reader, writer i merger, więc narzędzia warto budować na nim, a nie na tym pluginie.
 
-Domyślnie plik ląduje obok pozostałych artefaktów Cypressa, w `<screenshotsFolder>/visual-regression-manifest.<testingType>.json` (np. `cypress/screenshots/visual-regression-manifest.e2e.json`). Wgraj go razem z katalogiem snapshotów jako artefakt CI.
-
-```jsonc
-{
-  "reportFormat": "visual-regression-manifest",
-  "specVersion": "1.0.0-beta.3",
-  "createdAt": "2026-09-22T10:00:00.000Z",
-  "updatedAt": "2026-09-22T10:03:12.481Z",
-  "projectDir": "cypress/screenshots", // gdzie w repozytorium leży katalog tego pliku
-  "host": {
-    // maszyna, która uruchomiła testy
-    "os": {
-      "name": "linux",
-      "version": "Ubuntu - 24.04",
-      "release": "6.8.0-1021-azure",
-    },
-    "arch": "x64",
-  },
-  "ci": {
-    "provider": "github",
-    "repositoryName": "acme/app",
-    "repositoryUrl": "https://github.com/acme/app",
-    "commit": "0f1e2d…", // przy zdarzeniach pull_request: commit merge
-    "ref": "refs/pull/42/merge",
-    "branchName": "feat/new-header",
-    "pullRequest": {
-      "number": 42,
-      "headSha": "9a8b7c…",
-      "headRef": "feat/new-header",
-      "baseRef": "main",
-    },
-    "event": "pull_request",
-    "buildId": "1234567890",
-    "buildName": "CI",
-    "buildUrl": "https://github.com/acme/app/actions/runs/1234567890/attempts/1",
-    "runAttempt": "1",
-    "job": "e2e",
-  },
-  "tool": {
-    "name": "@pixsame/cypress-plugin-visual-regression-diff",
-    "version": "1.1.0",
-    // globalne opcje pluginVisualRegression*, bez prefiksu
-    "config": { "updateImages": "failures-only" },
-  }, // co zapisało plik
-  "runner": {
-    "name": "cypress",
-    "version": "16.1.0",
-    "baseUrl": "http://localhost:3000",
-    "configFile": "../../cypress.config.ts",
-    "specs": ["../e2e/home.cy.ts"], // znane tylko w trybie run
-    "extra": {
-      "cypress": {
-        "testingType": "e2e",
-        "mode": "run",
-        "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
-      },
-    },
-  },
-  "target": {
-    // czego zdjęciami są zrzuty ekranu
-    "kind": "browser",
-    "os": { "name": "linux" },
-    "arch": "x64",
-    "browser": {
-      "name": "chrome",
-      "version": "130.0.0.0",
-      "family": "chromium",
-      "headless": true,
-    },
-    "viewport": { "width": 1280, "height": 720 },
-  },
-  "summary": {
-    "entries": 1,
-    "passed": 0,
-    "failed": 1,
-    "missingBaseline": 0,
-    "created": 0,
-    "updated": 0,
-    "approved": 0,
-    "needsHuman": 1,
-  },
-  "entries": [
-    {
-      "name": "home page renders_#0",
-      "test": {
-        "filePath": "../e2e/home.cy.ts",
-        "titlePath": ["home page", "renders"],
-        "retry": 0,
-      },
-      "status": "failed",
-      "comparison": {
-        "diffRatio": 0.0231,
-        "maxDiffRatio": 0.01,
-        "engine": { "name": "pixelmatch" },
-        "options": { "threshold": 0.1 }, // ustawienia silnika (`diffConfig`)
-      },
-      "images": {
-        "baseline": {
-          "path": "../e2e/__image_snapshots__/home page renders_#0.png",
-          "width": 1280,
-          "height": 720,
-        },
-        "actual": {
-          "path": "../e2e/__image_snapshots__/home page renders_#0.actual.png",
-          "width": 1280,
-          "height": 720,
-        },
-        "diff": {
-          "path": "../e2e/__image_snapshots__/home page renders_#0.diff.png",
-        },
-      },
-      "baselineWritten": false,
-      "recordedAt": "2026-09-22T10:03:12.480Z",
-      "target": {
-        // tylko to, co różni się od `target` uruchomienia, oraz przeglądarka i viewport, z którymi działał test
-        "kind": "browser",
-        "os": { "name": "linux" },
-        "arch": "x64",
-        "browser": {
-          "name": "chrome",
-          "version": "130.0.0.0",
-          "family": "chromium",
-          "headless": true,
-        },
-        "viewport": { "width": 1280, "height": 720 },
-      },
-      "extra": {
-        "pixsame": {
-          "options": {
-            "imagesPath": "{spec_path}/__image_snapshots__",
-            "createMissingImages": true,
-            "updateImages": false,
-            "forceDeviceScaleFactor": true,
-            "screenshotConfig": {},
-          },
-        },
-      },
-      "renderer": {
-        "backend": "native",
-        "browser": "chrome",
-        "browserVersion": "130.0.0.0",
-      },
-      "hashes": {
-        "baseline": "3b7e…", // sha256 plików wymienionych w `images`, tylko dla plików, które istnieją
-        "actual": "9d21…",
-        "diff": "c0ff…",
-      },
-      "message": "2310 pixels (2.31%) differ; the limit is 1%.",
-    },
-  ],
-}
-```
-
-| `status`           | znaczenie                                                            | `images.actual.path` | `images.diff.path` |
-| ------------------ | -------------------------------------------------------------------- | -------------------- | ------------------ |
-| `passed`           | w granicach progu                                                    | `null`               | `null`             |
-| `failed`           | powyżej progu, `.actual.png` i `.diff.png` zostają do przeglądu      | ścieżka              | ścieżka            |
-| `missing-baseline` | brak baseline'u i `createMissingImages: false`                       | ścieżka              | `null`             |
-| `created`          | brak baseline'u, `.actual.png` stał się baseline'em                  | `null`               | `null`             |
-| `updated`          | baseline nadpisany (`updateImages: true` lub `'failures-only'`)      | `null`               | `null`             |
-| `approved`         | baseline zastąpiony z UI przeglądu w trybie headed ("Replace image") | `null`               | `null`             |
-
-Pola na poziomie uruchomienia:
-
-| pole                     | znaczenie                                                                                                                                                                                                                                                                                                                                                |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createdAt`, `updatedAt` | kiedy uruchomienie się zaczęło i kiedy plik został ostatnio przepisany (ISO 8601)                                                                                                                                                                                                                                                                        |
-| `projectDir`             | gdzie w repozytorium leży katalog pliku manifestu (separatory `/`, `""` dla katalogu głównego repozytorium); brak poza checkoutem gita                                                                                                                                                                                                                   |
-| `host`                   | maszyna, która uruchomiła testy: `os.name` (`linux`, `darwin`, `win32`), `os.release` (jądro) oraz, w trybie run, czytelna dla człowieka `os.version`, a także `arch`                                                                                                                                                                                    |
-| `target`                 | czego zdjęciami są zrzuty ekranu: `kind: "browser"`, system operacyjny i architektura, uruchomiona przeglądarka `browser` oraz skonfigurowany `viewport`                                                                                                                                                                                                 |
-| `tool`                   | co zapisało plik: ten plugin i jego wersja; `config` zawiera każdą opcję `pluginVisualRegression*` z `expose`/`env`, bez prefiksu, wartości takie, jak skonfigurowano (wartości z CLI pozostają stringami)                                                                                                                                               |
-| `ci`                     | wykrywane ze zmiennych środowiskowych na GitHub Actions i GitLab CI; `{ "provider": null }` na innych systemach CI (ustawione jest tylko `CI`), `null` poza CI. Ze środowiska kopiowane są wyłącznie wymienione klucze                                                                                                                                   |
-| `runner`                 | co uruchomiło testy: Cypress i jego wersja, `baseUrl`, `configFile` oraz (tylko w trybie run) `specs`, względne wobec pliku manifestu. To, co specyficzne dla Cypressa (`testingType`, `mode` równe `run` lub `open`, `specPattern`, `retries` oraz, dla uruchomień w Cypress Cloud, `cloud.runUrl`, `group`, `tag`, `parallel`), jest w `extra.cypress` |
-| `summary`                | liczba wpisów dla każdego statusu; `needsHuman` to `failed` + `missingBaseline`, więc konsument może podjąć decyzję bez czytania wpisów                                                                                                                                                                                                                  |
-
-Uwagi dla konsumentów:
-
-- Wszystkie ścieżki są względne wobec katalogu pliku manifestu i używają separatora `/`, więc manifest można przenieść razem z plikami, na które wskazuje; dla plików poza tym katalogiem zaczynają się od `../` (dla domyślnej lokalizacji `../../cypress/e2e/…`, znormalizowane do `../e2e/…`). `projectDir` mówi, gdzie ten katalog leży w repozytorium, więc konsument, który ma tylko manifest, może zamienić ścieżkę na ścieżkę w repozytorium.
-- `failed` i `missing-baseline` to wpisy, które wymagają człowieka: skopiowanie `images.actual.path` w miejsce `images.baseline.path` je zatwierdza.
-- `baselineWritten` mówi, czy drzewo robocze zmieniło się dla danego zrzutu ekranu, niezależnie od `status`.
-- Wpis, którego porównanie wykryło różnice, zawiera `extra.pixsame.analysis` (o ile opcja `analysis` nie jest wyłączona): `label` (`content-change`, `moved`, `moved-and-changed`, `noise-like`, `size-change` lub `cross-os`), jednozdaniowy `description`, zmienione obszary `regions` wraz z ich ramkami oraz `bundleKey`, który jest taki sam dla wpisów zmienionych w ten sam sposób. Funkcja `bundle()` z `@pixsame/analysis` grupuje wpisy według niego. Gdy bazowy obraz zawiera migawkę układu strony, `layout` wymienia elementy, które się przesunęły (`moves`, w pikselach CSS), i nazywa to, co się zmieniło (`causes`, np. `added div.promo "Free shipping"`), a `facts` zawiera każdą zmianę osobno, według elementu i stylu, który się zmienił (`button.checkout "Checkout": border-radius 8px → 4px`), najwyżej dwadzieścia; pierwsze dziesięć jest wypisywanych pod komunikatem o błędzie i przypinanych jako numery na obrazach w nakładce przeglądu oraz w `npx pixsame review`: najedź na numer lub jego wiersz na liście, aby zobaczyć obrys elementu. To, co nie ma miejsca na obrazie, jest wymienione pod „Other findings”. Bez niej `pixels` wymienia przesunięcia znalezione wyłącznie na podstawie pikseli, i tylko wtedy, gdy odpowiedź jest jednoznaczna: zrzut, który nie pokazuje wyraźnego przesunięcia, nie dostaje żadnego twierdzenia o przesunięciach. Gdy baseline i zrzut pochodzą z różnych systemów operacyjnych, a układ strony pokazuje tylko to, co to powoduje (inną czcionkę, tekst leżący nieco inaczej), etykieta to `cross-os`.
-- Każdy wpis podaje `target`, dla którego został zrobiony (przeglądarka, system, viewport), więc po sklejeniu kilku manifestów da się odróżnić wpisy z macierzy maszyn; `target` na poziomie uruchomienia jest wartością domyślną, a własne klucze wpisu ją zastępują. `extra.pixsame.options` we wpisie to rozwiązane wejście `matchImage` (`imagesPath` zachowuje nierozwinięte tokeny); `comparison` to wynik, z limitem jako `maxDiffRatio` i ustawieniami silnika (`diffConfig`) jako `options`.
-- `host` to miejsce, gdzie uruchomił się test, `renderer` to miejsce, skąd pochodzą piksele. Dziś każdy zrzut ekranu robi przeglądarka sterowana przez Cypressa, więc `renderer.backend` to `native`, a `renderer.browser` powtarza `target.browser.name`. Pole istnieje po to, żeby renderer inny niż lokalna przeglądarka (przypięty obraz Dockera, hostowany renderer) mógł się zidentyfikować przez `rendererVersion` i `imageDigest`, a uruchomienie, które musiało wrócić do lokalnej przeglądarki, mogło zostać oznaczone `renderer.fallback: true`. Wpisy z różnymi rendererami traktuj jako różne baseline'y.
-- `hashes` zawiera sha256 każdego pliku z `images`, który istnieje na dysku. Użyj ich, żeby pominąć ponowne wgrywanie niezmienionych baseline'ów, sprawdzić, czy artefakt zgadza się z manifestem, albo wykryć dwa wpisy, które dały identyczne piksele.
-- Mapowanie na pull requesta: użyj `ci.repositoryName` i `ci.pullRequest.number`. Przy zdarzeniach `pull_request` na GitHubie `ci.commit` to tymczasowy commit merge, więc wszystko, co pushuje do gałęzi PR-a, musi używać `ci.pullRequest.headSha` / `headRef`. Artefakt workflow znajdziesz przez `ci.buildId` i `ci.runAttempt`.
-- Odtworzenie uruchomienia: `npx cypress run --<runner.extra.cypress.testingType> --browser <target.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>` (ścieżki rozwiązuje się względem katalogu manifestu), plus jedno `--expose "pluginVisualRegression<Key>=<value>"` na każdy wpis z `tool.config`. Manifest przechowuje je jako osobne części, a nie jako string polecenia, więc cytowanie w shellu i menedżer pakietów pozostają twoim wyborem.
-- Plik jest przepisywany po każdym porównaniu, więc jest kompletny nawet wtedy, gdy uruchomienie zostanie przerwane. Gdy pliki spec działają równolegle na kilku maszynach, każda maszyna zapisuje własny manifest; `**/visual-regression-manifest{,.*}.json` (`MANIFEST_FILE_GLOB` w pakiecie) znajduje je wszystkie w artefakcie, a `readManifestFiles` + `mergeManifests` z `visual-regression-manifest` łączą je w jedną listę, w której późniejsza próba CI wygrywa z wcześniejszą.
-- Tylko `runner.extra.cypress`, `tool.config` i `extra.pixsame` są specyficzne dla Cypressa; reszta formatu jest wspólna dla wszystkich pozostałych narzędzi zapisujących manifest. `specVersion` trzyma się semver, a jego major jest podbijany wyłącznie przy łamiących zmianach formatu; konsumenci ignorują klucze, których nie znają. Ponieważ nazwy pól są zgodne z CTRF, `toCtrf` z pakietu zamienia manifest w raport [CTRF](https://ctrf.io) dla narzędzi, które czytają ten format.
-- Typy `Manifest*` są dla wygody re-eksportowane z `@pixsame/cypress-plugin-visual-regression-diff/plugins`; to te same typy, co w `visual-regression-manifest`.
-
-Manifest jest domyślnie włączony. Żeby zapisać go gdzie indziej (ścieżki są rozwiązywane względem katalogu głównego projektu) albo go wyłączyć, użyj klucza `pluginVisualRegressionManifestPath` (`false` go wyłącza, nic innego się nie zmienia):
+Domyślnie plik ląduje obok pozostałych artefaktów Cypressa, w `<screenshotsFolder>/visual-regression-manifest.<testingType>.json`. Warto wgrać go razem z katalogiem snapshotów jako artefakt CI. Aby zapisać go gdzie indziej albo go wyłączyć, służy opcja `pluginVisualRegressionManifestPath` (`false` wyłącza):
 
 ```bash
 # Cypress 15.10+
 npx cypress run --expose "pluginVisualRegressionManifestPath=reports/visual-regression.json"
-npx cypress run --expose "pluginVisualRegressionManifestPath=false"
-# Cypress <15.10 (przestarzałe od 15.10, usunięte w 16)
+# Cypress <15.10 (deprecated in 15.10, removed in 16)
 npx cypress run --env "pluginVisualRegressionManifestPath=false"
 ```
 
-Gdy z własną ścieżką uruchamiasz zarówno testy e2e, jak i komponentowe, sam dodaj do niej typ testów; w przeciwnym razie uruchomienia nadpisywałyby sobie nawzajem plik.
+Przy testach e2e i komponentowych z własną ścieżką typ testów należy dodać do niej samodzielnie; w przeciwnym razie uruchomienia nadpiszą nawzajem swój plik.
 
 ## Konfiguracja
 

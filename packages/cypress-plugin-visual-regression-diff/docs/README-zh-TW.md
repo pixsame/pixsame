@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 20dd9f8a524b27a1
+source: 8b34f66a26df07ec
 ---
 
 ## 快速開始
@@ -90,211 +90,20 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
 
 ## 執行清單（CI 整合）
 
-從 1.1 起，每次執行都會寫出一份 JSON 清單（manifest），列出每一次 `matchImage` 比對：來自哪個測試、是通過、失敗、建立還是更新了基準影像、差異比例，以及基準影像、`.actual.png` 與 `.diff.png` 檔案相對於專案的路徑。在這些條目旁邊，它也會記錄這次執行發生的位置（CI 供應商、repository、commit、pull request、run id）與執行所用的環境（瀏覽器、spec、設定檔、外掛選項），因此讀取這個檔案的工具可以回報到正確的 PR、下載正確的 artifact，或重新執行同樣的比對。它是為了在 Cypress 跑完之後才執行的 CI 工具（PR 留言、審閱儀表板、核准機器人）而設計的。
+每次執行都會寫出一份 JSON 清單，列出每一次 `matchImage` 比較：它來自哪個測試、結果、差異比例，以及基準影像、`.actual.png` 和 `.diff.png` 檔案的路徑，還有執行發生的位置（CI 供應商、儲存庫、提交、Pull Request）。PR 留言、審閱儀表板和核准機器人等 CI 工具會在 Cypress 結束後讀取它。
 
-這個格式是以 [CTRF](https://ctrf.io) 為基礎、與執行器無關的開放標準，文件位於 [visual-regression.dev/manifest](https://visual-regression.dev/manifest)。npm 套件 [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) 提供 JSON Schema、TypeScript 型別、會驗證的讀取器、能合併整次執行所有清單的合併器，以及給本身不會寫出清單的工具使用的轉換器（Playwright 的 `toHaveScreenshot`、Vitest、jest-image-snapshot、BackstopJS、CTRF 報告、單純的影像檔案）。請以該套件而非這個外掛為基礎來建構您的工具。
+這個格式是開放且與執行器無關的標準，文件位於 [visual-regression.dev/manifest](https://visual-regression.dev/manifest)。[`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) 套件提供 JSON Schema、型別、讀取器、寫入器和合併器，請以它為基礎建構工具，而不是以這個外掛為基礎。
 
-預設情況下，這個檔案會和您其他的 Cypress artifact 放在一起，位於 `<screenshotsFolder>/visual-regression-manifest.<testingType>.json`（例如 `cypress/screenshots/visual-regression-manifest.e2e.json`）。請把它和您的快照目錄一起上傳為 CI artifact。
-
-```jsonc
-{
-  "reportFormat": "visual-regression-manifest",
-  "specVersion": "1.0.0-beta.3",
-  "createdAt": "2026-09-22T10:00:00.000Z",
-  "updatedAt": "2026-09-22T10:03:12.481Z",
-  "projectDir": "cypress/screenshots", // 此檔案所在目錄在儲存庫中的位置
-  "host": {
-    // 執行測試的機器
-    "os": {
-      "name": "linux",
-      "version": "Ubuntu - 24.04",
-      "release": "6.8.0-1021-azure",
-    },
-    "arch": "x64",
-  },
-  "ci": {
-    "provider": "github",
-    "repositoryName": "acme/app",
-    "repositoryUrl": "https://github.com/acme/app",
-    "commit": "0f1e2d…", // 在 pull_request 事件中：合併 commit
-    "ref": "refs/pull/42/merge",
-    "branchName": "feat/new-header",
-    "pullRequest": {
-      "number": 42,
-      "headSha": "9a8b7c…",
-      "headRef": "feat/new-header",
-      "baseRef": "main",
-    },
-    "event": "pull_request",
-    "buildId": "1234567890",
-    "buildName": "CI",
-    "buildUrl": "https://github.com/acme/app/actions/runs/1234567890/attempts/1",
-    "runAttempt": "1",
-    "job": "e2e",
-  },
-  "tool": {
-    "name": "@pixsame/cypress-plugin-visual-regression-diff",
-    "version": "1.1.0",
-    // 全域的 pluginVisualRegression* 選項，已去除前綴
-    "config": { "updateImages": "failures-only" },
-  }, // 寫出這個檔案的工具
-  "runner": {
-    "name": "cypress",
-    "version": "16.1.0",
-    "baseUrl": "http://localhost:3000",
-    "configFile": "../../cypress.config.ts",
-    "specs": ["../e2e/home.cy.ts"], // 只在 run 模式下才知道
-    "extra": {
-      "cypress": {
-        "testingType": "e2e",
-        "mode": "run",
-        "specPattern": "cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
-      },
-    },
-  },
-  "target": {
-    // 截圖所拍攝的對象
-    "kind": "browser",
-    "os": { "name": "linux" },
-    "arch": "x64",
-    "browser": {
-      "name": "chrome",
-      "version": "130.0.0.0",
-      "family": "chromium",
-      "headless": true,
-    },
-    "viewport": { "width": 1280, "height": 720 },
-  },
-  "summary": {
-    "entries": 1,
-    "passed": 0,
-    "failed": 1,
-    "missingBaseline": 0,
-    "created": 0,
-    "updated": 0,
-    "approved": 0,
-    "needsHuman": 1,
-  },
-  "entries": [
-    {
-      "name": "home page renders_#0",
-      "test": {
-        "filePath": "../e2e/home.cy.ts",
-        "titlePath": ["home page", "renders"],
-        "retry": 0,
-      },
-      "status": "failed",
-      "comparison": {
-        "diffRatio": 0.0231,
-        "maxDiffRatio": 0.01,
-        "engine": { "name": "pixelmatch" },
-        "options": { "threshold": 0.1 }, // 引擎的設定（`diffConfig`）
-      },
-      "images": {
-        "baseline": {
-          "path": "../e2e/__image_snapshots__/home page renders_#0.png",
-          "width": 1280,
-          "height": 720,
-        },
-        "actual": {
-          "path": "../e2e/__image_snapshots__/home page renders_#0.actual.png",
-          "width": 1280,
-          "height": 720,
-        },
-        "diff": {
-          "path": "../e2e/__image_snapshots__/home page renders_#0.diff.png",
-        },
-      },
-      "baselineWritten": false,
-      "recordedAt": "2026-09-22T10:03:12.480Z",
-      "target": {
-        // 只包含與此次執行的 `target` 不同的部分，加上測試所用的瀏覽器與視窗大小
-        "kind": "browser",
-        "os": { "name": "linux" },
-        "arch": "x64",
-        "browser": {
-          "name": "chrome",
-          "version": "130.0.0.0",
-          "family": "chromium",
-          "headless": true,
-        },
-        "viewport": { "width": 1280, "height": 720 },
-      },
-      "extra": {
-        "pixsame": {
-          "options": {
-            "imagesPath": "{spec_path}/__image_snapshots__",
-            "createMissingImages": true,
-            "updateImages": false,
-            "forceDeviceScaleFactor": true,
-            "screenshotConfig": {},
-          },
-        },
-      },
-      "renderer": {
-        "backend": "native",
-        "browser": "chrome",
-        "browserVersion": "130.0.0.0",
-      },
-      "hashes": {
-        "baseline": "3b7e…", // `images` 中所列檔案的 sha256，只有實際存在的檔案才會有
-        "actual": "9d21…",
-        "diff": "c0ff…",
-      },
-      "message": "2310 pixels (2.31%) differ; the limit is 1%.",
-    },
-  ],
-}
-```
-
-| `status`           | 意義                                                          | `images.actual.path` | `images.diff.path` |
-| ------------------ | ------------------------------------------------------------- | -------------------- | ------------------ |
-| `passed`           | 在門檻值範圍內                                                | `null`               | `null`             |
-| `failed`           | 超過門檻值，保留 `.actual.png` 與 `.diff.png` 供審閱          | 路徑                 | 路徑               |
-| `missing-baseline` | 沒有基準影像，且 `createMissingImages: false`                 | 路徑                 | `null`             |
-| `created`          | 沒有基準影像，`.actual.png` 成為基準影像                      | `null`               | `null`             |
-| `updated`          | 基準影像已被覆寫（`updateImages: true` 或 `'failures-only'`） | `null`               | `null`             |
-| `approved`         | 基準影像已從有頭模式的審閱介面取代（「Replace image」）       | `null`               | `null`             |
-
-執行層級的欄位：
-
-| 欄位                     | 意義                                                                                                                                                                                                                                                                                                              |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createdAt`、`updatedAt` | 執行開始的時間，以及檔案最後一次被重寫的時間（ISO 8601）                                                                                                                                                                                                                                                          |
-| `projectDir`             | manifest 檔案所在目錄在儲存庫中的位置（以 `/` 分隔，儲存庫根目錄為 `""`）；不在 git checkout 內時沒有此欄位                                                                                                                                                                                                       |
-| `host`                   | 執行測試的機器：`os.name`（`linux`、`darwin`、`win32`）、`os.release`（核心），在 run 模式下還有易讀的 `os.version`，以及 `arch`                                                                                                                                                                                  |
-| `target`                 | 截圖所拍攝的對象：`kind: "browser"`、作業系統與架構、啟動的 `browser` 以及設定的 `viewport`                                                                                                                                                                                                                       |
-| `tool`                   | 寫出這個檔案的工具：本外掛及其版本；`config` 包含來自 `expose`/`env` 的每個 `pluginVisualRegression*` 選項，已去除前綴，值維持設定時的樣子（CLI 傳入的值仍是字串）                                                                                                                                                |
-| `ci`                     | 在 GitHub Actions 與 GitLab CI 上由環境變數偵測；在其他 CI 系統上為 `{ "provider": null }`（只有 `CI` 被設定），不在 CI 上時為 `null`。只有列出的這些鍵會從環境變數複製                                                                                                                                           |
-| `runner`                 | 執行測試的工具：Cypress 及其版本、`baseUrl`、`configFile`，以及（僅在 run 模式下）`specs`，皆相對於 manifest 檔案。Cypress 專屬的內容（`testingType`、值為 `run` 或 `open` 的 `mode`、`specPattern`、`retries`，以及 Cypress Cloud 執行中的 `cloud.runUrl`、`group`、`tag`、`parallel`）位於 `extra.cypress` 之下 |
-| `summary`                | 各狀態的條目數量；`needsHuman` 是 `failed` + `missingBaseline`，讓消費端不必讀取條目就能做決定                                                                                                                                                                                                                    |
-
-給消費端的注意事項：
-
-- 所有路徑都相對於 manifest 檔案所在的目錄，並使用 `/` 分隔，因此 manifest 可以連同它指向的檔案一起搬移；指向該目錄之外的檔案時以 `../` 開頭（預設位置下為 `../../cypress/e2e/…`，正規化後為 `../e2e/…`）。`projectDir` 說明該目錄在儲存庫中的位置，因此只拿到 manifest 的使用端也能把路徑換算成儲存庫內的路徑。
-- `failed` 與 `missing-baseline` 是需要人工處理的條目：把 `images.actual.path` 複製到 `images.baseline.path` 即可核准它們。
-- `baselineWritten` 表示該張截圖的工作樹是否有變更，與 `status` 無關。
-- 比對發現差異的項目帶有 `extra.pixsame.analysis`（除非關閉了 `analysis`）：一個 `label`（`content-change`、`moved`、`moved-and-changed`、`noise-like`、`size-change` 或 `cross-os`）、一句話的 `description`、發生變化的 `regions` 及其邊框，以及一個 `bundleKey`，以相同方式變化的項目其值相同。`@pixsame/analysis` 中的 `bundle()` 會依它將項目分組。當基準圖帶有頁面版面快照時，`layout` 會列出發生移動的元素（`moves`，單位為 CSS 像素），並指出發生了什麼變化（`causes`，例如 `added div.promo "Free shipping"`），`facts` 則逐條列出每一處變化，依元素和發生變化的樣式給出（`button.checkout "Checkout": border-radius 8px → 4px`），最多二十條；前十條會印在失敗訊息下方，並在審查浮層和 `npx pixsame review` 中以編號標示在圖片上：將滑鼠停在編號或清單中對應的那一行上，即可看到該元素的外框。在圖片上沒有位置的內容列在「Other findings」下。沒有快照時，`pixels` 只根據像素列出找到的移動，而且只在答案明確時才給出：沒有明顯移動的截圖不會得到任何關於移動的結論。如果基準圖和截圖來自不同的作業系統，而版面只顯示由此造成的差異（另一種字型、位置略有不同的文字），標籤為 `cross-os`。
-- 每個項目都寫明它所針對的 `target`（瀏覽器、作業系統、視窗大小），因此合併多個 manifest 之後，仍能區分來自多台機器矩陣的項目；執行層級的 `target` 是預設值，項目自己的鍵會取代它。項目上的 `extra.pixsame.options` 是解析後的 `matchImage` 輸入（`imagesPath` 保留未展開的 token）；`comparison` 是結果，其中上限為 `maxDiffRatio`，引擎的設定（`diffConfig`）為 `options`。
-- `host` 是測試執行的位置，`renderer` 是像素的來源。目前每張截圖都由 Cypress 驅動的瀏覽器拍攝，所以 `renderer.backend` 為 `native`，`renderer.browser` 與 `target.browser.name` 相同。設置此欄位是為了讓本機瀏覽器之外的 renderer（固定的 Docker 映像檔、託管的 renderer）能透過 `rendererVersion` 與 `imageDigest` 表明身分，也讓不得不退回本機瀏覽器的執行可以用 `renderer.fallback: true` 標記。renderer 不同的項目應視為不同的基準影像。
-- `hashes` 保存 `images` 中每個實際存在於磁碟上的檔案的 sha256。可以用來略過重新上傳未變更的基準影像、檢查 artifact 是否與清單相符，或找出產生完全相同像素的兩個條目。
-- 對應到 pull request：請使用 `ci.repositoryName` 與 `ci.pullRequest.number`。在 GitHub 的 `pull_request` 事件中，`ci.commit` 是暫時性的合併 commit，所以任何要推送到 PR 分支的操作都必須使用 `ci.pullRequest.headSha` / `headRef`。工作流程的 artifact 可透過 `ci.buildId` 與 `ci.runAttempt` 找到。
-- 重現一次執行：`npx cypress run --<runner.extra.cypress.testingType> --browser <target.browser.name> --config-file <runner.configFile> --spec <runner.specs joined with ,>`（這些路徑相對於 manifest 所在目錄解析），再為 `tool.config` 的每一項加上一個 `--expose "pluginVisualRegression<Key>=<value>"`。manifest 把這些資訊存成各個部分而不是一條指令字串，因此 shell 引號的寫法與套件管理員由你自己決定。
-- 這個檔案會在每次比對後重寫，所以即使執行中途中止，它仍是完整的。當 spec 在多台機器上平行執行時，每台機器會寫出自己的清單；`**/visual-regression-manifest{,.*}.json`（套件中的 `MANIFEST_FILE_GLOB`）可以在 artifact 中找出所有清單，而 `visual-regression-manifest` 的 `readManifestFiles` + `mergeManifests` 會把它們合併成一份清單，較晚的 CI attempt 會覆蓋較早的。
-- 只有 `runner.extra.cypress`、`tool.config` 與 `extra.pixsame` 是 Cypress 專屬的；格式的其餘部分與其他所有寫出端共用。`specVersion` 遵循 semver，只在格式發生不相容變更時才提升主版本號；使用端應忽略不認識的鍵。由於欄位名稱遵循 CTRF，套件中的 `toCtrf` 可以把 manifest 轉成 [CTRF](https://ctrf.io) 報告，供讀取該格式的工具使用。
-- 為了方便起見，`Manifest*` 型別也從 `@pixsame/cypress-plugin-visual-regression-diff/plugins` 重新匯出；它們就是 `visual-regression-manifest` 的型別。
-
-清單預設為開啟。若要把它寫到其他位置（路徑會以專案根目錄為基準解析）或關閉它，請使用 `pluginVisualRegressionManifestPath` 鍵（`false` 會停用它，其他行為不變）：
+預設情況下，檔案會放在其他 Cypress 產出物旁邊，路徑為 `<screenshotsFolder>/visual-regression-manifest.<testingType>.json`。請將它與快照目錄一起當作 CI 產出物上傳。若要寫到別處或關閉它，請使用 `pluginVisualRegressionManifestPath`（`false` 表示關閉）：
 
 ```bash
 # Cypress 15.10+
 npx cypress run --expose "pluginVisualRegressionManifestPath=reports/visual-regression.json"
-npx cypress run --expose "pluginVisualRegressionManifestPath=false"
-# Cypress <15.10（15.10 起棄用，16 已移除）
+# Cypress <15.10 (deprecated in 15.10, removed in 16)
 npx cypress run --env "pluginVisualRegressionManifestPath=false"
 ```
 
-當您以自訂路徑同時執行 e2e 與元件測試時，請自行把測試類型加進路徑中；否則兩次執行會互相覆寫對方的檔案。
+如果同時執行 e2e 和元件測試並使用自訂路徑，請自行在路徑中加入測試類型；否則兩次執行會互相覆蓋對方的檔案。
 
 ## 設定
 

@@ -4,11 +4,12 @@
 
 ## Docs
 
-- [Install](https://pixsame.com/docs/getting-started/install): add the Cypress plugin and take a first snapshot
+- [Install](https://pixsame.com/docs/getting-started/install): add the Cypress plugin and take a first snapshot (Playwright: see its product page)
 - [Usage](https://pixsame.com/docs/getting-started/usage): configure matchImage, clean up unused baselines
 - [Configuration](https://pixsame.com/docs/reference/configuration): every option of the Cypress plugin
 - [Migrate from @frsource](https://pixsame.com/docs/getting-started/migrate-from-frsource): move to the @pixsame package
 - [Cypress plugin](https://pixsame.com/products/cypress-plugin): overview and changelog
+- [Playwright plugin](https://pixsame.com/products/playwright-plugin): install, options, remote browser in Docker
 - [Manifest](https://visual-regression.dev/manifest): the runner-agnostic run manifest, specified on visual-regression.dev (`visual-regression-manifest` on npm); pixsame summary: https://pixsame.com/docs/reference/manifest
 
 ## For coding agents
@@ -26,8 +27,8 @@
 
 ## Status
 
-- Available: Cypress plugin (`@pixsame/cypress-plugin-visual-regression-diff`), open run manifest format (`visual-regression-manifest`, https://visual-regression.dev)
-- Coming soon: Playwright plugin, Vitest plugin, GitHub App, hosted platform (server renderer, image and diff viewer, AI auto-evaluator)
+- Available: Cypress plugin (`@pixsame/cypress-plugin-visual-regression-diff`), Playwright plugin (`@pixsame/playwright-visual-regression-diff`), open run manifest format (`visual-regression-manifest`, https://visual-regression.dev)
+- Coming soon: Vitest plugin, GitHub App, hosted platform (server renderer, image and diff viewer, AI auto-evaluator)
 
 ## Contact
 

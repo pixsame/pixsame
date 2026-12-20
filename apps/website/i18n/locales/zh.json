@@ -169,8 +169,8 @@
         "label": "开放的清单格式"
       },
       "runners": {
-        "value": "3",
-        "label": "运行器：现有 Cypress 和 Playwright，Vitest 即将支持"
+        "value": "2",
+        "label": "运行器：现有 Cypress 和 Playwright，下一个是 Vitest"
       },
       "license": {
         "value": "MIT",
@@ -178,9 +178,10 @@
       }
     },
     "cypressCta": "了解 Cypress 插件",
+    "playwrightCta": "了解 Playwright 插件",
     "soon": {
-      "title": "即将推出",
-      "body": "生态的每个组成部分，以及它们如何协同工作。将鼠标悬停或聚焦在某个部分上即可查看它的作用，点击链接进入其页面。",
+      "title": "各部分如何协同",
+      "body": "每个组成部分，哪些已经发布，哪些还在路上。将鼠标悬停或聚焦在某个部分上即可查看它的作用，点击链接进入其页面。",
       "eyebrow": "生态"
     },
     "groups": {
@@ -232,13 +233,6 @@
       "b1": "图像差异直接显示在 PR 讨论中",
       "b2": "无需离开 GitHub 即可批准或拒绝基线",
       "b3": "兼容任一运行器的共享清单"
-    },
-    "playwright": {
-      "title": "面向 Playwright 的视觉回归。",
-      "body": "与 Cypress 插件相同的比较引擎和清单，用于 Playwright 项目。基线保留在你的仓库中。",
-      "b1": "基线保存在你的仓库",
-      "b2": "截图变化时显示差异",
-      "b3": "写出共享的运行清单"
     },
     "platform": {
       "title": "pixsame 平台。",
@@ -325,6 +319,12 @@
     "npm": "npm",
     "onThisPage": "本页内容",
     "migrate": "从 {'@'}frsource 迁移"
+  },
+  "playwright": {
+    "crumb": "Playwright 插件",
+    "eyebrow": "开源 · MIT · Playwright",
+    "title": "面向 Playwright 的视觉回归。",
+    "body": "在任意测试中调用 matchImage。它会截图并与上次的基线比较，出现差异时说明发生了什么变化，并把差异附加到 Playwright 报告中。浏览器可以在 Docker 中运行，让本地和 CI 的截图保持一致。"
   },
   "changelogs": {
     "title": "更新日志",

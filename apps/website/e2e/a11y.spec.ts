@@ -15,7 +15,7 @@ const routes = [
   '/docs/getting-started/migrate-from-frsource/',
   '/docs/reference/configuration/',
   '/github-app/',
-  '/playwright/',
+  '/products/playwright-plugin/',
   '/platform/',
   '/privacy/',
   '/contact/',
