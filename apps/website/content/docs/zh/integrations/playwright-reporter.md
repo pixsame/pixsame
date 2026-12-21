@@ -1,6 +1,6 @@
 ---
 title: Playwright 插件
-description: "pixsame 的 Playwright 插件：matchImage、Playwright 报告中的差异，以及存放在您仓库中的基线。"
+description: 'pixsame 的 Playwright 插件：matchImage、Playwright 报告中的差异，以及存放在您仓库中的基线。'
 order: 3
 reviewed: false
 ---

@@ -1,6 +1,6 @@
 ---
 title: Playwright 外掛
-description: "pixsame 的 Playwright 外掛：matchImage、Playwright 報告中的差異，以及存放在您儲存庫中的基準影像。"
+description: 'pixsame 的 Playwright 外掛：matchImage、Playwright 報告中的差異，以及存放在您儲存庫中的基準影像。'
 order: 3
 reviewed: false
 ---

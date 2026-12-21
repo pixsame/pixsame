@@ -1,6 +1,6 @@
 ---
 title: Playwright-Plugin
-description: "Das pixsame-Plugin für Playwright: matchImage, das Diff im Playwright-Report und Baselines in Ihrem Repository."
+description: 'Das pixsame-Plugin für Playwright: matchImage, das Diff im Playwright-Report und Baselines in Ihrem Repository.'
 order: 3
 reviewed: false
 ---
