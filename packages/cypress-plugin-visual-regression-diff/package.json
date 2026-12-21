@@ -75,7 +75,7 @@
     "cypress": "16.5.0",
     "del-cli": "8.0.1",
     "microbundle": "0.15.1",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "sanitize-filename": "1.6.5",
     "tmp-promise": "3.0.3",
     "typescript": "6.0.3",
