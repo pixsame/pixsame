@@ -169,8 +169,8 @@
         "label": "開放的清單格式"
       },
       "runners": {
-        "value": "3",
-        "label": "執行器：現有 Cypress 與 Playwright，Vitest 即將支援"
+        "value": "2",
+        "label": "執行器：現有 Cypress 與 Playwright，下一個是 Vitest"
       },
       "license": {
         "value": "MIT",
@@ -178,9 +178,10 @@
       }
     },
     "cypressCta": "查看 Cypress 外掛",
+    "playwrightCta": "查看 Playwright 外掛",
     "soon": {
-      "title": "即將推出",
-      "body": "生態系的每個組成部分，以及它們如何協同運作。將游標移到或聚焦於任一部分，即可了解其功能，並前往其專屬頁面。",
+      "title": "各部分如何搭配",
+      "body": "每個組成部分，哪些已經推出，哪些還在路上。將游標移到或聚焦於任一部分，即可了解其功能，並前往其專屬頁面。",
       "eyebrow": "生態系"
     },
     "groups": {
@@ -232,13 +233,6 @@
       "b1": "影像差異直接顯示在 PR 討論中",
       "b2": "無需離開 GitHub 即可核准或拒絕基準",
       "b3": "相容任一執行器的共用清單"
-    },
-    "playwright": {
-      "title": "適用於 Playwright 的視覺迴歸。",
-      "body": "與 Cypress 外掛相同的比較引擎與清單，用於 Playwright 專案。基準保留在你的儲存庫中。",
-      "b1": "基準保存在你的儲存庫",
-      "b2": "截圖變化時顯示差異",
-      "b3": "寫出共用的執行清單"
     },
     "platform": {
       "title": "pixsame 平台。",
@@ -325,6 +319,12 @@
     "npm": "npm",
     "onThisPage": "本頁內容",
     "migrate": "從 {'@'}frsource 遷移"
+  },
+  "playwright": {
+    "crumb": "Playwright 外掛",
+    "eyebrow": "開源 · MIT · Playwright",
+    "title": "為 Playwright 打造的視覺迴歸測試。",
+    "body": "在任何測試中呼叫 matchImage。它會截圖並與上次的基準比對，出現差異時說明有什麼改變，並把差異附加到 Playwright 報告中。瀏覽器可以在 Docker 中執行，讓本機與 CI 的截圖一致。"
   },
   "changelogs": {
     "title": "更新日誌",

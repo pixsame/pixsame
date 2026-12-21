@@ -27,13 +27,17 @@ const stats = ['manifest', 'runners', 'license'] as const;
           <PxButton :to="localePath('/products/cypress-plugin')">{{
             t('product.cypressCta')
           }}</PxButton>
+          <PxButton :to="localePath('/products/playwright-plugin')">{{
+            t('product.playwrightCta')
+          }}</PxButton>
           <PxButton variant="ghost" :to="localePath('/pricing')"
             >{{ t('pricing.compare') }} →</PxButton
           >
         </div>
       </div>
-      <div class="min-w-0 lg:col-span-6">
+      <div class="min-w-0 space-y-4 lg:col-span-6">
         <CodeBlock file="cypress.config.ts" snippet="cypress-config" />
+        <CodeBlock file="home.spec.ts" snippet="playwright-config" />
       </div>
     </div>
 

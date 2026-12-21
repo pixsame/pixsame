@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   readmeHash,
   readmeHeadingIds,
+  slicePlaywrightReadme,
   sliceReadme,
 } from './scripts/slice-readme.mjs';
 
@@ -36,6 +37,10 @@ export default defineNuxtConfig({
   extends: ['../../packages/ui-layer'],
   hooks: {
     'content:file:beforeParse'(ctx) {
+      if (ctx.collection.name === 'readmePlaywright') {
+        ctx.file.body = slicePlaywrightReadme(ctx.file.body);
+        return;
+      }
       if (ctx.collection.name !== 'readme') return;
       if (ctx.file.id.endsWith('/README.md')) {
         // the English README: keep the part the site shows

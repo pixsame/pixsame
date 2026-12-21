@@ -169,8 +169,8 @@
         "label": "Open manifest format"
       },
       "runners": {
-        "value": "3",
-        "label": "Runners: Cypress and Playwright today, Vitest soon"
+        "value": "2",
+        "label": "Runners today: Cypress and Playwright. Vitest is next"
       },
       "license": {
         "value": "MIT",
@@ -178,9 +178,10 @@
       }
     },
     "cypressCta": "See the Cypress plugin",
+    "playwrightCta": "See the Playwright plugin",
     "soon": {
-      "title": "Coming soon",
-      "body": "Every piece and how they plug into each other. Hover or focus one to see what it does, and follow the link for the full page.",
+      "title": "How the pieces fit together",
+      "body": "Every piece, what is out and what is still coming. Hover or focus one to see what it does, and follow the link for the full page.",
       "eyebrow": "The ecosystem"
     },
     "groups": {
@@ -232,13 +233,6 @@
       "b1": "Image diffs right in the PR conversation",
       "b2": "Approve or reject baselines without leaving GitHub",
       "b3": "Reads the shared manifest, so any runner that writes one works"
-    },
-    "playwright": {
-      "title": "Visual regression for Playwright.",
-      "body": "The Cypress plugin's comparison engine and manifest, wired into Playwright. Baselines stay in your repo, next to the tests.",
-      "b1": "Baselines kept in your repository",
-      "b2": "Shows you a diff when a screenshot changes",
-      "b3": "Writes the shared run manifest"
     },
     "platform": {
       "title": "The pixsame platform.",
@@ -325,6 +319,12 @@
     "npm": "npm",
     "onThisPage": "On this page",
     "migrate": "Migrate from {'@'}frsource"
+  },
+  "playwright": {
+    "crumb": "Playwright plugin",
+    "eyebrow": "Open source · MIT · Playwright",
+    "title": "Visual regression for Playwright.",
+    "body": "Call matchImage in any test. It takes a screenshot, compares it with the baseline from last time, and when they differ it says what changed and attaches the diff to Playwright's report. The browser can run in Docker, so local and CI screenshots match."
   },
   "changelogs": {
     "title": "Changelogs",

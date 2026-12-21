@@ -9,7 +9,7 @@ const groups = [
       ['/agents', 'nav.agents'],
       ['/pricing', 'nav.pricing'],
       ['/github-app', 'footer.githubApp'],
-      ['/playwright', 'footer.playwright'],
+      ['/products/playwright-plugin', 'footer.playwright'],
       ['/vitest', 'footer.vitest'],
       ['/platform', 'footer.platform'],
     ],

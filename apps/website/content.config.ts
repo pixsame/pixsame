@@ -1,6 +1,7 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content';
 
 const plugin = '../../packages/cypress-plugin-visual-regression-diff';
+const playwright = '../../packages/playwright-visual-regression-diff';
 
 export default defineContentConfig({
   collections: {
@@ -33,6 +34,15 @@ export default defineContentConfig({
         reviewed: z.boolean().default(true),
         source: z.string().optional(),
       }),
+    }),
+    // The Playwright plugin page is the Playwright package README, sliced in nuxt.config.ts. English only for now.
+    readmePlaywright: defineCollection({
+      type: 'page',
+      source: {
+        cwd: playwright,
+        include: 'README.md',
+        prefix: '/readme-playwright',
+      },
     }),
     // The release notes live next to the package; render them as-is.
     changelog: defineCollection({

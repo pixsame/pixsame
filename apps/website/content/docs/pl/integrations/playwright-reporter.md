@@ -1,27 +1,13 @@
 ---
 title: Plugin dla Playwright
-description: Ten sam silnik porównywania i manifest co w pluginie dla Cypress, tym razem dla Playwright.
+description: "Plugin pixsame dla Playwright: matchImage, diff w raporcie Playwrighta i baseline'y w repozytorium."
 order: 3
 reviewed: false
 ---
 
 # Plugin dla Playwright
 
-Plugin dla Playwright jest opublikowany jako `@pixsame/playwright-visual-regression-diff`. Korzysta z silnika porównywania pluginu dla Cypress, zapisuje ten sam [manifest](/docs/reference/manifest) i trzyma baseline'y w repozytorium, tuż obok testów. Ma wersję 0.x, więc opcje mogą się jeszcze zmienić przed 1.0.
+Plugin dla Playwright jest w wersji 0.x, więc opcje mogą się jeszcze zmienić przed 1.0. Używa tego samego porównania i tego samego [manifestu](/docs/reference/manifest) co plugin dla Cypress i potrafi uruchomić przeglądarkę w Dockerze, tak by zrzuty lokalne i z CI się zgadzały.
 
-```bash
-npm install --save-dev @pixsame/playwright-visual-regression-diff
-```
-
-Należy zaimportować `test` z pakietu i wywołać fixture `matchImage`:
-
-```ts
-import { test } from '@pixsame/playwright-visual-regression-diff';
-
-test('home page', async ({ page, matchImage }) => {
-  await page.goto('/');
-  await matchImage();
-});
-```
-
-Opcje, baseline'y per przeglądarka oraz zdalna przeglądarka w Dockerze są opisane w [README pakietu](https://github.com/pixsame/pixsame/tree/main/packages/playwright-visual-regression-diff#readme).
+- Instalacja i konfiguracja, wszystkie opcje, osobne baseline'y dla każdej przeglądarki i zdalna przeglądarka są na [stronie produktu](/products/playwright-plugin).
+- Strona [manifestu](/docs/reference/manifest) wyjaśnia, co zapisuje uruchomienie i gdzie znaleźć specyfikację.
