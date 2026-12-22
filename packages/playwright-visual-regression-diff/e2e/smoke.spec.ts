@@ -11,7 +11,7 @@ import {
   validateManifest,
 } from 'visual-regression-manifest';
 import { test, expect } from '../src';
-import { manifestFileNameFor } from '../src/manifest.utils';
+import { manifestFileNameFor, targetPlatformFor } from '../src/manifest.utils';
 
 const html = (accent: string) => `<!doctype html>
 <html><head><style>
@@ -114,9 +114,10 @@ test.describe('matchImage', () => {
     const baseline = fs.readFileSync(first.imgPath);
     expect(layoutVersionOf(baseline)).toBe(ANALYSIS_VERSION);
     expect(readLayout(baseline)?.size).toEqual({ width: 640, height: 400 });
-    // what rendered it, so a later run on another system can tell
+    // what rendered it, so a later run on another system can tell: the
+    // container's system under the remote browser, this machine's otherwise
     expect(readLayout(baseline)?.env).toMatchObject({
-      os: process.platform,
+      os: targetPlatformFor().os?.name,
       browser: 'chromium',
     });
 

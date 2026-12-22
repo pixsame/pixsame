@@ -9,7 +9,7 @@ export const PATH_VARIABLES = {
   specPath: '{spec_path}',
   /** `{os}-{browser}`, e.g. `linux-chromium` */
   platform: '{platform}',
-  /** `process.platform`: `linux`, `darwin` or `win32` */
+  /** The system the browser runs on, as `process.platform` names it: `linux`, `darwin` or `win32`; `linux` for the remote Docker browser */
   os: '{os}',
   /** The browser that rendered the screenshot: `chromium`, `firefox` or `webkit` */
   browser: '{browser}',

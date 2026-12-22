@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import path from 'path';
+import { REMOTE_INFO_ENV_KEY } from './constants';
 import {
   expandPathVariables,
+  pathVariablesFor,
   resolveImagesDir,
   ScreenshotNamer,
 } from './screenshotPath';
@@ -59,5 +61,51 @@ describe('ScreenshotNamer', () => {
     expect(namer.next('/a', 'home renders')).toBe('home renders_#1');
     expect(namer.next('/b', 'home renders')).toBe('home renders_#0');
     expect(namer.next('/a', 'a/b:c')).toBe('abc_#0');
+  });
+});
+
+describe('pathVariablesFor', () => {
+  const remoteEnv = (platform: { os?: string; arch?: string } = {}) => ({
+    [REMOTE_INFO_ENV_KEY]: JSON.stringify({
+      containerId: 'abc',
+      image: 'mcr.microsoft.com/playwright:v1.63.0-noble',
+      playwrightVersion: '1.63.0',
+      wsEndpoint: 'ws://127.0.0.1:3000/',
+      reused: false,
+      ...platform,
+    }),
+  });
+
+  it('names this machine for a local browser', () => {
+    expect(pathVariablesFor('chromium', {})).toEqual({
+      os: process.platform,
+      browser: 'chromium',
+    });
+  });
+
+  it('names the container of a remote browser, not this machine', () => {
+    expect(
+      pathVariablesFor('webkit', remoteEnv({ os: 'not-this-os', arch: 'x64' })),
+    ).toEqual({ os: 'not-this-os', browser: 'webkit' });
+    // a container that did not say is Linux
+    expect(pathVariablesFor('chromium', remoteEnv())).toEqual({
+      os: 'linux',
+      browser: 'chromium',
+    });
+  });
+
+  it('puts the baselines of a remote browser into the folder of its system', () => {
+    const dir = resolveImagesDir({
+      imagesPath: '{spec_path}/__image_snapshots__/{os}/remote-{platform}',
+      specPath: 'tests/home.spec.ts',
+      rootDir: '/root',
+      pathVariables: pathVariablesFor(
+        'chromium',
+        remoteEnv({ os: 'not-this-os' }),
+      ),
+    });
+    expect(dir.split(path.sep).join('/')).toMatch(
+      /\/tests\/__image_snapshots__\/not-this-os\/remote-not-this-os-chromium$/,
+    );
   });
 });

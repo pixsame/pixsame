@@ -33,7 +33,11 @@ import {
 } from './manifest.utils';
 import { environmentFor } from './environment.utils';
 import { captureLayout } from './layout';
-import { resolveImagesDir, ScreenshotNamer } from './screenshotPath';
+import {
+  pathVariablesFor,
+  resolveImagesDir,
+  ScreenshotNamer,
+} from './screenshotPath';
 import { oldBaselinesNotice } from './notice.utils';
 import { updateImagesFromEnv } from './update.utils';
 
@@ -219,7 +223,7 @@ export const visualRegressionFixtures: Fixtures<
         imagesPath: cfg.imagesPath,
         specPath,
         rootDir,
-        pathVariables: { os: process.platform, browser: browserName },
+        pathVariables: pathVariablesFor(browserName),
       });
       const title = cfg.title ?? testInfo.titlePath.slice(1).join(' ');
       const name = namer.next(dir, title);
