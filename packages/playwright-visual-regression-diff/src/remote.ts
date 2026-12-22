@@ -42,6 +42,13 @@ export type RemoteInfo = {
   imageDigest?: string;
   playwrightVersion: string;
   wsEndpoint: string;
+  /**
+   * Operating system and CPU architecture the browser runs on, as Node names
+   * them inside the container (`linux`, `arm64`); absent when the container
+   * could not be asked.
+   */
+  os?: string;
+  arch?: string;
   /** `true` when a container from an earlier run was picked up. */
   reused: boolean;
 };
@@ -268,6 +275,28 @@ const imageDigest = async (image: string, { run }: RemoteDeps) => {
 };
 
 /**
+ * What the browser runs on: `process.platform` and `process.arch` of Node
+ * inside the container, which is what serves the browser. The machine running
+ * the tests cannot tell (a macOS host runs a Linux container, `--platform`
+ * picks an emulated architecture), and neither can the browser (Chromium's
+ * user agent says `x86_64` on arm64).
+ */
+const containerPlatform = async (
+  containerId: string,
+  { run }: RemoteDeps,
+): Promise<Pick<RemoteInfo, 'os' | 'arch'>> => {
+  const out = await run([
+    'exec',
+    containerId,
+    'node',
+    '-p',
+    'process.platform + "/" + process.arch',
+  ]).catch(() => '');
+  const [, os, arch] = /^([a-z0-9]+)\/([a-z0-9_]+)$/.exec(out) ?? [];
+  return os && arch ? { os, arch } : {};
+};
+
+/**
  * Starts (or reuses) the container running `playwright run-server` and waits
  * until it accepts connections. Idempotent: a container with the same labels
  * is picked up instead of started again.
@@ -308,6 +337,7 @@ export const startRemoteBrowser = async (
     imageDigest: await imageDigest(remote.image, deps),
     playwrightVersion: remote.playwrightVersion,
     wsEndpoint: remote.wsEndpoint,
+    ...(await containerPlatform(containerId, deps)),
     reused: !!existing,
   };
 };

@@ -23,6 +23,7 @@ import {
   rendererFor,
   runnerFor,
   targetFor,
+  targetPlatformFor,
   toManifestOptions,
   type ManifestWorkerInput,
 } from './manifest.utils';
@@ -221,6 +222,48 @@ describe('createManifestWriter', () => {
           shard: { current: 1, total: 2 },
         },
       },
+    });
+  });
+
+  const remoteEnv = (platform: { os?: string; arch?: string } = {}) => ({
+    [REMOTE_INFO_ENV_KEY]: JSON.stringify({
+      containerId: 'abc',
+      image: 'mcr.microsoft.com/playwright:v1.63.0-noble',
+      playwrightVersion: '1.63.0',
+      wsEndpoint: 'ws://127.0.0.1:3000/',
+      reused: false,
+      ...platform,
+    }),
+  });
+
+  it('takes the target platform from this machine for a local browser', () => {
+    expect(targetPlatformFor({})).toEqual({
+      os: { name: process.platform },
+      arch: process.arch,
+    });
+  });
+
+  it('takes the target platform from the container of a remote browser, not from this machine', () => {
+    expect(
+      targetPlatformFor(remoteEnv({ os: 'linux', arch: 'not-this-arch' })),
+    ).toEqual({ os: { name: 'linux' }, arch: 'not-this-arch' });
+    // a container that did not say: Linux, and no architecture rather than this machine's
+    expect(targetPlatformFor(remoteEnv())).toEqual({ os: { name: 'linux' } });
+  });
+
+  it('records the container as the run target of a remote browser', () => {
+    expect(
+      targetFor(
+        workerInput('/root', {
+          env: remoteEnv({ os: 'linux', arch: 'not-this-arch' }),
+        }),
+      ),
+    ).toEqual({
+      kind: 'browser',
+      os: { name: 'linux' },
+      arch: 'not-this-arch',
+      browser: { name: 'chromium', version: '131.0.0.0', headless: true },
+      viewport: { width: 640, height: 400 },
     });
   });
 

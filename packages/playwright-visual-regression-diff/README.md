@@ -150,7 +150,7 @@ Things to know:
 
 ## Run manifest
 
-Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin. Each worker process writes `<outputDir>/visual-regression-manifest.playwright.w<workerIndex>.json`, so upload `outputDir` as a CI artifact. Use `visualRegressionManifestPath` to write it elsewhere (each worker still gets its own `.w<n>` suffix) or `false` to turn it off. Entries record where the pixels came from (`renderer.backend`: `native` or `docker`), and entries with different renderers are different baselines.
+Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin. Each worker process writes `<outputDir>/visual-regression-manifest.playwright.w<workerIndex>.json`, so upload `outputDir` as a CI artifact. Use `visualRegressionManifestPath` to write it elsewhere (each worker still gets its own `.w<n>` suffix) or `false` to turn it off. Entries record where the pixels came from (`renderer.backend`: `native` or `docker`), and entries with different renderers are different baselines. With `remoteBrowser()`, `target.os` and `target.arch` are those of the container the browser runs in (`linux`), and `host` stays the machine that ran the tests.
 
 Build tooling on the [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) package (types, reader, writer and merger). The `visualRegressionManifest` worker fixture exposes the underlying `ManifestWriter` if you want to record something yourself.
 

@@ -28,6 +28,7 @@ import {
   createManifestWriter,
   manifestPathFor,
   rendererFor,
+  targetPlatformFor,
   toManifestOptions,
 } from './manifest.utils';
 import { environmentFor } from './environment.utils';
@@ -210,6 +211,7 @@ export const visualRegressionFixtures: Fixtures<
     const specPath = toPosix(path.relative(rootDir, testInfo.file));
     const renderer = rendererFor(browserName, browser.version());
     const env = environmentFor(renderer);
+    const targetPlatform = targetPlatformFor();
 
     await use(async (target = page, options = {}) => {
       const cfg = withDefaults(visualRegression, options);
@@ -264,8 +266,7 @@ export const visualRegressionFixtures: Fixtures<
           },
           target: {
             kind: 'browser',
-            os: { name: process.platform },
-            arch: process.arch,
+            ...targetPlatform,
             browser: {
               name: browserName,
               version: browser.version(),
