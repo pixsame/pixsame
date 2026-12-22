@@ -155,6 +155,7 @@ describe('startRemoteBrowser / stopRemoteBrowser', () => {
         run: 'abcdef123456789',
         inspect: 'true',
         'image inspect': 'mcr.microsoft.com/playwright@sha256:feed',
+        exec: 'linux/arm64',
       },
       [false, true],
     );
@@ -166,6 +167,9 @@ describe('startRemoteBrowser / stopRemoteBrowser', () => {
       imageDigest: 'mcr.microsoft.com/playwright@sha256:feed',
       playwrightVersion: '1.63.0',
       wsEndpoint: 'ws://127.0.0.1:3000/',
+      // what Node inside the container says, not this machine
+      os: 'linux',
+      arch: 'arm64',
       reused: false,
     });
     expect(calls.map((c) => c[0])).toEqual([
@@ -174,6 +178,14 @@ describe('startRemoteBrowser / stopRemoteBrowser', () => {
       'run',
       'inspect',
       'image',
+      'exec',
+    ]);
+    expect(calls.at(-1)).toEqual([
+      'exec',
+      'abcdef123456789',
+      'node',
+      '-p',
+      'process.platform + "/" + process.arch',
     ]);
     expect(log[0]).toMatch(/Starting mcr\.microsoft\.com/);
     expect(log.at(-1)).toMatch(/ready on ws:/);
@@ -202,6 +214,31 @@ describe('startRemoteBrowser / stopRemoteBrowser', () => {
       'label=frsource.port=3000',
     ]);
     expect(calls.some((c) => c[0] === 'run')).toBe(false);
+    // `docker exec` is not scripted here, so it fails: nothing is claimed
+    expect(info).not.toHaveProperty('os');
+    expect(info).not.toHaveProperty('arch');
+  });
+
+  it('asks a reused container too and ignores an answer that is not a platform', async () => {
+    const start = (exec: string) =>
+      startRemoteBrowser(
+        remote,
+        undefined,
+        fakeDeps({
+          version: '28.0.0',
+          ps: 'running123',
+          'image inspect': '',
+          exec,
+        }).deps,
+      );
+    expect(await start('linux/x64')).toMatchObject({
+      os: 'linux',
+      arch: 'x64',
+      reused: true,
+    });
+    const odd = await start('OCI runtime exec failed: "node" not found');
+    expect(odd).not.toHaveProperty('os');
+    expect(odd).not.toHaveProperty('arch');
   });
 
   const codeOf = async (p: Promise<unknown>) => {

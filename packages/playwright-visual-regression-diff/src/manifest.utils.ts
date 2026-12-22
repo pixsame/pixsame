@@ -184,14 +184,35 @@ export const runnerFor = (
   },
 });
 
-/** What the worker's screenshots show: a page in the browser Playwright drives, on this machine. */
+/**
+ * The operating system and CPU architecture the browser runs on: those of the
+ * container for the remote Docker browser of `remoteBrowser()` (Linux, and no
+ * architecture, when the container did not say), those of this machine
+ * otherwise. The machine that runs the tests is the manifest's `host`.
+ */
+export const targetPlatformFor = (
+  env: NodeJS.ProcessEnv = process.env,
+): Pick<ManifestTarget, 'os' | 'arch'> => {
+  const remote = readRemoteInfo(env);
+  return remote
+    ? {
+        os: { name: remote.os ?? 'linux' },
+        ...(remote.arch && { arch: remote.arch }),
+      }
+    : { os: { name: process.platform }, arch: process.arch };
+};
+
+/** What the worker's screenshots show: a page in the browser Playwright drives, on this machine or in the remote container. */
 export const targetFor = ({
   project,
   browser,
-}: Pick<ManifestWorkerInput, 'project' | 'browser'>): ManifestTarget => ({
+  env,
+}: Pick<
+  ManifestWorkerInput,
+  'project' | 'browser' | 'env'
+>): ManifestTarget => ({
   kind: 'browser',
-  os: { name: process.platform },
-  arch: process.arch,
+  ...targetPlatformFor(env),
   browser: {
     name: browser.name,
     version: browser.version,

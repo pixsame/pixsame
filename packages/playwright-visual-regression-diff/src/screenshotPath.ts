@@ -1,9 +1,23 @@
 import path from 'path';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants';
+import { targetPlatformFor } from './manifest.utils';
 
-/** What `{platform}`, `{os}` and `{browser}` expand to. `browser` is the browser that rendered the screenshot. */
+/** What `{platform}`, `{os}` and `{browser}` expand to. `browser` is the browser that rendered the screenshot, `os` the system that browser runs on. */
 export type PathVariables = { os: string; browser: string };
+
+/**
+ * The path variables of a screenshot: where it was taken, which is the
+ * manifest's `target`. With the remote Docker browser of `remoteBrowser()`
+ * `os` is the container's system (`linux`), not the one of this machine.
+ */
+export const pathVariablesFor = (
+  browser: string,
+  env: NodeJS.ProcessEnv = process.env,
+): PathVariables => ({
+  os: targetPlatformFor(env).os?.name ?? process.platform,
+  browser,
+});
 
 const toPathToken = (value: string) => sanitize(value) || 'unknown';
 
