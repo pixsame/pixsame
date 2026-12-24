@@ -11,4 +11,5 @@ Cypress 外掛已經推出，也有人在用了。它在 e2e 和元件測試裡�
 
 - [安裝](/docs/getting-started/install)外掛，拍下你的第一張快照。
 - 每一個選項連同預設值，都在[設定](/docs/reference/configuration)頁面。
+- 用 [GitHub App](/docs/integrations/github-app) 在 Pull Request 上檢視結果。
 - [產品頁面](/products/cypress-plugin)有整體介紹和示範。[變更日誌](/products/cypress-plugin/changelog)則記錄了改了什麼、什麼時候改的。

@@ -28,7 +28,7 @@ const columns: { key: string; parts: Part[] }[] = [
     parts: [
       { key: 'platform', to: '/platform' },
       { key: 'evaluator', to: '/platform' },
-      { key: 'githubApp', to: '/github-app' },
+      { key: 'githubApp', to: '/github-app', available: true },
     ],
   },
 ];

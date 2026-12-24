@@ -7,7 +7,7 @@ reviewed: false
 
 # 安裝
 
-這一頁講的是 Cypress 外掛。Playwright 請參考 [Playwright 外掛](/products/playwright-plugin)頁面。GitHub App 還在開發中。
+這一頁講的是 Cypress 外掛。Playwright 請參考 [Playwright 外掛](/products/playwright-plugin)頁面。想在 Pull Request 上檢視結果，請參考 [GitHub App](/docs/integrations/github-app)。
 
 ## 加入套件
 

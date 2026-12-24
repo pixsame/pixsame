@@ -35,7 +35,7 @@
     "copy": "KOPIUJ",
     "copied": "SKOPIOWANO",
     "docs": "Czytaj dokumentację",
-    "soonNote": "Dostępne dziś: wtyczka do Cypressa, wtyczka do Playwright i manifest. Wkrótce: renderer, analiza różnic i zatwierdzanie w pull requeście."
+    "soonNote": "Dostępne dziś: wtyczka do Cypressa, wtyczka do Playwright, manifest i GitHub App. Wkrótce: przypięty renderer i analiza różnic."
   },
   "detect": {
     "demo": "Przykładowa ilustracja przebiegu detekcji AI",
@@ -74,7 +74,7 @@
     },
     "approve": {
       "title": "Akceptacja",
-      "body": "Przeglądaj i akceptuj zmiany w pull requeście albo na platformie pixsame."
+      "body": "Zmieniony zrzut można zaakceptować w pull requeście, przyciskiem lub komentarzem. GitHub App zapisuje nowy wzorzec w commicie na branchu."
     }
   },
   "pricing": {
@@ -160,8 +160,8 @@
   "product": {
     "crumb": "Przypięty renderer",
     "title": "Jeden ekosystem dla regresji wizualnej.",
-    "body": "pixsame to rosnący zestaw otwartych narzędzi, dzięki którym testy regresji wizualnej można traktować poważnie: wspólny format, renderer i przegląd w pull requeście. Wtyczka do Cypressa, wtyczka do Playwright i manifest są dostępne już dziś, reszta jest w drodze.",
-    "status": "Wtyczki do Cypressa i Playwright: dostępne · reszta: wkrótce",
+    "body": "pixsame to rosnący zestaw otwartych narzędzi, dzięki którym testy regresji wizualnej można traktować poważnie: wspólny format, renderer i przegląd w pull requeście. Wtyczka do Cypressa, wtyczka do Playwright, manifest i GitHub App są dostępne już dziś, reszta jest w drodze.",
+    "status": "Wtyczki do Cypressa i Playwright oraz GitHub App: dostępne · reszta: wkrótce",
     "start": "Zainstaluj wtyczkę",
     "stats": {
       "manifest": {
@@ -216,7 +216,7 @@
       },
       "githubApp": {
         "name": "GitHub App",
-        "body": "Różnice jako check w pull requeście i akceptacja nowych wzorców jednym kliknięciem."
+        "body": "Różnice jako check w pull requeście i akceptacja nowych wzorców jednym kliknięciem. Już dostępne."
       },
       "vitest": {
         "name": "Vitest runner",
@@ -227,13 +227,6 @@
   },
   "soon": {
     "status": "Wkrótce",
-    "githubApp": {
-      "title": "Aplikacja GitHub do przeglądu wizualnego.",
-      "body": "Check run i komentarze w pull requeście z różnicami obrazów oraz akceptacja zmienionych wzorców jednym kliknięciem.",
-      "b1": "Różnice obrazów w dyskusji w PR",
-      "b2": "Akceptuj lub odrzucaj wzorce bez wychodzenia z GitHuba",
-      "b3": "Działa ze wspólnym manifestem z dowolnego runnera"
-    },
     "platform": {
       "title": "Platforma pixsame.",
       "body": "Renderowanie po stronie serwera oraz internetowy podgląd i menedżer obrazów i różnic, żeby cały zespół mógł przeglądać i zarządzać wzorcami.",
@@ -264,7 +257,8 @@
     "groups": {
       "getting-started": "Pierwsze kroki",
       "reference": "Dokumentacja",
-      "integrations": "Integracje"
+      "integrations": "Integracje",
+      "github-app": "GitHub App"
     },
     "onThisPage": "Na tej stronie",
     "menu": "Menu dokumentacji",
@@ -491,6 +485,105 @@
       "title": "Agent może sam sprawdzić swoje edycje.",
       "body": "Gdy agent zmieni komponent, pixsame snap mówi tekstem, co zmieniło się na stronie: który element, który styl, z jakiej wartości na jaką. Test nie jest potrzebny, a snap korzysta z Chrome, który już jest zainstalowany.",
       "cta": "pixsame dla agentów kodujących"
+    }
+  },
+  "githubApp": {
+    "seoTitle": "GitHub App pixsame: przegląd zrzutów w pull requeście",
+    "seoDescription": "GitHub App pixsame dodaje check i komentarz ze starym obrazem, diffem i nowym obrazem zrzutów, które nie przeszły. Nowe wzorce można zaakceptować przyciskiem lub komentarzem. Za darmo.",
+    "eyebrow": "GitHub App · Za darmo",
+    "title": "Przegląd zrzutów tam, gdzie przegląda się kod.",
+    "tagline": "Check, komentarz i przycisk Approve w pull requeście.",
+    "body": "Po zakończeniu uruchomienia CI aplikacja pokazuje zrzuty, które nie przeszły, jako stary obraz, diff i nowy obraz. Zmianę akceptuje się w pull requeście, a aplikacja zapisuje nowy wzorzec w commicie. Bez checkoutu i bez drugiego uruchomienia testów.",
+    "install": "Zainstaluj z GitHuba",
+    "docs": "Przeczytaj dokumentację",
+    "demo": "Co aplikacja dodaje do pull requesta",
+    "how": {
+      "eyebrow": "Jak to działa",
+      "title": "Trzy kroki, bez dodatkowych narzędzi.",
+      "s1": {
+        "title": "Przesłanie artefaktu",
+        "body": "Workflow przesyła manifest i foldery ze snapshotami. Manifest zapisują za nas Cypress i Playwright."
+      },
+      "s2": {
+        "title": "Raport",
+        "body": "Po zakończeniu uruchomienia aplikacja dodaje check. Jeśli coś wymaga uwagi, dodaje też jeden komentarz: zrzuty, które nie przeszły, pokazują stary obraz, diff i nowy obraz, a te, które przeszły, są zwinięte. Gdy wszystko przechodzi, jest tylko check."
+      },
+      "s3": {
+        "title": "Akceptacja",
+        "body": "Osoba robiąca review klika przycisk Approve na checku albo dodaje komentarz. Aplikacja zapisuje nowe wzorce w commicie na branchu pull requesta."
+      }
+    },
+    "get": {
+      "eyebrow": "Co zyskujemy",
+      "title": "Przegląd bez wychodzenia z GitHuba.",
+      "diff": {
+        "title": "Stary, diff i nowy",
+        "body": "Komentarz pokazuje stary obraz, diff i nowy obraz pierwszych 20 zrzutów, które nie przeszły. Nowy wzorzec ma tylko nowy obraz."
+      },
+      "checks": {
+        "title": "Check dla każdego zrzutu",
+        "body": "Zbiorczy check pixsame oraz check z przyciskiem Approve dla każdego z pierwszych 10 zrzutów, które nie przeszły."
+      },
+      "approve": {
+        "title": "Przycisk lub komentarz",
+        "body": "Można zaakceptować jeden zrzut, wszystkie albo użyć komentarza /pixsame approve z nazwami."
+      },
+      "commit": {
+        "title": "Commit w imieniu osoby akceptującej",
+        "body": "Nowe wzorce trafiają na branch pull requesta. Autorem commita jest osoba, która zaakceptowała zmianę."
+      },
+      "same": {
+        "title": "Dokładnie ten obraz, który było widać",
+        "body": "Aplikacja kopiuje plik .actual.png z uruchomienia na wzorzec. Nic nie jest renderowane ponownie."
+      },
+      "setup": {
+        "title": "Mało konfiguracji",
+        "body": "Wystarczy przesłać jeden artefakt. Opcjonalny plik .github/pixsame.yml zmienia ustawienia domyślne."
+      }
+    },
+    "runners": {
+      "eyebrow": "Runnery",
+      "title": "Cypress i Playwright, tak samo.",
+      "body": "Oba pluginy zapisują ten sam manifest, a aplikacja go czyta. Działa też każde inne narzędzie, które zapisuje manifest."
+    },
+    "safe": {
+      "eyebrow": "Bezpieczna z założenia",
+      "title": "Akceptacja może zapisać tylko to, co powinna.",
+      "write": {
+        "title": "Tylko uprawnienia do zapisu",
+        "body": "Akceptować mogą wyłącznie osoby z uprawnieniami do zapisu. Boty nie mogą."
+      },
+      "paths": {
+        "title": "Pliki PNG na ścieżkach wzorców",
+        "body": "Aplikacja odrzuca foldery zaczynające się od kropki, takie jak .github/, symlinki i nazwy zarezerwowane w Windows. Gdy ustawiono snapshotDirs, odrzuca też ścieżki poza tymi folderami."
+      },
+      "bound": {
+        "title": "Powiązana z uruchomieniem",
+        "body": "Akceptacja działa tylko dla uruchomienia i commita, które zostały zaraportowane. Jeśli branch się zmienił, jest odrzucana."
+      },
+      "dirs": {
+        "title": "Nowe foldery wymagają sprawdzenia",
+        "body": "Wzorzec w folderze, w którym nie ma jeszcze zrzutów, nie wchodzi w skład Approve all. Należy go zaakceptować po nazwie."
+      },
+      "link": "Bezpieczeństwo i uprawnienia"
+    },
+    "host": {
+      "eyebrow": "Hostowana lub własna",
+      "title": "Za darmo w użyciu i za darmo na własnym serwerze.",
+      "hosted": {
+        "title": "Instancja hostowana",
+        "body": "Aplikację instaluje się z GitHuba. Działa pod adresem github.pixsame.com i nic nie kosztuje. Nie ma bazy danych. Pliki artefaktów są przechowywane przez 24 godziny po każdym pobraniu, a link otwarty później pobiera artefakt ponownie."
+      },
+      "own": {
+        "title": "Własna instancja",
+        "body": "Ten sam kod jako obraz Dockera. Wystarczy zarejestrować własną GitHub App, a pliki zostają na własnym serwerze."
+      },
+      "privacy": "Prywatność i dane",
+      "selfHost": "Własny hosting"
+    },
+    "cta": {
+      "title": "Przegląd tam, gdzie jest pull request.",
+      "body": "Wystarczy zainstalować aplikację, przesłać jeden artefakt i otworzyć pull request."
     }
   }
 }

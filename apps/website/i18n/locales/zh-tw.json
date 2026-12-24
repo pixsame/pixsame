@@ -35,7 +35,7 @@
     "copy": "複製",
     "copied": "已複製",
     "docs": "閱讀文件",
-    "soonNote": "現在就能安裝：Cypress 外掛、Playwright 外掛與清單格式。固定渲染器、鑑識式差異分析與在 Pull Request 中核准仍在開發中。"
+    "soonNote": "現在就能安裝：Cypress 外掛、Playwright 外掛、清單格式與 GitHub App。固定渲染器與鑑識式差異分析仍在開發中。"
   },
   "detect": {
     "demo": "AI 偵測流程示意",
@@ -74,7 +74,7 @@
     },
     "approve": {
       "title": "核准",
-      "body": "在 Pull Request 或 pixsame 平台中審查變更，由團隊自行選擇。兩種方式核准的是同一批基線。"
+      "body": "在 Pull Request 上用按鈕或留言核准變更過的截圖。GitHub App 會把新的基準提交到分支。"
     }
   },
   "pricing": {
@@ -160,8 +160,8 @@
   "product": {
     "crumb": "固定渲染器",
     "title": "視覺迴歸測試的一站式生態系。",
-    "body": "pixsame 是一組持續成長的開放工具，讓視覺迴歸測試值得信賴：共用的格式、渲染器，以及在 Pull Request 中完成審查。Cypress 外掛、Playwright 外掛與清單現已可用。其餘部分仍在開發中，下方的地圖會標明哪些已可用、哪些尚未推出。",
-    "status": "Cypress 與 Playwright 外掛：已提供 · 其他：即將推出",
+    "body": "pixsame 是一組持續成長的開放工具，讓視覺迴歸測試值得信賴：共用的格式、渲染器，以及在 Pull Request 中完成審查。Cypress 外掛、Playwright 外掛、清單與 GitHub App 現已可用。其餘部分仍在開發中，下方的地圖會標明哪些已可用、哪些尚未推出。",
+    "status": "Cypress 與 Playwright 外掛及 GitHub App：已提供 · 其他：即將推出",
     "start": "安裝外掛",
     "stats": {
       "manifest": {
@@ -216,7 +216,7 @@
       },
       "githubApp": {
         "name": "GitHub App",
-        "body": "在 Pull Request 中以檢查項目呈現差異，並可一鍵核准新的基準。"
+        "body": "在 Pull Request 中以檢查項目呈現差異，並可一鍵核准新的基準，不必離開 GitHub。現已推出。"
       },
       "vitest": {
         "name": "Vitest runner",
@@ -227,13 +227,6 @@
   },
   "soon": {
     "status": "即將推出",
-    "githubApp": {
-      "title": "用於視覺審查的 GitHub 應用程式。",
-      "body": "檢查執行與附影像差異的 Pull Request 留言，並可一鍵在 PR 中核准變更的基準。",
-      "b1": "影像差異直接顯示在 PR 討論中",
-      "b2": "無需離開 GitHub 即可核准或拒絕基準",
-      "b3": "相容任一執行器的共用清單"
-    },
     "platform": {
       "title": "pixsame 平台。",
       "body": "伺服器端渲染，加上線上影像與差異檢視及管理工具，讓整個團隊都能審查與管理基準。",
@@ -264,7 +257,8 @@
     "groups": {
       "getting-started": "快速開始",
       "reference": "參考",
-      "integrations": "整合"
+      "integrations": "整合",
+      "github-app": "GitHub App"
     },
     "onThisPage": "本頁內容",
     "menu": "文件選單",
@@ -491,6 +485,105 @@
       "title": "讓代理自己檢查它的修改。",
       "body": "代理修改元件之後，pixsame snap 會用文字說明頁面上改變了什麼：哪個元素、哪個樣式、從什麼值變成什麼值。不需要測試，用的是你已經安裝的 Chrome。",
       "cta": "給程式開發代理的 pixsame"
+    }
+  },
+  "githubApp": {
+    "seoTitle": "pixsame GitHub App：在 Pull Request 中審閱截圖",
+    "seoDescription": "pixsame GitHub App 會為失敗的截圖發布檢查和留言，附上舊圖、差異圖和新圖。審閱者可用按鈕或留言核准新的基準。免費。",
+    "eyebrow": "GitHub App · 免費",
+    "title": "在審閱程式碼的地方審閱截圖。",
+    "tagline": "Pull Request 上的檢查、留言和 Approve 按鈕。",
+    "body": "CI 執行完畢後，App 會把失敗的截圖以舊圖、差異圖和新圖的形式顯示出來。審閱者直接在 Pull Request 中核准變更，App 就會提交新的基準。不必切換分支，也不必再跑一次測試。",
+    "install": "在 GitHub 上安裝",
+    "docs": "閱讀文件",
+    "demo": "App 為 Pull Request 加了什麼",
+    "how": {
+      "eyebrow": "運作方式",
+      "title": "三個步驟，不需要額外工具。",
+      "s1": {
+        "title": "上傳 artifact",
+        "body": "你的工作流程上傳清單和快照資料夾。Cypress 和 Playwright 會替你寫出清單。"
+      },
+      "s2": {
+        "title": "取得報告",
+        "body": "執行完畢後，App 會發布一個檢查。如果有內容需要查看，還會發布一則留言：失敗的截圖會顯示舊圖、差異圖和新圖，通過的則收合起來。全部通過時，只有檢查。"
+      },
+      "s3": {
+        "title": "核准",
+        "body": "審閱者在檢查上按下 Approve，或是留言。App 會把新的基準提交到 Pull Request 的分支。"
+      }
+    },
+    "get": {
+      "eyebrow": "你會得到什麼",
+      "title": "不離開 GitHub 就能審閱。",
+      "diff": {
+        "title": "舊圖、差異圖和新圖",
+        "body": "留言會顯示前 20 張失敗截圖的舊圖、差異圖和新圖。新的基準只有新圖。"
+      },
+      "checks": {
+        "title": "每張截圖一個檢查",
+        "body": "摘要檢查 pixsame，以及前 10 張失敗截圖各一個附有 Approve 按鈕的檢查。"
+      },
+      "approve": {
+        "title": "按鈕或留言",
+        "body": "可以核准單張截圖、核准全部，或留言 /pixsame approve 並附上名稱。"
+      },
+      "commit": {
+        "title": "以核准者的身分提交",
+        "body": "新的基準會提交到 Pull Request 的分支，提交的作者就是按下核准的人。"
+      },
+      "same": {
+        "title": "你看到的就是那張影像",
+        "body": "App 會把該次執行的 .actual.png 複製到基準上，不會重新繪製任何東西。"
+      },
+      "setup": {
+        "title": "幾乎不用設定",
+        "body": "上傳一個 artifact 即可。選用的 .github/pixsame.yml 可以更改預設值。"
+      }
+    },
+    "runners": {
+      "eyebrow": "Runner",
+      "title": "Cypress 和 Playwright，用法一樣。",
+      "body": "兩個外掛寫出的是同一份清單，App 讀的也是它。任何其他會寫出清單的工具同樣適用。"
+    },
+    "safe": {
+      "eyebrow": "設計上就安全",
+      "title": "核准只能寫入它該寫的東西。",
+      "write": {
+        "title": "只限寫入權限",
+        "body": "只有擁有寫入權限的人可以核准，機器人不行。"
+      },
+      "paths": {
+        "title": "基準路徑上的 PNG 檔案",
+        "body": "App 會拒絕 .github/ 這類以點開頭的資料夾、符號連結和 Windows 保留名稱。設定了 snapshotDirs 時，還會拒絕這些資料夾之外的路徑。"
+      },
+      "bound": {
+        "title": "綁定到那次執行",
+        "body": "核准只對所回報的那次執行和那個提交有效。如果分支已經前進，核准會被拒絕。"
+      },
+      "dirs": {
+        "title": "新資料夾需要看一眼",
+        "body": "還沒有任何截圖的資料夾中的基準，不會被納入「Approve all」，需要用名稱核准。"
+      },
+      "link": "安全性與權限"
+    },
+    "host": {
+      "eyebrow": "託管或自行架設",
+      "title": "免費使用，也可以免費自己架設。",
+      "hosted": {
+        "title": "託管版",
+        "body": "從 GitHub 安裝 App。它執行於 github.pixsame.com，不收費。沒有資料庫。artifact 檔案在每次下載後保留 24 小時，之後開啟的連結會重新取得該 artifact。"
+      },
+      "own": {
+        "title": "你自己的實例",
+        "body": "同樣的程式碼，以 Docker 映像檔提供。註冊你自己的 GitHub App，檔案就會留在你的伺服器上。"
+      },
+      "privacy": "隱私與資料",
+      "selfHost": "自行架設"
+    },
+    "cta": {
+      "title": "把審閱放在 Pull Request 所在的地方。",
+      "body": "安裝 App，上傳一個 artifact，然後開啟一個 Pull Request。"
     }
   }
 }

@@ -11,4 +11,5 @@ Plugin dla Cypress jest wydany i w użyciu. Działa w testach e2e i komponentowy
 
 - [Zainstaluj](/docs/getting-started/install) go i zrób pierwszy snapshot.
 - Każda opcja, z wartością domyślną, jest na stronie [Konfiguracja](/docs/reference/configuration).
+- Wyniki w pull requeście można przeglądać przez [GitHub App](/docs/integrations/github-app).
 - [Strona produktu](/products/cypress-plugin) ma ogólny zarys i dema. [Changelog](/products/cypress-plugin/changelog) ma to, co się zmieniło i kiedy.

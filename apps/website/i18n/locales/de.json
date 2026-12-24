@@ -35,7 +35,7 @@
     "copy": "KOPIEREN",
     "copied": "KOPIERT",
     "docs": "Doku lesen",
-    "soonNote": "Heute verfügbar: das Cypress-Plugin, das Playwright-Plugin und das Manifest. Bald: der fixierte Renderer, die forensische Diff-Analyse und die Freigabe im Pull Request."
+    "soonNote": "Heute verfügbar: das Cypress-Plugin, das Playwright-Plugin, das Manifest und die GitHub App. Bald: der fixierte Renderer und die forensische Diff-Analyse."
   },
   "detect": {
     "demo": "Beispielhafte Darstellung eines KI-Erkennungslaufs",
@@ -74,7 +74,7 @@
     },
     "approve": {
       "title": "Freigabe",
-      "body": "Änderungen im Pull Request oder in der pixsame-Plattform prüfen, ganz wie Ihr Team es bevorzugt. Beide Wege geben dieselben Baselines frei."
+      "body": "Geben Sie einen geänderten Screenshot im Pull Request frei, mit einem Button oder einem Kommentar. Die GitHub App committet die neue Baseline auf den Branch."
     }
   },
   "pricing": {
@@ -160,8 +160,8 @@
   "product": {
     "crumb": "Fixierter Renderer",
     "title": "Ein Ökosystem für visuelle Regression.",
-    "body": "pixsame ist eine wachsende Sammlung offener Tools, die visuelle Regressionstests verlässlich machen: ein gemeinsames Format, ein Renderer, Review im Pull Request. Das Cypress-Plugin, das Playwright-Plugin und das Manifest sind heute verfügbar, der Rest folgt.",
-    "status": "Cypress- und Playwright-Plugin: verfügbar · der Rest: demnächst",
+    "body": "pixsame ist eine wachsende Sammlung offener Tools, die visuelle Regressionstests verlässlich machen: ein gemeinsames Format, ein Renderer, Review im Pull Request. Das Cypress-Plugin, das Playwright-Plugin, das Manifest und die GitHub App sind heute verfügbar, der Rest folgt.",
+    "status": "Cypress- und Playwright-Plugin und GitHub App: verfügbar · der Rest: demnächst",
     "start": "Plugin installieren",
     "stats": {
       "manifest": {
@@ -216,7 +216,7 @@
       },
       "githubApp": {
         "name": "GitHub App",
-        "body": "Diffs als Check im Pull Request und Freigabe neuer Baselines mit einem Klick."
+        "body": "Diffs als Check im Pull Request und Freigabe neuer Baselines mit einem Klick, ohne GitHub zu verlassen. Heute verfügbar."
       },
       "vitest": {
         "name": "Vitest runner",
@@ -227,13 +227,6 @@
   },
   "soon": {
     "status": "Demnächst",
-    "githubApp": {
-      "title": "Eine GitHub App für visuelles Review.",
-      "body": "Ein Check-Run und Pull-Request-Kommentare mit Bild-Diffs, und geänderte Baselines mit einem Klick im PR freigeben.",
-      "b1": "Bild-Diffs direkt in der PR-Diskussion",
-      "b2": "Baselines freigeben oder ablehnen, ohne GitHub zu verlassen",
-      "b3": "Funktioniert mit dem gemeinsamen Manifest jedes Runners"
-    },
     "platform": {
       "title": "Die pixsame-Plattform.",
       "body": "Serverseitiges Rendering sowie ein Online-Viewer und -Manager für Bilder und Diffs, damit Ihr ganzes Team Baselines prüfen und verwalten kann.",
@@ -264,7 +257,8 @@
     "groups": {
       "getting-started": "Erste Schritte",
       "reference": "Referenz",
-      "integrations": "Integrationen"
+      "integrations": "Integrationen",
+      "github-app": "GitHub App"
     },
     "onThisPage": "Auf dieser Seite",
     "menu": "Doku-Menü",
@@ -491,6 +485,105 @@
       "title": "Ihr Agent kann seine Edits selbst prüfen.",
       "body": "Nachdem ein Agent eine Komponente bearbeitet hat, sagt pixsame snap als Text, was sich auf der Seite geändert hat: welches Element, welcher Style, von welchem Wert auf welchen. Es braucht keinen Test und nutzt das Chrome, das Sie schon haben.",
       "cta": "pixsame für Coding-Agenten"
+    }
+  },
+  "githubApp": {
+    "seoTitle": "pixsame GitHub App: Screenshots im Pull Request prüfen",
+    "seoDescription": "Die pixsame GitHub App postet einen Check und einen Kommentar mit dem alten Bild, dem Diff und dem neuen Bild fehlgeschlagener Screenshots. Ein Reviewer gibt neue Baselines per Button oder Kommentar frei. Kostenlos.",
+    "eyebrow": "GitHub App · Kostenlos",
+    "title": "Screenshots dort prüfen, wo Sie den Code prüfen.",
+    "tagline": "Ein Check, ein Kommentar und ein Approve-Button im Pull Request.",
+    "body": "Wenn Ihr CI-Lauf endet, zeigt die App fehlgeschlagene Screenshots als altes Bild, Diff und neues Bild. Ein Reviewer gibt die Änderung im Pull Request frei, und die App committet die neue Baseline. Kein Checkout, kein zweiter Testlauf.",
+    "install": "Auf GitHub installieren",
+    "docs": "Doku lesen",
+    "demo": "Was die App einem Pull Request hinzufügt",
+    "how": {
+      "eyebrow": "So funktioniert es",
+      "title": "Drei Schritte, kein zusätzliches Tool.",
+      "s1": {
+        "title": "Artefakt hochladen",
+        "body": "Ihr Workflow lädt das Manifest und die Snapshot-Ordner hoch. Cypress und Playwright schreiben das Manifest für Sie."
+      },
+      "s2": {
+        "title": "Bericht erhalten",
+        "body": "Wenn der Lauf endet, postet die App einen Check. Wenn etwas Aufmerksamkeit braucht, postet sie auch einen Kommentar: Fehlgeschlagene Screenshots zeigen alt, Diff und neu, bestandene sind eingeklappt. Wenn alles besteht, gibt es nur den Check."
+      },
+      "s3": {
+        "title": "Freigeben",
+        "body": "Ein Reviewer klickt bei einem Check auf Approve oder schreibt einen Kommentar. Die App committet die neuen Baselines auf den Branch des Pull Requests."
+      }
+    },
+    "get": {
+      "eyebrow": "Was Sie bekommen",
+      "title": "Review, ohne GitHub zu verlassen.",
+      "diff": {
+        "title": "Alt, Diff und neu",
+        "body": "Der Kommentar zeigt das alte Bild, den Diff und das neue Bild der ersten 20 fehlgeschlagenen Screenshots. Eine neue Baseline hat nur das neue Bild."
+      },
+      "checks": {
+        "title": "Ein Check pro Screenshot",
+        "body": "Der Sammel-Check pixsame und für jeden der ersten 10 fehlgeschlagenen Screenshots ein Check mit einem Approve-Button."
+      },
+      "approve": {
+        "title": "Ein Button oder ein Kommentar",
+        "body": "Einen Screenshot freigeben, alle freigeben oder /pixsame approve mit Namen kommentieren."
+      },
+      "commit": {
+        "title": "Committet als Freigebender",
+        "body": "Die neuen Baselines landen auf dem Branch des Pull Requests. Autor des Commits ist die Person, die freigegeben hat."
+      },
+      "same": {
+        "title": "Das Bild, das Sie gesehen haben",
+        "body": "Die App kopiert die .actual.png des Laufs über die Baseline. Es wird nichts neu gerendert."
+      },
+      "setup": {
+        "title": "Wenig Einrichtung",
+        "body": "Laden Sie ein Artefakt hoch. Eine optionale .github/pixsame.yml ändert die Standardwerte."
+      }
+    },
+    "runners": {
+      "eyebrow": "Runner",
+      "title": "Cypress und Playwright, auf dieselbe Weise.",
+      "body": "Beide Plugins schreiben dasselbe Manifest, und die App liest es. Jedes andere Tool, das das Manifest schreibt, funktioniert ebenfalls."
+    },
+    "safe": {
+      "eyebrow": "Sicher von Grund auf",
+      "title": "Eine Freigabe darf nur schreiben, was sie soll.",
+      "write": {
+        "title": "Nur mit Schreibzugriff",
+        "body": "Nur Personen mit Schreibzugriff können freigeben. Bots können es nicht."
+      },
+      "paths": {
+        "title": "PNG-Dateien an Baseline-Pfaden",
+        "body": "Die App lehnt Punkt-Ordner wie .github/, Symlinks und unter Windows reservierte Namen ab. Ist snapshotDirs gesetzt, lehnt sie auch Pfade außerhalb dieser Ordner ab."
+      },
+      "bound": {
+        "title": "An den Lauf gebunden",
+        "body": "Eine Freigabe gilt nur für den Lauf und den Commit, zu denen berichtet wurde. Hat sich der Branch bewegt, wird sie abgelehnt."
+      },
+      "dirs": {
+        "title": "Neue Ordner brauchen einen Blick",
+        "body": "Eine Baseline in einem Ordner ohne bisherige Screenshots wird bei Approve all ausgelassen. Sie geben sie über den Namen frei."
+      },
+      "link": "Sicherheit und Berechtigungen"
+    },
+    "host": {
+      "eyebrow": "Gehostet oder selbst betrieben",
+      "title": "Kostenlos nutzen, kostenlos selbst betreiben.",
+      "hosted": {
+        "title": "Die gehostete Instanz",
+        "body": "Installieren Sie die App von GitHub. Sie läuft unter github.pixsame.com und kostet nichts. Es gibt keine Datenbank. Artefakt-Dateien werden nach jedem Download 24 Stunden aufbewahrt, und ein später geöffneter Link lädt das Artefakt erneut."
+      },
+      "own": {
+        "title": "Ihre eigene Instanz",
+        "body": "Derselbe Code als Docker-Image. Registrieren Sie Ihre eigene GitHub App, und die Dateien bleiben auf Ihrem Server."
+      },
+      "privacy": "Datenschutz und Daten",
+      "selfHost": "Self-Hosting"
+    },
+    "cta": {
+      "title": "Das Review dorthin legen, wo der Pull Request ist.",
+      "body": "Installieren Sie die App, laden Sie ein Artefakt hoch und öffnen Sie einen Pull Request."
     }
   }
 }

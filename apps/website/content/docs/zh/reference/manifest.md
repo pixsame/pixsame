@@ -11,4 +11,4 @@ reviewed: false
 
 这个格式刻意不做成 pixsame 专属的东西。它是开放的，不绑定 pixsame，也不绑定任何运行器，位于开源仓库 [visual-regression](https://github.com/visual-regression/visual-regression) 中的 [visual-regression.dev/manifest](https://visual-regression.dev/manifest)，连同字段参考、其他运行器的转换器和一个查看器。在 npm 上，[`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) 提供 JSON Schema、类型定义，以及读取器、写入器和合并器。
 
-每个 pixsame 工具都会读写它。GitHub App 和托管平台将接受任何能产出清单的运行器写出的清单，无论是我们的还是别人的。
+每个 pixsame 工具都会读写它。[GitHub App](/docs/integrations/github-app) 接受任何能产出清单的运行器写出的清单，无论是我们的还是别人的。托管平台也将如此。

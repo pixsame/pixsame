@@ -11,4 +11,5 @@ Das Cypress-Plugin ist draußen und im Einsatz. Es funktioniert in E2E- und Comp
 
 - [Installieren](/docs/getting-started/install) Sie es und nehmen Sie Ihren ersten Snapshot auf.
 - Jede Option samt Standardwert steht auf der Seite [Konfiguration](/docs/reference/configuration).
+- Prüfen Sie die Ergebnisse im Pull Request mit der [GitHub App](/docs/integrations/github-app).
 - Die [Produktseite](/products/cypress-plugin) hat den Überblick und die Demos. Der [Changelog](/products/cypress-plugin/changelog) hat, was sich wann geändert hat.

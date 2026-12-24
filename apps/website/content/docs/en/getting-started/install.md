@@ -6,7 +6,7 @@ order: 1
 
 # Install
 
-This page covers the Cypress plugin. For Playwright, see the [Playwright plugin](/products/playwright-plugin) page. The GitHub App is still being built.
+This page covers the Cypress plugin. For Playwright, see the [Playwright plugin](/products/playwright-plugin) page. To review the results on the pull request, see the [GitHub App](/docs/integrations/github-app).
 
 ## Add the package
 

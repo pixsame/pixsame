@@ -10,4 +10,4 @@ The manifest is a JSON file that records every screenshot comparison a test run 
 
 The format is open and not tied to pixsame or to any runner. It lives at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) in the [visual-regression](https://github.com/visual-regression/visual-regression) repository, together with the field reference, converters for other runners and a viewer. On npm, [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) has the JSON Schema, the types, and a reader, writer and merger.
 
-Every pixsame tool reads and writes it. The GitHub App and the hosted platform will take a manifest from any runner that produces one, ours or somebody else's.
+Every pixsame tool reads and writes it. The [GitHub App](/docs/integrations/github-app) takes a manifest from any runner that produces one, ours or somebody else's. The hosted platform will too.

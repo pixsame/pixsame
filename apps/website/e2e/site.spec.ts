@@ -140,7 +140,7 @@ test('waitlist form needs consent, then posts to the Apps Script endpoint', asyn
     sent = Object.fromEntries(new URL(route.request().url()).searchParams);
     await route.fulfill({ json: { result: 'success' } });
   });
-  await page.goto('/github-app/');
+  await page.goto('/vitest/');
   await hydrated(page);
   await page.getByLabel('Email address').fill('dana@example.com');
   await page.getByRole('button', { name: 'Notify me' }).click();
@@ -151,7 +151,7 @@ test('waitlist form needs consent, then posts to the Apps Script endpoint', asyn
   await expect(page.getByRole('status')).toContainText('Thanks');
   expect(sent).toMatchObject({
     email: 'dana@example.com',
-    product: 'github-app',
+    product: 'vitest',
     locale: 'en',
     consent: 'yes',
     website: '',
@@ -299,6 +299,29 @@ test('the Cypress plugin page renders the package README without the GitHub-only
   await expect(
     page.locator('meta[name="robots"][content*="noindex"]'),
   ).toHaveCount(0);
+});
+
+test('the GitHub App page installs from GitHub and its docs have a sidebar group', async ({
+  page,
+}) => {
+  await page.goto('/github-app/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Review screenshots where you review the code.',
+  );
+  await expect(
+    page.getByRole('link', { name: 'Install on GitHub' }).first(),
+  ).toHaveAttribute('href', 'https://github.com/apps/pixsame');
+  await expect(page.locator('body')).not.toContainText('Notify me');
+  await page.goto('/docs/integrations/github-app-review/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Review and approve',
+  );
+  const sidebar = page.getByRole('navigation', { name: 'Docs' });
+  await expect(
+    sidebar
+      .getByRole('link', { name: 'Troubleshooting' })
+      .filter({ visible: true }),
+  ).toBeVisible();
 });
 
 test('unknown routes show the 404 page', async ({ page }) => {
