@@ -489,12 +489,11 @@
   },
   "githubApp": {
     "seoTitle": "pixsame GitHub App: Screenshots im Pull Request prüfen",
-    "seoDescription": "Die pixsame GitHub App postet einen Check und einen Kommentar mit dem alten Bild, dem Diff und dem neuen Bild jedes fehlgeschlagenen Screenshots. Ein Reviewer gibt neue Baselines per Button oder Kommentar frei. Kostenlos.",
-    "crumb": "GitHub App",
+    "seoDescription": "Die pixsame GitHub App postet einen Check und einen Kommentar mit dem alten Bild, dem Diff und dem neuen Bild fehlgeschlagener Screenshots. Ein Reviewer gibt neue Baselines per Button oder Kommentar frei. Kostenlos.",
     "eyebrow": "GitHub App · Kostenlos",
     "title": "Screenshots dort prüfen, wo Sie den Code prüfen.",
     "tagline": "Ein Check, ein Kommentar und ein Approve-Button im Pull Request.",
-    "body": "Wenn Ihr CI-Lauf endet, postet die App jeden fehlgeschlagenen Screenshot als altes Bild, Diff und neues Bild. Ein Reviewer gibt die Änderung im Pull Request frei, und die App committet die neue Baseline. Kein Checkout, kein zweiter Testlauf.",
+    "body": "Wenn Ihr CI-Lauf endet, zeigt die App fehlgeschlagene Screenshots als altes Bild, Diff und neues Bild. Ein Reviewer gibt die Änderung im Pull Request frei, und die App committet die neue Baseline. Kein Checkout, kein zweiter Testlauf.",
     "install": "Auf GitHub installieren",
     "docs": "Doku lesen",
     "demo": "Was die App einem Pull Request hinzufügt",
@@ -507,7 +506,7 @@
       },
       "s2": {
         "title": "Bericht erhalten",
-        "body": "Wenn der Lauf endet, postet die App einen Check und einen Kommentar. Fehlgeschlagene Screenshots zeigen alt, Diff und neu. Bestandene sind eingeklappt."
+        "body": "Wenn der Lauf endet, postet die App einen Check. Wenn etwas Aufmerksamkeit braucht, postet sie auch einen Kommentar: Fehlgeschlagene Screenshots zeigen alt, Diff und neu, bestandene sind eingeklappt. Wenn alles besteht, gibt es nur den Check."
       },
       "s3": {
         "title": "Freigeben",
@@ -519,11 +518,11 @@
       "title": "Review, ohne GitHub zu verlassen.",
       "diff": {
         "title": "Alt, Diff und neu",
-        "body": "Jeder fehlgeschlagene Screenshot zeigt im Kommentar die drei Bilder."
+        "body": "Der Kommentar zeigt das alte Bild, den Diff und das neue Bild der ersten 20 fehlgeschlagenen Screenshots. Eine neue Baseline hat nur das neue Bild."
       },
       "checks": {
         "title": "Ein Check pro Screenshot",
-        "body": "Der Sammel-Check pixsame und für jeden fehlgeschlagenen Screenshot ein Check mit einem Approve-Button."
+        "body": "Der Sammel-Check pixsame und für jeden der ersten 10 fehlgeschlagenen Screenshots ein Check mit einem Approve-Button."
       },
       "approve": {
         "title": "Ein Button oder ein Kommentar",
@@ -556,7 +555,7 @@
       },
       "paths": {
         "title": "PNG-Dateien an Baseline-Pfaden",
-        "body": "Die App lehnt Punkt-Ordner wie .github/, Symlinks, unter Windows reservierte Namen und Pfade außerhalb Ihrer Snapshot-Ordner ab."
+        "body": "Die App lehnt Punkt-Ordner wie .github/, Symlinks und unter Windows reservierte Namen ab. Ist snapshotDirs gesetzt, lehnt sie auch Pfade außerhalb dieser Ordner ab."
       },
       "bound": {
         "title": "An den Lauf gebunden",
@@ -573,7 +572,7 @@
       "title": "Kostenlos nutzen, kostenlos selbst betreiben.",
       "hosted": {
         "title": "Die gehostete Instanz",
-        "body": "Installieren Sie die App von GitHub. Sie läuft unter github.pixsame.com und kostet nichts. Es gibt keine Datenbank, und Artefakt-Dateien werden 24 Stunden aufbewahrt."
+        "body": "Installieren Sie die App von GitHub. Sie läuft unter github.pixsame.com und kostet nichts. Es gibt keine Datenbank. Artefakt-Dateien werden nach jedem Download 24 Stunden aufbewahrt, und ein später geöffneter Link lädt das Artefakt erneut."
       },
       "own": {
         "title": "Ihre eigene Instanz",

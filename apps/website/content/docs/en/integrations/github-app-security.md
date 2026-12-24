@@ -16,9 +16,9 @@ order: 14
 | Pull requests | Write  | Post the report comment and react to approve comments.     |
 | Metadata      | Read   | Required by GitHub for every App.                          |
 
-The App listens to these events: `workflow_run`, `check_run`, `issue_comment` and `pull_request`.
+The App uses these events: `workflow_run`, `check_run` and `issue_comment`.
 
-The App has no access to your secrets and does not run your code. It reads the PNG and JSON files of an artifact and nothing else from it.
+The App has no access to your secrets and does not run your code. It keeps only the `.json` and `.png` files of an artifact, up to 16 MiB each.
 
 ## Who can approve
 

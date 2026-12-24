@@ -16,7 +16,7 @@ Akceptacja oznacza: nowy zrzut jest poprawny, niech stanie się baseline'em. Apl
 
 ## Komentarzem
 
-Komentarz w pull requeście:
+Komentarz w pull requeście. Polecenie musi być w pierwszej niepustej linii komentarza:
 
 ```text
 /pixsame approve

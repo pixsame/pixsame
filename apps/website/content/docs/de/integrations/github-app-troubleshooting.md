@@ -15,6 +15,7 @@ Gehen Sie diese Liste durch:
 2. Der Workflow lief bei `pull_request`, `pull_request_target` oder `push` und wurde weder übersprungen noch abgebrochen.
 3. Der Lauf gehört zu einem **offenen** Pull Request. Geschlossene und gemergte ignoriert die App.
 4. Der Workflow hat ein Artefakt hochgeladen. Siehe [Workflow einrichten](/docs/integrations/github-app-workflow).
+5. Alle Screenshots bestanden. Die App postet dann nur den Check und keinen Kommentar, es sei denn, der Pull Request hat schon einen Berichtskommentar. Sehen Sie sich die Checks des Commits an.
 
 ## Der Check meldet "No visual regression manifest found"
 
@@ -29,7 +30,7 @@ Der Bericht vermerkt ein Manifest, das sie nicht lesen kann. Die App liest genau
 
 ## Ein Artefakt wurde übersprungen
 
-Der Bericht sagt "over the download budget". Ein Artefakt über 256 MiB wird übersprungen. Laden Sie nur das Manifest und die Snapshot-Ordner hoch.
+Der Bericht sagt "over the download budget". Alle Artefakte eines Laufs zusammen dürfen bis zu 256 MiB groß sein. Ein Artefakt, das in den Rest nicht mehr passt, wird übersprungen. Laden Sie nur das Manifest und die Snapshot-Ordner hoch.
 
 ## Der Bericht hat keine Bilder
 
@@ -54,6 +55,7 @@ Die App antwortet mit dem Grund:
 - **There is no report yet.** Warten Sie, bis der Lauf gemeldet ist, oder nutzen Sie **Refresh report** am Check.
 - **The artifacts are gone.** Führen Sie den Workflow erneut aus.
 - **The pull request is from a fork.** Die App kann nicht in Forks pushen.
+- **Nach einem Kommentar passiert nichts.** Der Befehl muss in der ersten nicht leeren Zeile des Kommentars stehen, zum Beispiel `/pixsame approve`.
 - **No such screenshot, or the name matches several.** Kopieren Sie den Namen aus dem Bericht. Bei mehreren Zielen verwenden Sie den vollen Namen, zum Beispiel `` `name (linux / chrome)` ``.
 - **"Approval failed".** Möglicherweise wurde der Commit nicht erstellt. Nutzen Sie **Refresh report** und versuchen Sie es dann erneut.
 
@@ -70,4 +72,4 @@ Wenn **Approve all** einige Bilder committet und andere nicht, listet die Antwor
 
 ## Noch nicht gelöst?
 
-Jeder Bericht endet mit dem Build, auf dem die App läuft, zum Beispiel `pixsame · deployed 3bbb4b8`. Geben Sie ihn an, wenn Sie [uns schreiben](/contact) oder ein Issue im [Repository](https://github.com/pixsame/pixsame/issues) eröffnen.
+Der Sammel-Check und der Kommentar enden mit dem Build, auf dem die App läuft, zum Beispiel `pixsame · deployed 3bbb4b8`. Der Check "No visual regression manifest found" hat diese Zeile nicht. Geben Sie ihn an, wenn Sie [uns schreiben](/contact) oder ein Issue im [Repository](https://github.com/pixsame/pixsame/issues) eröffnen.

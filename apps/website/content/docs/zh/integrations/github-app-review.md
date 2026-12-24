@@ -16,7 +16,7 @@ reviewed: false
 
 ## 用评论
 
-在 Pull Request 上评论：
+在 Pull Request 上评论。命令必须是评论中第一个非空行：
 
 ```text
 /pixsame approve

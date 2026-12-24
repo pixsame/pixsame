@@ -6,7 +6,7 @@ order: 13
 
 # Review and approve
 
-Approving means: the new screenshot is correct, make it the baseline. The App copies the `.actual.png` image of the run over the baseline file and commits it to the pull request branch. Nothing is rendered again. The image you saw is the image that lands in git.
+Approving means the new screenshot is correct and becomes the baseline. The App copies the `.actual.png` image of the run over the baseline file and commits it to the pull request branch. Nothing is rendered again, so the image you saw is the image that lands in git.
 
 ## With a button
 
@@ -15,7 +15,7 @@ Approving means: the new screenshot is correct, make it the baseline. The App co
 
 ## With a comment
 
-Comment on the pull request:
+Comment on the pull request. The command must be the first non-empty line of the comment:
 
 ```text
 /pixsame approve

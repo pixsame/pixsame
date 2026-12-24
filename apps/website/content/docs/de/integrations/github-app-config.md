@@ -7,10 +7,10 @@ reviewed: false
 
 # Konfiguration
 
-Für die übliche Einrichtung brauchen Sie keine Konfiguration. Um etwas zu ändern, fügen Sie Ihrem Repository die Datei `.github/pixsame.yml` hinzu. Die App liest sie vom Default-Branch, eine Änderung gilt also erst nach dem Merge.
+Für die übliche Einrichtung brauchen Sie keine Konfiguration. Um etwas zu ändern, fügen Sie Ihrem Repository die Datei `.github/pixsame.yml` hinzu. Die App liest sie vom Default-Branch, eine Änderung gilt also erst nach dem Merge. Hat das Repository keine solche Datei, sucht die App sie im Repository `.github` Ihrer Organisation.
 
 ```yaml
-# all keys are optional; these are the defaults
+# alle Schlüssel sind optional; dies sind die Standardwerte
 version: 1
 artifacts: ['**']
 perImageChecks: 10

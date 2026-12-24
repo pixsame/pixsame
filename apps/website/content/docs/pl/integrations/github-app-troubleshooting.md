@@ -15,6 +15,7 @@ Należy przejść przez tę listę:
 2. Workflow uruchomił się na `pull_request`, `pull_request_target` lub `push` i nie został pominięty ani anulowany.
 3. Uruchomienie należy do **otwartego** pull requesta. Aplikacja ignoruje zamknięte i zmergowane.
 4. Workflow przesłał artefakt. Zobacz [Konfiguracja workflow](/docs/integrations/github-app-workflow).
+5. Wszystkie zrzuty przeszły. Aplikacja dodaje wtedy sam check i nie dodaje komentarza, chyba że pull request ma już komentarz z raportem. Należy sprawdzić checki commita.
 
 ## Check pokazuje "No visual regression manifest found"
 
@@ -29,7 +30,7 @@ Raport informuje o manifeście, którego nie da się odczytać. Aplikacja czyta 
 
 ## Artefakt został pominięty
 
-Raport mówi "over the download budget". Artefakt większy niż 256 MiB jest pomijany. Należy przesyłać tylko manifest i foldery ze snapshotami.
+Raport mówi "over the download budget". Wszystkie artefakty jednego uruchomienia razem mogą mieć do 256 MiB. Artefakt, który nie mieści się w pozostałym limicie, jest pomijany. Należy przesyłać tylko manifest i foldery ze snapshotami.
 
 ## Raport nie ma obrazów
 
@@ -54,6 +55,7 @@ Aplikacja odpowiada, podając przyczynę:
 - **There is no report yet.** Należy poczekać, aż uruchomienie zostanie zaraportowane, albo użyć **Refresh report** na checku.
 - **The artifacts are gone.** Należy uruchomić workflow ponownie.
 - **The pull request is from a fork.** Aplikacja nie może pushować do forków.
+- **Po komentarzu nic się nie dzieje.** Polecenie musi być w pierwszej niepustej linii komentarza, na przykład `/pixsame approve`.
 - **No such screenshot, or the name matches several.** Nazwę należy skopiować z raportu. Dla kilku celów trzeba użyć pełnej nazwy, na przykład `` `name (linux / chrome)` ``.
 - **"Approval failed".** Commit mógł nie zostać utworzony. Należy użyć **Refresh report**, a potem spróbować ponownie.
 
@@ -70,4 +72,4 @@ Gdy **Approve all** zapisuje w commicie część obrazów, a część nie, odpow
 
 ## Nadal bez rozwiązania?
 
-Każdy raport kończy się wersją, na której działa aplikacja, na przykład `pixsame · deployed 3bbb4b8`. Należy ją podać, [pisząc do nas](/contact) albo zgłaszając issue w [repozytorium](https://github.com/pixsame/pixsame/issues).
+Check zbiorczy i komentarz kończą się wersją, na której działa aplikacja, na przykład `pixsame · deployed 3bbb4b8`. Check "No visual regression manifest found" nie ma takiej linii. Należy ją podać, [pisząc do nas](/contact) albo zgłaszając issue w [repozytorium](https://github.com/pixsame/pixsame/issues).

@@ -13,8 +13,10 @@ The pixsame GitHub App shows the screenshots of a CI run on the pull request. A 
 When a workflow run finishes, the App:
 
 1. downloads the artifact with the [manifest](/docs/reference/manifest) and the images;
-2. posts a check run named `pixsame`, plus one check for each failing screenshot;
-3. posts one comment on the pull request. Failing screenshots show the old, diff and new image. Passed ones are collapsed.
+2. posts a check run named `pixsame`, plus a check with an **Approve** button for each of the first 10 failing screenshots;
+3. posts one comment on the pull request when something needs a look. The first 20 failing screenshots show the old, diff and new image. Passed ones are collapsed.
+
+A run where everything passes gets the check only. If the pull request already has a report comment, the App updates it.
 
 A reviewer approves with a button on a check, or by commenting `/pixsame approve`. The App then commits the new baseline images to the pull request branch. The person who approved is the author of the commit. More in [Review and approve](/docs/integrations/github-app-review).
 

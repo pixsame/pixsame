@@ -12,10 +12,10 @@ Diese Seite beschreibt die gehostete App unter `github.pixsame.com`. Sie folgt d
 ## Was gespeichert wird
 
 - **Keine Datenbank.** Die App führt keine Konten und keinen Verlauf.
-- **Artefakt-Dateien auf der Festplatte des Servers.** Nur die PNG- und JSON-Dateien des Artefakts werden aufbewahrt, damit Bildlinks weiter funktionieren und Freigaben die Bilder lesen können. Das Zip wird gelöscht, sobald es entpackt ist.
-- **24 Stunden** nach dem Download und insgesamt höchstens 1 GiB. Ist der Cache voll, gehen die ältesten Artefakte zuerst. Der Cache wird jede Stunde aufgeräumt.
-- **Sonst nichts.** Die App protokolliert nicht, wer ein Bild öffnet. Die Adresse eines Clients nutzt sie nur, um die Anfragerate zu begrenzen, im Arbeitsspeicher.
-- **Betriebslogs** des Servers: die verarbeiteten Events, Repository-Namen, Run-IDs und Fehler. Sie enthalten keine Bilder.
+- **Artefakt-Dateien auf der Festplatte des Servers.** Nur die Dateien `.json` und `.png` des Artefakts werden aufbewahrt, damit Bildlinks weiter funktionieren und Freigaben die Bilder lesen können. Das Zip wird gelöscht, sobald es entpackt ist.
+- **24 Stunden** nach jedem Download und insgesamt höchstens 1 GiB. Ein später geöffneter Link lädt das Artefakt erneut herunter, und die 24 Stunden beginnen von vorn. Ist der Cache voll, gehen die ältesten Artefakte zuerst. Der Cache wird jede Stunde aufgeräumt.
+- **Keine Aufzeichnung, wer ein Bild öffnet.** Die Adresse eines Clients nutzt die App nur, um die Anfragerate zu begrenzen, im Arbeitsspeicher.
+- **Betriebslogs** des Servers: die verarbeiteten Events, Repository-Namen, Run-IDs und Fehler. Sie enthalten keine Bilder. Die Abschnitte unten nennen, was die Setup-Seite und die Marketplace-Events hinzufügen.
 
 ## Bildlinks
 
@@ -28,10 +28,25 @@ Die Vorschaubilder im Bericht liefert die App über signierte Links aus, die abl
 
 ## Was die App auf GitHub liest und schreibt
 
-- Sie liest die Artefakte der Läufe, zu denen sie berichtet, den Pull Request, `.github/pixsame.yml` und ob eine Person, die freigibt, Schreibzugriff hat.
+- Sie liest die Artefakte der Läufe, zu denen sie berichtet, den Pull Request, `.github/pixsame.yml` (aus dem Repository oder aus dem Repository `.github` der Organisation) und ob eine Person, die freigibt, Schreibzugriff hat.
 - Sie schreibt Check Runs, einen Kommentar pro Pull Request, Reaktionen und den Freigabe-Commit. Autor dieses Commits ist die Person, die freigegeben hat, mit ihrem GitHub-Namen und ihrer No-Reply-Adresse.
 
 Die vollständige Liste der Berechtigungen steht unter [Sicherheit und Berechtigungen](/docs/integrations/github-app-security).
+
+## Setup-Seite
+
+Nach der Installation der App kann GitHub Sie auf dem Server der App zu `/setup` weiterleiten. Diese Seite ist nur aktiv, wenn der Server eine GitHub-Client-ID und ein Client-Secret hat. Sie bestätigt, dass die Installation Ihnen gehört:
+
+- Sie melden sich bei GitHub an (OAuth). Die App setzt ein Cookie namens `pixsame_setup`, das 10 Minuten gilt und einen zufälligen State-Wert sowie die Installations-ID enthält.
+- Die App nutzt Ihr Nutzer-Token für drei Aufrufe an GitHub: `/user`, `/user/installations` und `/user/marketplace_purchases`. Danach widerruft sie das Token. Das Token wird nicht gespeichert.
+- Die Seite zeigt Ihren Login, das Konto, auf dem die App installiert ist, und den Marketplace-Plan, falls es einen gibt.
+
+## Logs
+
+Der Server schreibt Logzeilen. Sie sind keine Datenbank, und die App liest sie nicht zurück. Neben den Events, Repository-Namen, Run-IDs und Fehlern enthalten sie:
+
+- **Setup-Seite:** Ihren GitHub-Login, die Installations-ID, den Login des Kontos, auf dem die App installiert ist, und die Namen der Marketplace-Pläne.
+- **Marketplace-Events:** Wenn jemand einen Plan kauft, ändert oder kündigt, protokolliert die App die Aktion, Login, Typ und ID des Kontos, Name und ID des Plans, das Datum des Inkrafttretens und den Login des Absenders.
 
 ## Sensible Screenshots
 

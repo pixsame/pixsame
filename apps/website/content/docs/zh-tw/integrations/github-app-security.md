@@ -17,9 +17,9 @@ reviewed: false
 | Pull requests | 寫入 | 發布報告留言，並回應核准的留言。        |
 | Metadata      | 讀取 | GitHub 要求每個 App 都必須有。          |
 
-App 會監聽這些事件：`workflow_run`、`check_run`、`issue_comment` 和 `pull_request`。
+App 會使用這些事件：`workflow_run`、`check_run` 和 `issue_comment`。
 
-App 無法存取你的機密，也不會執行你的程式碼。它只讀取 artifact 中的 PNG 和 JSON 檔案，其他一概不碰。
+App 無法存取你的機密，也不會執行你的程式碼。它只保留 artifact 中的 `.json` 和 `.png` 檔案，每個最大 16 MiB。
 
 ## 誰可以核准
 

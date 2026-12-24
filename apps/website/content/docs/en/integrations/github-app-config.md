@@ -6,7 +6,7 @@ order: 12
 
 # Configure
 
-You need no configuration for the usual setup. To change something, add `.github/pixsame.yml` to your repository. The App reads it from the default branch, so a change counts once it is merged.
+You need no configuration for the usual setup. To change something, add `.github/pixsame.yml` to your repository. The App reads it from the default branch, so a change counts once it is merged. If the repository has no such file, the App looks for it in the `.github` repository of your organization.
 
 ```yaml
 # all keys are optional; these are the defaults

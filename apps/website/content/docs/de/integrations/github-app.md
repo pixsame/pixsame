@@ -14,8 +14,10 @@ Die pixsame GitHub App zeigt die Screenshots eines CI-Laufs im Pull Request. Dor
 Wenn ein Workflow-Lauf endet, macht die App Folgendes:
 
 1. Sie lädt das Artefakt mit dem [Manifest](/docs/reference/manifest) und den Bildern herunter.
-2. Sie erstellt einen Check Run namens `pixsame`, dazu einen Check für jeden fehlgeschlagenen Screenshot.
-3. Sie schreibt einen Kommentar im Pull Request. Fehlgeschlagene Screenshots zeigen das alte Bild, den Diff und das neue Bild. Bestandene sind eingeklappt.
+2. Sie erstellt einen Check Run namens `pixsame`, dazu einen Check mit **Approve**-Button für jeden der ersten 10 fehlgeschlagenen Screenshots.
+3. Sie schreibt einen Kommentar im Pull Request, wenn etwas Aufmerksamkeit braucht. Bei den ersten 20 fehlgeschlagenen Screenshots zeigt er das alte Bild, den Diff und das neue Bild. Bestandene sind eingeklappt.
+
+Ein Lauf, in dem alles besteht, bekommt nur den Check. Hat der Pull Request schon einen Berichtskommentar, aktualisiert die App ihn.
 
 Ein Reviewer gibt frei, entweder mit einem Button an einem Check oder mit dem Kommentar `/pixsame approve`. Die App committet dann die neuen Baseline-Bilder auf den Branch des Pull Requests. Autor des Commits ist die Person, die freigegeben hat. Mehr dazu unter [Prüfen und freigeben](/docs/integrations/github-app-review).
 

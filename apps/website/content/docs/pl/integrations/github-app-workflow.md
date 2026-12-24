@@ -70,7 +70,7 @@ Każdy worker Playwright zapisuje własny manifest w `test-results/visual-regres
 
 - Należy użyć jednego kroku `upload-artifact` ze wszystkimi ścieżkami, jak wyżej. Obrazy zachowują położenie względem manifestu.
 - Nazwa artefaktu może być dowolna, chyba że ustawiono `artifacts` w [konfiguracji](/docs/integrations/github-app-config). Równoległe joby mogą przesłać kilka artefaktów. Aplikacja je scala.
-- Jeden artefakt może mieć do 256 MiB, a pojedynczy plik w nim do 16 MiB. Większy artefakt jest pomijany, z adnotacją w raporcie. Większy plik jest odrzucany.
-- Aplikacja czyta z artefaktu wyłącznie manifest i pliki PNG.
+- Wszystkie artefakty jednego uruchomienia razem mogą mieć do 256 MiB, a pojedynczy plik w artefakcie do 16 MiB. Artefakt, który nie mieści się w pozostałym limicie, jest pomijany, z adnotacją w raporcie. Większy plik jest odrzucany.
+- Aplikacja zachowuje z artefaktu każdy plik `.json` i `.png` do 16 MiB i nic więcej.
 
 Inne narzędzia: obok obrazów należy zapisać [manifest](/docs/reference/manifest) i przesłać oba w ten sam sposób.

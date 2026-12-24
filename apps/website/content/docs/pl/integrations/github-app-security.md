@@ -17,9 +17,9 @@ reviewed: false
 | Pull requests | Write  | Dodawanie komentarza z raportem i reagowanie na komentarze akceptujące. |
 | Metadata      | Read   | Wymagane przez GitHub dla każdej aplikacji.                             |
 
-Aplikacja nasłuchuje zdarzeń: `workflow_run`, `check_run`, `issue_comment` i `pull_request`.
+Aplikacja korzysta ze zdarzeń: `workflow_run`, `check_run` i `issue_comment`.
 
-Aplikacja nie ma dostępu do sekretów i nie uruchamia kodu z repozytorium. Z artefaktu czyta wyłącznie pliki PNG i JSON.
+Aplikacja nie ma dostępu do sekretów i nie uruchamia kodu z repozytorium. Z artefaktu zachowuje wyłącznie pliki `.json` i `.png`, każdy do 16 MiB.
 
 ## Kto może akceptować
 

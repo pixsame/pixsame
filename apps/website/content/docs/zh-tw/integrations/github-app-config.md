@@ -7,10 +7,10 @@ reviewed: false
 
 # 設定
 
-一般情況下不需要任何設定。想調整時，在你的儲存庫中加入 `.github/pixsame.yml`。App 會從預設分支讀取這個檔案，所以修改要合併之後才會生效。
+一般情況下不需要任何設定。想調整時，在你的儲存庫中加入 `.github/pixsame.yml`。App 會從預設分支讀取這個檔案，所以修改要合併之後才會生效。如果儲存庫中沒有這個檔案，App 會到你組織的 `.github` 儲存庫中尋找。
 
 ```yaml
-# all keys are optional; these are the defaults
+# 所有鍵都是選用的；以下是預設值
 version: 1
 artifacts: ['**']
 perImageChecks: 10

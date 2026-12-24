@@ -14,8 +14,10 @@ pixsame GitHub App 会把一次 CI 运行产生的截图展示在 Pull Request �
 工作流运行结束后，App 会：
 
 1. 下载包含[清单](/docs/reference/manifest)和图片的 artifact；
-2. 发布一个名为 `pixsame` 的检查，并为每张失败的截图各发布一个检查；
-3. 在 Pull Request 上发布一条评论。失败的截图会显示旧图、差异图和新图，通过的截图则折叠起来。
+2. 发布一个名为 `pixsame` 的检查，并为前 10 张失败的截图各发布一个带 **Approve** 按钮的检查；
+3. 当有内容需要查看时，在 Pull Request 上发布一条评论。前 20 张失败的截图会显示旧图、差异图和新图，通过的截图则折叠起来。
+
+全部通过的运行只会得到检查。如果 Pull Request 上已有报告评论，App 会更新它。
 
 审查者可以点击检查上的按钮，或评论 `/pixsame approve` 来批准。随后 App 会把新的基线图片提交到该 Pull Request 的分支，提交的作者就是批准的人。详见[审查与批准](/docs/integrations/github-app-review)。
 

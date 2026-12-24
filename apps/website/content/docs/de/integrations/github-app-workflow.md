@@ -70,7 +70,7 @@ Jeder Playwright-Worker schreibt sein eigenes Manifest nach `test-results/visual
 
 - Verwenden Sie einen einzigen `upload-artifact`-Schritt mit allen Pfaden, wie oben. Die Bilder behalten ihre Position relativ zum Manifest.
 - Jeder Artefaktname funktioniert, solange Sie nicht `artifacts` in [der Konfiguration](/docs/integrations/github-app-config) setzen. Parallele Jobs können mehrere Artefakte hochladen. Die App führt sie zusammen.
-- Ein Artefakt darf bis zu 256 MiB groß sein, eine einzelne Datei darin bis zu 16 MiB. Ein größeres Artefakt wird übersprungen, mit einem Hinweis im Bericht. Eine größere Datei wird verworfen.
-- Die App liest aus dem Artefakt nur das Manifest und die PNG-Dateien.
+- Alle Artefakte eines Laufs zusammen dürfen bis zu 256 MiB groß sein, eine einzelne Datei in einem Artefakt bis zu 16 MiB. Ein Artefakt, das in den Rest nicht mehr passt, wird übersprungen, mit einem Hinweis im Bericht. Eine größere Datei wird verworfen.
+- Die App behält aus dem Artefakt jede `.json`- und `.png`-Datei bis 16 MiB und sonst nichts.
 
 Andere Tools: Schreiben Sie ein [Manifest](/docs/reference/manifest) neben die Bilder und laden Sie beides auf dieselbe Weise hoch.

@@ -70,7 +70,7 @@ jobs:
 
 - 如上所示，用一個 `upload-artifact` 步驟上傳所有路徑。影像與清單之間的相對位置會被保留。
 - 除非你在[設定](/docs/integrations/github-app-config)中指定了 `artifacts`，否則 artifact 可以取任何名稱。平行的工作可以上傳多個 artifact，App 會把它們合併。
-- 一個 artifact 最大 256 MiB，其中單一檔案最大 16 MiB。過大的 artifact 會被略過，並在報告中附上說明；過大的檔案則會被捨棄。
-- App 只會讀取 artifact 中的清單和 PNG 檔案。
+- 同一次執行的所有 artifact 合計最大 256 MiB，artifact 中的單一檔案最大 16 MiB。放不進剩餘額度的 artifact 會被略過，並在報告中附上說明；過大的檔案則會被捨棄。
+- App 會保留 artifact 中每個不超過 16 MiB 的 `.json` 和 `.png` 檔案，其他一概不保留。
 
 其他工具：在影像旁寫出一份[清單](/docs/reference/manifest)，再用同樣的方式把兩者一起上傳。

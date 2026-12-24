@@ -14,8 +14,10 @@ GitHub App pixsame pokazuje w pull requeście zrzuty ekranu z uruchomienia CI. O
 Po zakończeniu uruchomienia workflow aplikacja:
 
 1. pobiera artefakt z [manifestem](/docs/reference/manifest) i obrazami;
-2. tworzy check run o nazwie `pixsame` oraz osobny check dla każdego zrzutu, który nie przeszedł;
-3. dodaje jeden komentarz w pull requeście. Zrzuty, które nie przeszły, pokazują stary obraz, diff i nowy obraz. Zrzuty, które przeszły, są zwinięte.
+2. tworzy check run o nazwie `pixsame` oraz check z przyciskiem **Approve** dla każdego z pierwszych 10 zrzutów, które nie przeszły;
+3. dodaje jeden komentarz w pull requeście, gdy coś wymaga uwagi. Przy pierwszych 20 zrzutach, które nie przeszły, pokazuje stary obraz, diff i nowy obraz. Zrzuty, które przeszły, są zwinięte.
+
+Uruchomienie, w którym wszystko przechodzi, dostaje tylko check. Jeśli pull request ma już komentarz z raportem, aplikacja go aktualizuje.
 
 Akceptacja odbywa się przyciskiem na checku albo komentarzem `/pixsame approve`. Aplikacja zapisuje wtedy nowe obrazy baseline w commicie na branchu pull requesta. Autorem commita jest osoba, która zaakceptowała zmianę. Więcej w [Przegląd i akceptacja](/docs/integrations/github-app-review).
 

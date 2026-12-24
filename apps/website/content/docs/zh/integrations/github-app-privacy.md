@@ -12,10 +12,10 @@ reviewed: false
 ## 存储了什么
 
 - **没有数据库。** App 不保存账户，也不保存历史记录。
-- **artifact 文件存放在服务器磁盘上。** 只保留 artifact 中的 PNG 和 JSON 文件，这样图片链接才能继续有效，批准时也能读取图片。zip 文件在解压后立即删除。
-- **下载后保留 24 小时**，总量最多 1 GiB。缓存写满时，最旧的 artifact 会先被清除。缓存每小时清理一次。
-- **没有其他内容。** App 不记录谁打开了图片。它只在内存中使用客户端地址来限制请求频率。
-- **服务器的运行日志：** 包括处理过的事件、仓库名称、运行 id 和错误。日志中不含图片。
+- **artifact 文件存放在服务器磁盘上。** 只保留 artifact 中的 `.json` 和 `.png` 文件，这样图片链接才能继续有效，批准时也能读取图片。zip 文件在解压后立即删除。
+- **每次下载后保留 24 小时**，总量最多 1 GiB。之后打开的链接会重新下载 artifact，24 小时重新计算。缓存写满时，最旧的 artifact 会先被清除。缓存每小时清理一次。
+- **不记录谁打开了图片。** App 只在内存中使用客户端地址来限制请求频率。
+- **服务器的运行日志：** 包括处理过的事件、仓库名称、运行 id 和错误。日志中不含图片。下面的小节说明 setup 页面和 Marketplace 事件会增加哪些内容。
 
 ## 图片链接
 
@@ -28,10 +28,25 @@ reviewed: false
 
 ## App 在 GitHub 上读取和写入什么
 
-- 读取它所报告的运行的 artifact、Pull Request、`.github/pixsame.yml`，以及批准者是否拥有写权限。
+- 读取它所报告的运行的 artifact、Pull Request、`.github/pixsame.yml`（来自仓库，或来自组织的 `.github` 仓库），以及批准者是否拥有写权限。
 - 写入检查、每个 Pull Request 一条评论、表情回应以及批准提交。该提交的作者是批准的人，使用其 GitHub 用户名和 no-reply 邮箱地址。
 
 完整的权限列表见[安全与权限](/docs/integrations/github-app-security)。
+
+## setup 页面
+
+安装 App 后，GitHub 可能会把您带到 App 服务器上的 `/setup`。只有服务器配置了 GitHub 客户端 id 和密钥时，这个页面才会开启。它用来确认这个安装属于您：
+
+- 您通过 GitHub（OAuth）登录。App 会设置一个名为 `pixsame_setup` 的 cookie，有效期 10 分钟，内含一个随机 state 值和安装 id。
+- App 用您的用户令牌向 GitHub 发起三次调用：`/user`、`/user/installations` 和 `/user/marketplace_purchases`。然后撤销该令牌。令牌不会被存储。
+- 页面显示您的登录名、安装了 App 的账户，以及 Marketplace 套餐（如果有）。
+
+## 日志
+
+服务器会写日志行。它们不是数据库，App 也不会再读取它们。除了事件、仓库名称、运行 id 和错误之外，日志还包含：
+
+- **setup 页面：** 您的 GitHub 登录名、安装 id、安装了 App 的账户的登录名，以及 Marketplace 套餐名称。
+- **Marketplace 事件：** 有人购买、更改或取消套餐时，App 会记录操作、账户的登录名、类型和 id、套餐名称和 id、生效日期以及发送者的登录名。
 
 ## 敏感截图
 

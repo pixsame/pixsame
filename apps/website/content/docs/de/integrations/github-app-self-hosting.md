@@ -18,7 +18,7 @@ Sie brauchen einen Host mit Docker, eine öffentliche HTTPS-Adresse dafür und e
 - **Webhook URL:** `https://<your-host>/api/github/webhooks`
 - **Webhook secret:** eine Zufallszeichenfolge mit mindestens 16 Zeichen. Bewahren Sie sie auf, Sie brauchen sie unten.
 - **Permissions:** Actions read, Checks write, Contents write, Pull requests write, Metadata read. Warum: [Sicherheit und Berechtigungen](/docs/integrations/github-app-security).
-- **Events:** `workflow_run`, `check_run`, `issue_comment` und `pull_request`.
+- **Events:** `workflow_run`, `check_run` und `issue_comment`.
 
 Erstellen Sie die App, notieren Sie ihre **App ID** und erzeugen Sie einen **private key** (eine `.pem`-Datei). Installieren Sie die App dann auf Ihren Repositories.
 
@@ -46,7 +46,7 @@ docker run -d --name pixsame-github-app --restart unless-stopped \
 
 Die Images tragen den Tag `main-` und den Commit, aus dem sie gebaut wurden. Oder bauen Sie ein eigenes mit `docker build` aus dem Repository. Das Image lauscht auf Port 3100 und legt den Artefakt-Cache in `/data` ab.
 
-In Produktion startet der Server nicht, wenn `WEBHOOK_SECRET` oder `IMAGE_URL_SECRET` fehlt, ein Platzhalter ist oder kürzer als 16 Zeichen.
+In Produktion (`NODE_ENV=production`, das Image setzt es) startet der Server nicht, wenn `WEBHOOK_SECRET` fehlt, ein Platzhalter ist oder kürzer als 16 Zeichen. Dasselbe gilt für `IMAGE_URL_SECRET`. Lassen Sie es leer, signiert die App Bildlinks mit `WEBHOOK_SECRET`, und dann wird dieses geprüft.
 
 ## 3. Reverse Proxy
 
@@ -56,27 +56,28 @@ Setzen Sie `TRUST_PROXY_HEADER` auf den Header, in den der Proxy die Client-Adre
 
 ## Einstellungen
 
-Nur die ersten fünf sind Pflicht.
+Setzen Sie `APP_ID`, `PRIVATE_KEY`, `WEBHOOK_SECRET`, `IMAGE_URL_SECRET` und `PUBLIC_URL`. Der Server prüft beim Start nur die beiden Secrets. Ohne `PUBLIC_URL` zeigen Bildlinks auf `localhost`. Die übrigen Einstellungen haben Standardwerte.
 
-| Variable                      | Standard          | Bedeutung                                                                       |
-| ----------------------------- | ----------------- | ------------------------------------------------------------------------------- |
-| `APP_ID`                      |                   | ID Ihrer GitHub App.                                                            |
-| `PRIVATE_KEY`                 |                   | Privater Schlüssel, als PEM oder als Base64 des PEM.                            |
-| `WEBHOOK_SECRET`              |                   | Webhook-Secret der App.                                                         |
-| `IMAGE_URL_SECRET`            |                   | Signiert die Bildlinks. Zum Beispiel `openssl rand -hex 32`.                    |
-| `PUBLIC_URL`                  |                   | Öffentlicher Origin Ihres Servers. Wird in Bildlinks verwendet.                 |
-| `CACHE_TTL_HOURS`             | `24`              | Wie lange ein Artefakt auf der Festplatte bleibt.                               |
-| `CACHE_MAX_BYTES`             | 1 GiB             | Größenlimit des Caches. Die ältesten Artefakte gehen zuerst.                    |
-| `IMAGE_URL_TTL_HOURS`         | `336`             | Längste Gültigkeit eines Bildlinks.                                             |
-| `MAX_ARTIFACT_BYTES`          | 256 MiB           | Größtes Artefakt. Nie mehr als die Hälfte von `CACHE_MAX_BYTES`.                |
-| `MAX_FILE_BYTES`              | 16 MiB            | Größte Datei, die aus einem Artefakt übernommen wird.                           |
-| `IMAGE_RATE_LIMIT_PER_MINUTE` | `120`             | Bildanfragen pro Client und Minute. `0` schaltet das Limit aus.                 |
-| `IMAGE_RATE_LIMIT_BURST`      | `30`              | Bildanfragen, die ein Client auf einmal stellen darf.                           |
-| `TRUST_PROXY_HEADER`          |                   | Header mit der Client-Adresse, siehe oben.                                      |
-| `MAX_CONCURRENT_DOWNLOADS`    | `1`               | Artefakt-Downloads gleichzeitig.                                                |
-| `MAX_DOWNLOAD_QUEUE`          | `50`              | Bildanfragen, die auf einen Download warten dürfen, bevor die App `503` sendet. |
-| `PORT`, `HOST`                | `3100`, `0.0.0.0` | Wo der Server lauscht.                                                          |
-| `LOG_LEVEL`, `LOG_FORMAT`     | `info`, `json`    | Logging. Das Image setzt das Format auf `json`.                                 |
+| Variable                                   | Standard          | Bedeutung                                                                                                                       |
+| ------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_ID`                                   |                   | ID Ihrer GitHub App.                                                                                                            |
+| `PRIVATE_KEY`                              |                   | Privater Schlüssel, als PEM oder als Base64 des PEM.                                                                            |
+| `WEBHOOK_SECRET`                           |                   | Webhook-Secret der App.                                                                                                         |
+| `IMAGE_URL_SECRET`                         |                   | Signiert die Bildlinks. Zum Beispiel `openssl rand -hex 32`.                                                                    |
+| `PUBLIC_URL`                               |                   | Öffentlicher Origin Ihres Servers. Wird in Bildlinks verwendet.                                                                 |
+| `CACHE_TTL_HOURS`                          | `24`              | Wie lange ein Artefakt auf der Festplatte bleibt.                                                                               |
+| `CACHE_MAX_BYTES`                          | 1 GiB             | Größenlimit des Caches. Die ältesten Artefakte gehen zuerst.                                                                    |
+| `IMAGE_URL_TTL_HOURS`                      | `336`             | Längste Gültigkeit eines Bildlinks.                                                                                             |
+| `MAX_ARTIFACT_BYTES`                       | 256 MiB           | Alle Artefakte eines Laufs zusammen. Nie mehr als die Hälfte von `CACHE_MAX_BYTES`.                                             |
+| `MAX_FILE_BYTES`                           | 16 MiB            | Größte Datei, die aus einem Artefakt übernommen wird.                                                                           |
+| `IMAGE_RATE_LIMIT_PER_MINUTE`              | `120`             | Bildanfragen pro Client und Minute. `0` schaltet das Limit aus.                                                                 |
+| `IMAGE_RATE_LIMIT_BURST`                   | `30`              | Bildanfragen, die ein Client auf einmal stellen darf.                                                                           |
+| `TRUST_PROXY_HEADER`                       |                   | Header mit der Client-Adresse, siehe oben.                                                                                      |
+| `MAX_CONCURRENT_DOWNLOADS`                 | `1`               | Artefakt-Downloads gleichzeitig.                                                                                                |
+| `MAX_DOWNLOAD_QUEUE`                       | `50`              | Bildanfragen, die auf einen Download warten dürfen, bevor die App `503` sendet.                                                 |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` |                   | Optional. Beide zusammen schalten die Seite `/setup` ein, siehe [Datenschutz und Daten](/docs/integrations/github-app-privacy). |
+| `PORT`, `HOST`                             | `3100`, `0.0.0.0` | Wo der Server lauscht.                                                                                                          |
+| `LOG_LEVEL`, `LOG_FORMAT`                  | `info`, `json`    | Logging. Das Image setzt das Format auf `json`.                                                                                 |
 
 ## Kleine Hosts
 

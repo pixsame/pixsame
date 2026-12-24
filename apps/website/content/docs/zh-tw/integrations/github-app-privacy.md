@@ -12,10 +12,10 @@ reviewed: false
 ## 會儲存什麼
 
 - **沒有資料庫。** App 不保留帳號，也不保留歷史紀錄。
-- **artifact 檔案存放在伺服器的磁碟上。** 只保留 artifact 中的 PNG 和 JSON 檔案，讓影像連結持續有效，也讓核准時能讀取影像。zip 檔在解壓縮後就會立刻刪除。
-- **下載後保留 24 小時**，總量最多 1 GiB。快取滿了以後，最舊的 artifact 會先被移除。快取每小時清理一次。
-- **其餘一概不存。** App 不會記錄是誰開啟了影像。它只在記憶體中使用用戶端的位址來限制請求頻率。
-- **伺服器的營運日誌**：它處理過的事件、儲存庫名稱、執行 ID 和錯誤。日誌中不含影像。
+- **artifact 檔案存放在伺服器的磁碟上。** 只保留 artifact 中的 `.json` 和 `.png` 檔案，讓影像連結持續有效，也讓核准時能讀取影像。zip 檔在解壓縮後就會立刻刪除。
+- **每次下載後保留 24 小時**，總量最多 1 GiB。之後開啟的連結會重新下載 artifact，24 小時重新計算。快取滿了以後，最舊的 artifact 會先被移除。快取每小時清理一次。
+- **不記錄是誰開啟了影像。** App 只在記憶體中使用用戶端的位址來限制請求頻率。
+- **伺服器的營運日誌**：它處理過的事件、儲存庫名稱、執行 ID 和錯誤。日誌中不含影像。下面的章節說明 setup 頁面和 Marketplace 事件會增加哪些內容。
 
 ## 影像連結
 
@@ -28,10 +28,25 @@ reviewed: false
 
 ## App 在 GitHub 上讀取與寫入什麼
 
-- 它會讀取它所回報的執行的 artifact、Pull Request、`.github/pixsame.yml`，以及按下核准的人是否有寫入權限。
+- 它會讀取它所回報的執行的 artifact、Pull Request、`.github/pixsame.yml`（來自儲存庫，或來自組織的 `.github` 儲存庫），以及按下核准的人是否有寫入權限。
 - 它會寫入檢查、每個 Pull Request 一則留言、表情回應，以及核准的提交。該提交的作者是按下核准的人，使用的是他的 GitHub 名稱和 no-reply 信箱。
 
 完整的權限清單請見[安全性與權限](/docs/integrations/github-app-security)。
+
+## setup 頁面
+
+安裝 App 之後，GitHub 可能會把你帶到 App 伺服器上的 `/setup`。只有伺服器設定了 GitHub 用戶端 ID 和機密時，這個頁面才會開啟。它用來確認這個安裝屬於你：
+
+- 你透過 GitHub（OAuth）登入。App 會設定一個名為 `pixsame_setup` 的 cookie，有效時間 10 分鐘，內含一個隨機的 state 值和安裝 ID。
+- App 用你的使用者權杖向 GitHub 發出三次呼叫：`/user`、`/user/installations` 和 `/user/marketplace_purchases`。接著撤銷該權杖。權杖不會被儲存。
+- 頁面會顯示你的登入名稱、安裝了 App 的帳號，以及 Marketplace 方案（如果有）。
+
+## 日誌
+
+伺服器會寫日誌行。它們不是資料庫，App 也不會再讀回。除了事件、儲存庫名稱、執行 ID 和錯誤之外，日誌還包含：
+
+- **setup 頁面：** 你的 GitHub 登入名稱、安裝 ID、安裝了 App 的帳號的登入名稱，以及 Marketplace 方案名稱。
+- **Marketplace 事件：** 有人購買、變更或取消方案時，App 會記錄動作、帳號的登入名稱、類型和 ID、方案名稱和 ID、生效日期，以及發送者的登入名稱。
 
 ## 敏感的截圖
 

@@ -489,12 +489,11 @@
   },
   "githubApp": {
     "seoTitle": "pixsame GitHub App: review screenshots in the pull request",
-    "seoDescription": "The pixsame GitHub App posts a check and a comment with the old, diff and new image of every failing screenshot. A reviewer approves new baselines with a button or a comment. Free.",
-    "crumb": "GitHub App",
+    "seoDescription": "The pixsame GitHub App posts a check and a comment with the old, diff and new image of failing screenshots. A reviewer approves new baselines with a button or a comment. Free.",
     "eyebrow": "GitHub App · Free",
     "title": "Review screenshots where you review the code.",
     "tagline": "A check, a comment and an Approve button on the pull request.",
-    "body": "When your CI run finishes, the App posts every failing screenshot as an old, a diff and a new image. A reviewer approves the change in the pull request, and the App commits the new baseline. No checkout, no second test run.",
+    "body": "When your CI run finishes, the App shows failing screenshots as old, diff and new images. A reviewer approves the change in the pull request, and the App commits the new baseline. No checkout, no second test run.",
     "install": "Install on GitHub",
     "docs": "Read the docs",
     "demo": "What the App adds to a pull request",
@@ -507,7 +506,7 @@
       },
       "s2": {
         "title": "Get the report",
-        "body": "When the run finishes, the App posts a check and one comment. Failing screenshots show old, diff and new. Passed ones are collapsed."
+        "body": "When the run finishes, the App posts a check. If something needs a look, it also posts one comment: failing screenshots show old, diff and new, and passed ones are collapsed. When everything passes, there is only the check."
       },
       "s3": {
         "title": "Approve",
@@ -519,11 +518,11 @@
       "title": "Review without leaving GitHub.",
       "diff": {
         "title": "Old, diff and new",
-        "body": "Every failing screenshot shows the three images in the comment."
+        "body": "The comment shows the old, diff and new image of the first 20 failing screenshots. A new baseline has only the new image."
       },
       "checks": {
         "title": "A check per screenshot",
-        "body": "The summary check pixsame, and one check with an Approve button for each failing screenshot."
+        "body": "The summary check pixsame, plus a check with an Approve button for each of the first 10 failing screenshots."
       },
       "approve": {
         "title": "A button or a comment",
@@ -556,7 +555,7 @@
       },
       "paths": {
         "title": "PNG files at baseline paths",
-        "body": "The App refuses dot folders such as .github/, symlinks, Windows-reserved names and paths outside your snapshot folders."
+        "body": "The App refuses dot folders such as .github/, symlinks and Windows-reserved names. With snapshotDirs set, it also refuses paths outside those folders."
       },
       "bound": {
         "title": "Bound to the run",
@@ -573,7 +572,7 @@
       "title": "Free to use, free to run yourself.",
       "hosted": {
         "title": "The hosted instance",
-        "body": "Install the App from GitHub. It runs at github.pixsame.com and costs nothing. There is no database, and artifact files are kept for 24 hours."
+        "body": "Install the App from GitHub. It runs at github.pixsame.com and costs nothing. There is no database. Artifact files are kept for 24 hours after each download, and a link opened later fetches the artifact again."
       },
       "own": {
         "title": "Your own instance",

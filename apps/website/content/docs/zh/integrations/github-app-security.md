@@ -17,9 +17,9 @@ reviewed: false
 | Pull requests | 写入 | 发布报告评论，并响应批准评论。         |
 | Metadata      | 读取 | GitHub 要求每个 App 都具备。           |
 
-App 监听这些事件：`workflow_run`、`check_run`、`issue_comment` 和 `pull_request`。
+App 使用这些事件：`workflow_run`、`check_run` 和 `issue_comment`。
 
-App 无法访问您的密钥，也不会运行您的代码。它只读取 artifact 中的 PNG 和 JSON 文件，其他内容一概不读。
+App 无法访问您的密钥，也不会运行您的代码。它只保留 artifact 中的 `.json` 和 `.png` 文件，每个最大 16 MiB。
 
 ## 谁可以批准
 

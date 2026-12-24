@@ -17,9 +17,9 @@ reviewed: false
 | Pull requests | Schreiben | Den Berichtskommentar schreiben und auf Freigabe-Kommentare reagieren. |
 | Metadata      | Lesen     | Wird von GitHub für jede App verlangt.                                 |
 
-Die App hört auf diese Events: `workflow_run`, `check_run`, `issue_comment` und `pull_request`.
+Die App nutzt diese Events: `workflow_run`, `check_run` und `issue_comment`.
 
-Die App hat keinen Zugriff auf Ihre Secrets und führt Ihren Code nicht aus. Aus einem Artefakt liest sie die PNG- und JSON-Dateien und sonst nichts.
+Die App hat keinen Zugriff auf Ihre Secrets und führt Ihren Code nicht aus. Aus einem Artefakt behält sie nur die Dateien `.json` und `.png`, jeweils bis 16 MiB.
 
 ## Wer freigeben darf
 

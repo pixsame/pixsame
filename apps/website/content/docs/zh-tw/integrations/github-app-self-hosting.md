@@ -18,7 +18,7 @@ reviewed: false
 - **Webhook URL：** `https://<your-host>/api/github/webhooks`
 - **Webhook secret：** 16 個字元以上的隨機字串。請保管好，下面會用到。
 - **Permissions：** Actions 讀取、Checks 寫入、Contents 寫入、Pull requests 寫入、Metadata 讀取。原因請見[安全性與權限](/docs/integrations/github-app-security)。
-- **Events：** `workflow_run`、`check_run`、`issue_comment` 和 `pull_request`。
+- **Events：** `workflow_run`、`check_run` 和 `issue_comment`。
 
 建立 App 後，記下它的 **App ID**，並產生一把**私鑰**（一個 `.pem` 檔案）。接著把 App 安裝到你的儲存庫。
 
@@ -46,7 +46,7 @@ docker run -d --name pixsame-github-app --restart unless-stopped \
 
 映像檔的標籤是 `main-` 加上建置所用的提交。你也可以在儲存庫中用 `docker build` 自行建置。映像檔監聽 3100 連接埠，並把 artifact 快取放在 `/data`。
 
-在正式環境中，如果 `WEBHOOK_SECRET` 或 `IMAGE_URL_SECRET` 缺少、是預留位置，或短於 16 個字元，伺服器會拒絕啟動。
+在正式環境中（`NODE_ENV=production`，映像檔已設定），如果 `WEBHOOK_SECRET` 缺少、是預留位置，或短於 16 個字元，伺服器會拒絕啟動。`IMAGE_URL_SECRET` 也一樣。如果把它留空，App 會用 `WEBHOOK_SECRET` 簽署影像連結，此時檢查的是後者。
 
 ## 3. 反向代理
 
@@ -56,27 +56,28 @@ docker run -d --name pixsame-github-app --restart unless-stopped \
 
 ## 設定項目
 
-只有前五項是必填。
+請設定 `APP_ID`、`PRIVATE_KEY`、`WEBHOOK_SECRET`、`IMAGE_URL_SECRET` 和 `PUBLIC_URL`。伺服器啟動時只檢查那兩個機密。沒有 `PUBLIC_URL` 時，影像連結會指向 `localhost`。其他設定都有預設值。
 
-| 變數                          | 預設值            | 意義                                                 |
-| ----------------------------- | ----------------- | ---------------------------------------------------- |
-| `APP_ID`                      |                   | 你的 GitHub App 的 ID。                              |
-| `PRIVATE_KEY`                 |                   | 私鑰，PEM 格式或 PEM 的 base64。                     |
-| `WEBHOOK_SECRET`              |                   | App 的 webhook secret。                              |
-| `IMAGE_URL_SECRET`            |                   | 用來簽署影像連結。例如 `openssl rand -hex 32`。      |
-| `PUBLIC_URL`                  |                   | 你伺服器的公開來源，用於影像連結。                   |
-| `CACHE_TTL_HOURS`             | `24`              | artifact 在磁碟上保留多久。                          |
-| `CACHE_MAX_BYTES`             | 1 GiB             | 快取的大小上限。最舊的 artifact 會先被移除。         |
-| `IMAGE_URL_TTL_HOURS`         | `336`             | 影像連結的最長有效時間。                             |
-| `MAX_ARTIFACT_BYTES`          | 256 MiB           | 最大的 artifact。不會超過 `CACHE_MAX_BYTES` 的一半。 |
-| `MAX_FILE_BYTES`              | 16 MiB            | 從 artifact 中取出的單一檔案大小上限。               |
-| `IMAGE_RATE_LIMIT_PER_MINUTE` | `120`             | 每個用戶端每分鐘的影像請求數。`0` 表示關閉限制。     |
-| `IMAGE_RATE_LIMIT_BURST`      | `30`              | 用戶端可以一次發出的影像請求數。                     |
-| `TRUST_PROXY_HEADER`          |                   | 含有用戶端位址的標頭，見上文。                       |
-| `MAX_CONCURRENT_DOWNLOADS`    | `1`               | 同時進行的 artifact 下載數。                         |
-| `MAX_DOWNLOAD_QUEUE`          | `50`              | 在 App 回應 `503` 之前，可以等待下載的影像請求數。   |
-| `PORT`, `HOST`                | `3100`, `0.0.0.0` | 伺服器監聽的位置。                                   |
-| `LOG_LEVEL`, `LOG_FORMAT`     | `info`, `json`    | 日誌。映像檔會把格式設為 `json`。                    |
+| 變數                                       | 預設值            | 意義                                                                                              |
+| ------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------- |
+| `APP_ID`                                   |                   | 你的 GitHub App 的 ID。                                                                           |
+| `PRIVATE_KEY`                              |                   | 私鑰，PEM 格式或 PEM 的 base64。                                                                  |
+| `WEBHOOK_SECRET`                           |                   | App 的 webhook secret。                                                                           |
+| `IMAGE_URL_SECRET`                         |                   | 用來簽署影像連結。例如 `openssl rand -hex 32`。                                                   |
+| `PUBLIC_URL`                               |                   | 你伺服器的公開來源，用於影像連結。                                                                |
+| `CACHE_TTL_HOURS`                          | `24`              | artifact 在磁碟上保留多久。                                                                       |
+| `CACHE_MAX_BYTES`                          | 1 GiB             | 快取的大小上限。最舊的 artifact 會先被移除。                                                      |
+| `IMAGE_URL_TTL_HOURS`                      | `336`             | 影像連結的最長有效時間。                                                                          |
+| `MAX_ARTIFACT_BYTES`                       | 256 MiB           | 同一次執行的所有 artifact 合計。不會超過 `CACHE_MAX_BYTES` 的一半。                               |
+| `MAX_FILE_BYTES`                           | 16 MiB            | 從 artifact 中取出的單一檔案大小上限。                                                            |
+| `IMAGE_RATE_LIMIT_PER_MINUTE`              | `120`             | 每個用戶端每分鐘的影像請求數。`0` 表示關閉限制。                                                  |
+| `IMAGE_RATE_LIMIT_BURST`                   | `30`              | 用戶端可以一次發出的影像請求數。                                                                  |
+| `TRUST_PROXY_HEADER`                       |                   | 含有用戶端位址的標頭，見上文。                                                                    |
+| `MAX_CONCURRENT_DOWNLOADS`                 | `1`               | 同時進行的 artifact 下載數。                                                                      |
+| `MAX_DOWNLOAD_QUEUE`                       | `50`              | 在 App 回應 `503` 之前，可以等待下載的影像請求數。                                                |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` |                   | 選用。兩者一起設定才會啟用 `/setup` 頁面，見[隱私與資料](/docs/integrations/github-app-privacy)。 |
+| `PORT`, `HOST`                             | `3100`, `0.0.0.0` | 伺服器監聽的位置。                                                                                |
+| `LOG_LEVEL`, `LOG_FORMAT`                  | `info`, `json`    | 日誌。映像檔會把格式設為 `json`。                                                                 |
 
 ## 小型主機
 

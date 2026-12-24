@@ -489,12 +489,11 @@
   },
   "githubApp": {
     "seoTitle": "pixsame GitHub App：在 Pull Request 中審閱截圖",
-    "seoDescription": "pixsame GitHub App 會為每張失敗的截圖發布檢查和留言，附上舊圖、差異圖和新圖。審閱者可用按鈕或留言核准新的基準。免費。",
-    "crumb": "GitHub App",
+    "seoDescription": "pixsame GitHub App 會為失敗的截圖發布檢查和留言，附上舊圖、差異圖和新圖。審閱者可用按鈕或留言核准新的基準。免費。",
     "eyebrow": "GitHub App · 免費",
     "title": "在審閱程式碼的地方審閱截圖。",
     "tagline": "Pull Request 上的檢查、留言和 Approve 按鈕。",
-    "body": "CI 執行完畢後，App 會把每張失敗的截圖以舊圖、差異圖和新圖的形式發布出來。審閱者直接在 Pull Request 中核准變更，App 就會提交新的基準。不必切換分支，也不必再跑一次測試。",
+    "body": "CI 執行完畢後，App 會把失敗的截圖以舊圖、差異圖和新圖的形式顯示出來。審閱者直接在 Pull Request 中核准變更，App 就會提交新的基準。不必切換分支，也不必再跑一次測試。",
     "install": "在 GitHub 上安裝",
     "docs": "閱讀文件",
     "demo": "App 為 Pull Request 加了什麼",
@@ -507,7 +506,7 @@
       },
       "s2": {
         "title": "取得報告",
-        "body": "執行完畢後，App 會發布一個檢查和一則留言。失敗的截圖會顯示舊圖、差異圖和新圖，通過的則收合起來。"
+        "body": "執行完畢後，App 會發布一個檢查。如果有內容需要查看，還會發布一則留言：失敗的截圖會顯示舊圖、差異圖和新圖，通過的則收合起來。全部通過時，只有檢查。"
       },
       "s3": {
         "title": "核准",
@@ -519,11 +518,11 @@
       "title": "不離開 GitHub 就能審閱。",
       "diff": {
         "title": "舊圖、差異圖和新圖",
-        "body": "每張失敗的截圖都會在留言中顯示這三張影像。"
+        "body": "留言會顯示前 20 張失敗截圖的舊圖、差異圖和新圖。新的基準只有新圖。"
       },
       "checks": {
         "title": "每張截圖一個檢查",
-        "body": "摘要檢查 pixsame，以及每張失敗的截圖各一個附有 Approve 按鈕的檢查。"
+        "body": "摘要檢查 pixsame，以及前 10 張失敗截圖各一個附有 Approve 按鈕的檢查。"
       },
       "approve": {
         "title": "按鈕或留言",
@@ -556,7 +555,7 @@
       },
       "paths": {
         "title": "基準路徑上的 PNG 檔案",
-        "body": "App 會拒絕 .github/ 這類以點開頭的資料夾、符號連結、Windows 保留名稱，以及快照資料夾之外的路徑。"
+        "body": "App 會拒絕 .github/ 這類以點開頭的資料夾、符號連結和 Windows 保留名稱。設定了 snapshotDirs 時，還會拒絕這些資料夾之外的路徑。"
       },
       "bound": {
         "title": "綁定到那次執行",
@@ -573,7 +572,7 @@
       "title": "免費使用，也可以免費自己架設。",
       "hosted": {
         "title": "託管版",
-        "body": "從 GitHub 安裝 App。它執行於 github.pixsame.com，不收費。沒有資料庫，artifact 檔案只保留 24 小時。"
+        "body": "從 GitHub 安裝 App。它執行於 github.pixsame.com，不收費。沒有資料庫。artifact 檔案在每次下載後保留 24 小時，之後開啟的連結會重新取得該 artifact。"
       },
       "own": {
         "title": "你自己的實例",

@@ -489,12 +489,11 @@
   },
   "githubApp": {
     "seoTitle": "GitHub App pixsame: przegląd zrzutów w pull requeście",
-    "seoDescription": "GitHub App pixsame dodaje check i komentarz ze starym obrazem, diffem i nowym obrazem każdego zrzutu, który nie przeszedł. Nowe wzorce można zaakceptować przyciskiem lub komentarzem. Za darmo.",
-    "crumb": "GitHub App",
+    "seoDescription": "GitHub App pixsame dodaje check i komentarz ze starym obrazem, diffem i nowym obrazem zrzutów, które nie przeszły. Nowe wzorce można zaakceptować przyciskiem lub komentarzem. Za darmo.",
     "eyebrow": "GitHub App · Za darmo",
     "title": "Przegląd zrzutów tam, gdzie przegląda się kod.",
     "tagline": "Check, komentarz i przycisk Approve w pull requeście.",
-    "body": "Po zakończeniu uruchomienia CI aplikacja dodaje każdy zrzut, który nie przeszedł, jako stary obraz, diff i nowy obraz. Zmianę akceptuje się w pull requeście, a aplikacja zapisuje nowy wzorzec w commicie. Bez checkoutu i bez drugiego uruchomienia testów.",
+    "body": "Po zakończeniu uruchomienia CI aplikacja pokazuje zrzuty, które nie przeszły, jako stary obraz, diff i nowy obraz. Zmianę akceptuje się w pull requeście, a aplikacja zapisuje nowy wzorzec w commicie. Bez checkoutu i bez drugiego uruchomienia testów.",
     "install": "Zainstaluj z GitHuba",
     "docs": "Przeczytaj dokumentację",
     "demo": "Co aplikacja dodaje do pull requesta",
@@ -507,7 +506,7 @@
       },
       "s2": {
         "title": "Raport",
-        "body": "Po zakończeniu uruchomienia aplikacja dodaje check i jeden komentarz. Zrzuty, które nie przeszły, pokazują stary obraz, diff i nowy obraz. Te, które przeszły, są zwinięte."
+        "body": "Po zakończeniu uruchomienia aplikacja dodaje check. Jeśli coś wymaga uwagi, dodaje też jeden komentarz: zrzuty, które nie przeszły, pokazują stary obraz, diff i nowy obraz, a te, które przeszły, są zwinięte. Gdy wszystko przechodzi, jest tylko check."
       },
       "s3": {
         "title": "Akceptacja",
@@ -519,11 +518,11 @@
       "title": "Przegląd bez wychodzenia z GitHuba.",
       "diff": {
         "title": "Stary, diff i nowy",
-        "body": "Każdy zrzut, który nie przeszedł, pokazuje w komentarzu trzy obrazy."
+        "body": "Komentarz pokazuje stary obraz, diff i nowy obraz pierwszych 20 zrzutów, które nie przeszły. Nowy wzorzec ma tylko nowy obraz."
       },
       "checks": {
         "title": "Check dla każdego zrzutu",
-        "body": "Zbiorczy check pixsame oraz po jednym checku z przyciskiem Approve dla każdego zrzutu, który nie przeszedł."
+        "body": "Zbiorczy check pixsame oraz check z przyciskiem Approve dla każdego z pierwszych 10 zrzutów, które nie przeszły."
       },
       "approve": {
         "title": "Przycisk lub komentarz",
@@ -556,7 +555,7 @@
       },
       "paths": {
         "title": "Pliki PNG na ścieżkach wzorców",
-        "body": "Aplikacja odrzuca foldery zaczynające się od kropki, takie jak .github/, symlinki, nazwy zarezerwowane w Windows i ścieżki poza folderami ze snapshotami."
+        "body": "Aplikacja odrzuca foldery zaczynające się od kropki, takie jak .github/, symlinki i nazwy zarezerwowane w Windows. Gdy ustawiono snapshotDirs, odrzuca też ścieżki poza tymi folderami."
       },
       "bound": {
         "title": "Powiązana z uruchomieniem",
@@ -573,7 +572,7 @@
       "title": "Za darmo w użyciu i za darmo na własnym serwerze.",
       "hosted": {
         "title": "Instancja hostowana",
-        "body": "Aplikację instaluje się z GitHuba. Działa pod adresem github.pixsame.com i nic nie kosztuje. Nie ma bazy danych, a pliki artefaktów są przechowywane przez 24 godziny."
+        "body": "Aplikację instaluje się z GitHuba. Działa pod adresem github.pixsame.com i nic nie kosztuje. Nie ma bazy danych. Pliki artefaktów są przechowywane przez 24 godziny po każdym pobraniu, a link otwarty później pobiera artefakt ponownie."
       },
       "own": {
         "title": "Własna instancja",

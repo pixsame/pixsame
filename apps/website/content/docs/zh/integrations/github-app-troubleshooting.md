@@ -15,6 +15,7 @@ reviewed: false
 2. 工作流是在 `pull_request`、`pull_request_target` 或 `push` 上运行的，并且没有被跳过或取消。
 3. 这次运行属于一个**打开**的 Pull Request。App 会忽略已关闭和已合并的 Pull Request。
 4. 工作流上传了 artifact。请参阅[设置您的工作流](/docs/integrations/github-app-workflow)。
+5. 所有截图都通过了。此时 App 只发布检查，不发布评论，除非 Pull Request 上已有报告评论。请查看该提交的检查。
 
 ## 检查显示 "No visual regression manifest found"
 
@@ -29,7 +30,7 @@ reviewed: false
 
 ## artifact 被跳过
 
-报告中显示 "over the download budget"。大于 256 MiB 的 artifact 会被跳过。请只上传清单和快照文件夹。
+报告中显示 "over the download budget"。同一次运行的所有 artifact 合计最大 256 MiB。放不进剩余额度的 artifact 会被跳过。请只上传清单和快照文件夹。
 
 ## 报告里没有图片
 
@@ -54,6 +55,7 @@ App 会回复原因：
 - **还没有报告。** 请等到这次运行被报告，或使用检查上的 **Refresh report**。
 - **artifact 已不存在。** 请重新运行工作流。
 - **Pull Request 来自 fork。** App 无法向 fork 推送。
+- **评论后没有任何反应。** 命令必须是评论中第一个非空行，例如 `/pixsame approve`。
 - **没有这样的截图，或者名称匹配多个。** 请从报告中复制名称。对应多个目标时，请使用完整名称，例如 `` `name (linux / chrome)` ``。
 - **"Approval failed"。** 提交可能没有成功。请使用 **Refresh report**，然后再试一次。
 
@@ -70,4 +72,4 @@ App 会回复原因：
 
 ## 仍然没有解决？
 
-每份报告的末尾都会写明 App 当前运行的构建版本，例如 `pixsame · deployed 3bbb4b8`。当您[联系我们](/contact)或在[仓库](https://github.com/pixsame/pixsame/issues)中提交 issue 时，请附上它。
+汇总检查和评论的末尾都会写明 App 当前运行的构建版本，例如 `pixsame · deployed 3bbb4b8`。检查 "No visual regression manifest found" 没有这一行。当您[联系我们](/contact)或在[仓库](https://github.com/pixsame/pixsame/issues)中提交 issue 时，请附上它。

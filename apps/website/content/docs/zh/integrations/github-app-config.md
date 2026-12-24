@@ -7,10 +7,10 @@ reviewed: false
 
 # 配置
 
-常见的使用方式不需要任何配置。如果想改动什么，请在仓库中添加 `.github/pixsame.yml`。App 从默认分支读取它，所以合并之后修改才会生效。
+常见的使用方式不需要任何配置。如果想改动什么，请在仓库中添加 `.github/pixsame.yml`。App 从默认分支读取它，所以合并之后修改才会生效。如果仓库中没有这个文件，App 会到您组织的 `.github` 仓库中查找。
 
 ```yaml
-# all keys are optional; these are the defaults
+# 所有键都是可选的；以下是默认值
 version: 1
 artifacts: ['**']
 perImageChecks: 10

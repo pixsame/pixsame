@@ -69,7 +69,7 @@ Every Playwright worker writes its own manifest to `test-results/visual-regressi
 
 - Use one `upload-artifact` step with all paths, as above. The images keep their position relative to the manifest.
 - Any artifact name works unless you set `artifacts` in [the config](/docs/integrations/github-app-config). Parallel jobs can upload several artifacts. The App merges them.
-- One artifact can hold up to 256 MiB, and one file in it up to 16 MiB. A bigger artifact is skipped with a note in the report. A bigger file is dropped.
-- The App reads only the manifest and the PNG files from the artifact.
+- All artifacts of one run together can be up to 256 MiB, and one file in an artifact up to 16 MiB. An artifact that does not fit in what is left is skipped with a note in the report. A bigger file is dropped.
+- The App keeps every `.json` and `.png` file of the artifact, up to 16 MiB each, and nothing else.
 
 Other tools: write a [manifest](/docs/reference/manifest) next to the images and upload both the same way.

@@ -16,7 +16,7 @@ Freigeben heißt: Der neue Screenshot ist korrekt, er wird zur Baseline. Die App
 
 ## Mit einem Kommentar
 
-Kommentieren Sie im Pull Request:
+Kommentieren Sie im Pull Request. Der Befehl muss in der ersten nicht leeren Zeile des Kommentars stehen:
 
 ```text
 /pixsame approve

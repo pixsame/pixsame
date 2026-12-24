@@ -16,7 +16,7 @@ reviewed: false
 
 ## 用留言
 
-在 Pull Request 上留言：
+在 Pull Request 上留言。指令必須是留言中第一個非空白行：
 
 ```text
 /pixsame approve

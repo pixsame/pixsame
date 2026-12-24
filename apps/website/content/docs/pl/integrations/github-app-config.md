@@ -7,10 +7,10 @@ reviewed: false
 
 # Konfiguracja aplikacji
 
-Przy typowym użyciu konfiguracja nie jest potrzebna. Aby coś zmienić, należy dodać do repozytorium plik `.github/pixsame.yml`. Aplikacja czyta go z domyślnego brancha, więc zmiana zaczyna obowiązywać po zmergowaniu.
+Przy typowym użyciu konfiguracja nie jest potrzebna. Aby coś zmienić, należy dodać do repozytorium plik `.github/pixsame.yml`. Aplikacja czyta go z domyślnego brancha, więc zmiana zaczyna obowiązywać po zmergowaniu. Jeśli repozytorium nie ma takiego pliku, aplikacja szuka go w repozytorium `.github` organizacji.
 
 ```yaml
-# all keys are optional; these are the defaults
+# wszystkie klucze są opcjonalne; to są wartości domyślne
 version: 1
 artifacts: ['**']
 perImageChecks: 10
