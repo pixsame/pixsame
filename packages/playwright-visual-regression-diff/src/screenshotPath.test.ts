@@ -62,6 +62,18 @@ describe('ScreenshotNamer', () => {
     expect(namer.next('/b', 'home renders')).toBe('home renders_#0');
     expect(namer.next('/a', 'a/b:c')).toBe('abc_#0');
   });
+
+  it('shortens a title the file system would refuse, and counts long titles apart', () => {
+    const namer = new ScreenshotNamer();
+    const start = 'very long '.repeat(40);
+    const one = namer.next('/a', `${start}one`);
+    const two = namer.next('/a', `${start}two`);
+    expect(Buffer.byteLength(`${one}.actual.png`)).toBe(255);
+    expect(one).toMatch(/^very long .*~[0-9a-f]{8}_#0$/);
+    expect(two).toMatch(/~[0-9a-f]{8}_#0$/);
+    expect(two).not.toBe(one);
+    expect(namer.next('/a', `${start}one`)).toBe(one.replace(/_#0$/, '_#1'));
+  });
 });
 
 describe('pathVariablesFor', () => {

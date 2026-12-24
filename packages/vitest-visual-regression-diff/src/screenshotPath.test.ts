@@ -67,4 +67,11 @@ describe('screenshotName', () => {
     // a title made only of characters a file name cannot have
     expect(screenshotName('///', 1)).toBe('screenshot_#1');
   });
+
+  it('shortens a title the file system would refuse', () => {
+    const title = `card: ${'very long '.repeat(40)}`;
+    const name = screenshotName(title, 0);
+    expect(Buffer.byteLength(`${name}.actual.png`)).toBe(255);
+    expect(name).toMatch(/^card very long .*~[0-9a-f]{8}_#0$/);
+  });
 });

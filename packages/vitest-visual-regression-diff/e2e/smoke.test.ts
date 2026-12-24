@@ -160,4 +160,46 @@ describe('matchImage', () => {
     });
     expect(entry?.hashes?.baseline).toMatch(/^[0-9a-f]{64}$/);
   });
+
+  test('records masks by selector and nested screenshot options in the manifest', async () => {
+    render('#3b82f6');
+    const input = document.querySelector('input') as HTMLInputElement;
+    await matchImage(undefined, {
+      title: 'masked page',
+      screenshotConfig: {
+        mask: [page.getByTestId('card'), input],
+        maskColor: '#ff00ff',
+      },
+    });
+    const { errors, manifest } = await commands.smokeManifest();
+    expect(errors).toEqual([]);
+    const entry = manifest.entries.find((e) => e.name === 'masked page_#0');
+    expect(entry?.extra?.pixsame).toMatchObject({
+      options: {
+        screenshotConfig: {
+          mask: [
+            { locator: expect.stringContaining('card') },
+            { element: 'input.caret' },
+          ],
+          maskColor: '#ff00ff',
+        },
+      },
+    });
+  });
+
+  test('shortens the file name of a very long title, counted in bytes', async () => {
+    render('#3b82f6');
+    const title = `长标题 ${'很长的截图名称 '.repeat(20)}`;
+    const result = await matchImage(undefined, { title });
+    expect(['created', 'passed']).toContain(result.status);
+    const file = result.imgPath.slice(dirOf(result.imgPath).length);
+    expect(file).toMatch(/^长标题 .*~[0-9a-f]{8}_#0\.png$/);
+    // `<name>.actual.png` is what has to fit in 255 bytes
+    const bytes = new TextEncoder().encode(
+      file.replace(/\.png$/, '.actual.png'),
+    );
+    expect(bytes.length).toBeLessThanOrEqual(255);
+    expect(bytes.length).toBeGreaterThan(250);
+    expect(await commands.smokeExists(result.imgPath)).toBe(true);
+  });
 });

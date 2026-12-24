@@ -1,6 +1,7 @@
 import path from 'node:path';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants.js';
+import { fitFileName } from './fileName.utils.js';
 
 /** What `{platform}`, `{os}`, `{browser}` and `{project}` expand to. */
 export type PathVariables = { os: string; browser: string; project: string };
@@ -63,6 +64,7 @@ export const resolveImagesDir = ({
 /**
  * `<title>_#<index>`: the name of a screenshot file. The browser side counts
  * repeated titles within one test attempt, like the Playwright package does.
+ * A name the file system would refuse is shortened, see `fitFileName`.
  */
 export const screenshotName = (title: string, index: number) =>
-  `${sanitize(title) || 'screenshot'}_#${index}`;
+  fitFileName(sanitize(title) || 'screenshot', `_#${index}`, title);

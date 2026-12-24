@@ -1,6 +1,7 @@
 import path from 'path';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants';
+import { fitFileName } from './fileName.utils';
 import { targetPlatformFor } from './manifest.utils';
 
 /** What `{platform}`, `{os}` and `{browser}` expand to. `browser` is the browser that rendered the screenshot, `os` the system that browser runs on. */
@@ -81,9 +82,12 @@ export class ScreenshotNamer {
   private readonly counters = new Map<string, number>();
 
   next(dir: string, title: string) {
-    const stem = path.join(dir, sanitize(title));
+    // the same text as before for a name that fits; two long titles that only
+    // differ past the cut count apart
+    const stem = path.join(dir, fitFileName(sanitize(title), '', title));
     const n = (this.counters.get(stem) ?? -1) + 1;
     this.counters.set(stem, n);
-    return `${sanitize(title)}_#${n}`;
+    // a name the file system would refuse is shortened, see `fitFileName`
+    return fitFileName(sanitize(title), `_#${n}`, title);
   }
 }
