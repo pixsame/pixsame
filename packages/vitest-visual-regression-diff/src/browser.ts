@@ -1,6 +1,7 @@
 import { TestRunner } from 'vitest';
 import { commands, page, server, type Locator } from 'vitest/browser';
 import { globalOptions, snapshotLayout } from 'virtual:pixsame/vitest-runtime';
+import { serialisable } from './serialise.js';
 import type {
   LayoutPayload,
   MatchImageOptions,
@@ -55,16 +56,6 @@ const nextIndex = (test: CurrentTest, dir: string, title: string) => {
 
 const isLocator = (target: MatchImageTarget): target is Locator =>
   typeof (target as Locator).element === 'function';
-
-/** Keeps what survives `JSON.stringify` unchanged: the manifest records the screenshot options. */
-const serialisable = (config: ScreenshotConfig): Record<string, unknown> =>
-  Object.fromEntries(
-    Object.entries(config).filter(
-      ([, value]) =>
-        value === null ||
-        ['string', 'number', 'boolean'].includes(typeof value),
-    ),
-  );
 
 /**
  * What the page looks like right after `element` was screenshotted, in the
@@ -139,7 +130,11 @@ export const matchImage = async (
     screenshot,
     options: {
       ...options,
-      screenshotConfig: serialisable(screenshotConfig),
+      // for the manifest: locators and elements cannot cross to the server
+      screenshotConfig: serialisable(screenshotConfig) as Record<
+        string,
+        unknown
+      >,
     },
     title,
     index: nextIndex(test, options.imagesPath ?? '', title),
