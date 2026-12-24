@@ -160,7 +160,7 @@
   "product": {
     "crumb": "固定渲染器",
     "title": "視覺迴歸測試的一站式生態系。",
-    "body": "pixsame 是一組持續成長的開放工具，讓視覺迴歸測試值得信賴：共用的格式、渲染器，以及在 Pull Request 中完成審查。Cypress 外掛、Playwright 外掛與清單現已可用。其餘部分仍在開發中，下方的地圖會標明哪些已可用、哪些尚未推出。",
+    "body": "pixsame 是一組持續成長的開放工具，讓視覺迴歸測試值得信賴：共用的格式、渲染器，以及在 Pull Request 中完成審查。Cypress 外掛、Playwright 外掛、Vitest 外掛與清單現已可用。其餘部分仍在開發中，下方的地圖會標明哪些已可用、哪些尚未推出。",
     "status": "Cypress、Playwright 與 Vitest 外掛：已提供 · 其他：即將推出",
     "start": "安裝外掛",
     "stats": {

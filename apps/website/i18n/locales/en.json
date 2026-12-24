@@ -160,7 +160,7 @@
   "product": {
     "crumb": "Pinned renderer",
     "title": "One ecosystem for visual regression.",
-    "body": "pixsame is a set of open tools built around one idea: a screenshot test should only fail when something changed. It has a shared manifest, a renderer that gives you the same bytes everywhere, and review from the pull request. The Cypress plugin, the Playwright plugin and the manifest are out. The rest is in progress, and the map below says which is which.",
+    "body": "pixsame is a set of open tools built around one idea: a screenshot test should only fail when something changed. It has a shared manifest, a renderer that gives you the same bytes everywhere, and review from the pull request. The Cypress, Playwright and Vitest plugins and the manifest are out. The rest is in progress, and the map below says which is which.",
     "status": "Cypress, Playwright and Vitest plugins: available · the rest: coming soon",
     "start": "Install the plugin",
     "stats": {

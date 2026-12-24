@@ -160,7 +160,7 @@
   "product": {
     "crumb": "Przypięty renderer",
     "title": "Jeden ekosystem dla regresji wizualnej.",
-    "body": "pixsame to rosnący zestaw otwartych narzędzi, dzięki którym testy regresji wizualnej można traktować poważnie: wspólny format, renderer i przegląd w pull requeście. Wtyczka do Cypressa, wtyczka do Playwright i manifest są dostępne już dziś, reszta jest w drodze.",
+    "body": "pixsame to rosnący zestaw otwartych narzędzi, dzięki którym testy regresji wizualnej można traktować poważnie: wspólny format, renderer i przegląd w pull requeście. Wtyczki do Cypressa, Playwright i Vitest oraz manifest są dostępne już dziś, reszta jest w drodze.",
     "status": "Wtyczki do Cypressa, Playwright i Vitest: dostępne · reszta: wkrótce",
     "start": "Zainstaluj wtyczkę",
     "stats": {

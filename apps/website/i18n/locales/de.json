@@ -160,7 +160,7 @@
   "product": {
     "crumb": "Fixierter Renderer",
     "title": "Ein Ökosystem für visuelle Regression.",
-    "body": "pixsame ist eine wachsende Sammlung offener Tools, die visuelle Regressionstests verlässlich machen: ein gemeinsames Format, ein Renderer, Review im Pull Request. Das Cypress-Plugin, das Playwright-Plugin und das Manifest sind heute verfügbar, der Rest folgt.",
+    "body": "pixsame ist eine wachsende Sammlung offener Tools, die visuelle Regressionstests verlässlich machen: ein gemeinsames Format, ein Renderer, Review im Pull Request. Die Plugins für Cypress, Playwright und Vitest und das Manifest sind heute verfügbar, der Rest folgt.",
     "status": "Cypress-, Playwright- und Vitest-Plugin: verfügbar · der Rest: demnächst",
     "start": "Plugin installieren",
     "stats": {

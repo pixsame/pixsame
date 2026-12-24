@@ -160,7 +160,7 @@
   "product": {
     "crumb": "固定渲染器",
     "title": "面向视觉回归的统一生态。",
-    "body": "pixsame 是一组不断壮大的开源工具，让视觉回归测试值得信赖：共享的格式、渲染器，以及在 Pull Request 中完成审查。Cypress 插件、Playwright 插件和清单现已可用，其余部分正在路上。",
+    "body": "pixsame 是一组不断壮大的开源工具，让视觉回归测试值得信赖：共享的格式、渲染器，以及在 Pull Request 中完成审查。Cypress 插件、Playwright 插件、Vitest 插件和清单现已可用，其余部分正在路上。",
     "status": "Cypress、Playwright 和 Vitest 插件：已提供 · 其余：即将推出",
     "start": "安装插件",
     "stats": {
