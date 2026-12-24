@@ -2,7 +2,7 @@
   "name": "@pixsame/conformance",
   "private": true,
   "version": "0.0.0",
-  "description": "Runs the same visual-regression scenarios through the real Cypress and Playwright adapters and checks what lands on disk and in the run manifest.",
+  "description": "Runs the same visual-regression scenarios through the real Cypress, Playwright and Vitest adapters and checks what lands on disk and in the run manifest.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -18,14 +18,16 @@
     "@frsource/prettier-config": "^1.11.0",
     "@pixsame/cypress-plugin-visual-regression-diff": "workspace:*",
     "@pixsame/playwright-visual-regression-diff": "workspace:*",
+    "@pixsame/vitest-visual-regression-diff": "workspace:*",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
+    "@vitest/browser-playwright": "5.1.2",
     "cypress": "16.6.0",
     "meta-png": "1.0.6",
     "prettier": "3.10.3",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
     "visual-regression-manifest": "1.0.0-beta.5",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   }
 }

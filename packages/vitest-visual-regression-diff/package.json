@@ -1,0 +1,86 @@
+{
+  "name": "@pixsame/vitest-visual-regression-diff",
+  "description": "Pixsame for Vitest: visual regression testing for Vitest browser mode with the matchImage flow, baseline layout and run manifest of the pixsame Cypress and Playwright packages.",
+  "version": "0.0.0",
+  "author": "Jakub Freisler <jakub.freisler@frsource.org>",
+  "homepage": "https://pixsame.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pixsame/pixsame.git",
+    "directory": "packages/vitest-visual-regression-diff"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "del-cli dist && tsc -p tsconfig.build.json",
+    "format": "prettier --write .",
+    "format:ci": "prettier --check .",
+    "test:integration": "vitest run",
+    "test:integration:watch": "vitest",
+    "test:integration:coverage": "vitest run --coverage",
+    "test:integration:ci": "CI=true vitest run --coverage",
+    "test:smoke": "vitest run -c e2e/vitest.config.ts"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "peerDependencies": {
+    "vitest": ">=4.1.0"
+  },
+  "dependencies": {
+    "@pixsame/analysis": "workspace:*",
+    "meta-png": "1.0.6",
+    "pixelmatch": "7.2.0",
+    "sanitize-filename": "1.6.5",
+    "visual-regression-compare": "1.0.0-beta.5",
+    "visual-regression-manifest": "1.0.0-beta.5"
+  },
+  "devDependencies": {
+    "@frsource/prettier-config": "^1.11.0",
+    "@types/node": "26.6.12",
+    "@types/tmp": "0.2.6",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "del-cli": "7.0.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "tmp-promise": "3.0.3",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "Vitest",
+    "Vitest browser mode",
+    "Vitest plugin",
+    "visual regression testing",
+    "visual diff",
+    "image diff",
+    "visual comparison",
+    "image comparison",
+    "screenshot testing",
+    "image snapshot"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ]
+}
