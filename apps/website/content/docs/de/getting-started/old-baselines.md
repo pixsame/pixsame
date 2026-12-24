@@ -13,7 +13,7 @@ Ihre alten Baselines funktionieren weiter. Neue und ersetzte Baselines halten zu
 npx pixsame baselines
 ```
 
-Lassen Sie dann die CLI Ihre Tests einmal laufen, damit der Runner sie ersetzt. Starten Sie sie im Verzeichnis mit Ihrer `cypress.config.*` oder `playwright.config.*`; sie zeigt den Befehl, fragt vor dem Start nach und fragt nach allem, was sie nicht selbst findet (etwa dem Verzeichnis der Konfiguration):
+Lassen Sie dann die CLI Ihre Tests einmal laufen, damit der Runner sie ersetzt. Starten Sie sie im Verzeichnis mit Ihrer `cypress.config.*`, `playwright.config.*` oder `vitest.config.*`; sie zeigt den Befehl, fragt vor dem Start nach und fragt nach allem, was sie nicht selbst findet (etwa dem Verzeichnis der Konfiguration):
 
 ```bash
 npx pixsame baselines --update

@@ -12,7 +12,7 @@ Your old baselines keep working. New and replaced baselines also record the layo
 npx pixsame baselines
 ```
 
-Then let the CLI run your tests once so the runner replaces them. Run it in the directory with your `cypress.config.*` or `playwright.config.*`; it shows the command, asks before running it and asks for anything it can't find on its own (such as the config's directory):
+Then let the CLI run your tests once so the runner replaces them. Run it in the directory with your `cypress.config.*`, `playwright.config.*` or `vitest.config.*`; it shows the command, asks before running it and asks for anything it can't find on its own (such as the config's directory):
 
 ```bash
 npx pixsame baselines --update

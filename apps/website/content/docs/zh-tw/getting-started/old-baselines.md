@@ -13,7 +13,7 @@ reviewed: false
 npx pixsame baselines
 ```
 
-接著讓 CLI 執行一次測試，由測試執行器取代基準圖。請在包含 `cypress.config.*` 或 `playwright.config.*` 的目錄中執行；它會顯示指令、執行前先詢問，並詢問它自己找不到的資訊（例如設定檔所在的目錄）：
+接著讓 CLI 執行一次測試，由測試執行器取代基準圖。請在包含 `cypress.config.*`、`playwright.config.*` 或 `vitest.config.*` 的目錄中執行；它會顯示指令、執行前先詢問，並詢問它自己找不到的資訊（例如設定檔所在的目錄）：
 
 ```bash
 npx pixsame baselines --update

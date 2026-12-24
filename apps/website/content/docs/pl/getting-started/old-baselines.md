@@ -13,7 +13,7 @@ Twoje stare baseline'y nadal działają. Nowe i zastąpione baseline'y zapisują
 npx pixsame baselines
 ```
 
-Potem pozwól CLI uruchomić testy raz, żeby runner zastąpił baseline'y. Uruchom je w katalogu z `cypress.config.*` lub `playwright.config.*`; pokaże komendę, zapyta przed uruchomieniem i dopyta o to, czego sam nie znajdzie (np. katalog z konfiguracją):
+Potem pozwól CLI uruchomić testy raz, żeby runner zastąpił baseline'y. Uruchom je w katalogu z `cypress.config.*`, `playwright.config.*` lub `vitest.config.*`; pokaże komendę, zapyta przed uruchomieniem i dopyta o to, czego sam nie znajdzie (np. katalog z konfiguracją):
 
 ```bash
 npx pixsame baselines --update

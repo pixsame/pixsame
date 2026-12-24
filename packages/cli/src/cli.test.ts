@@ -57,6 +57,27 @@ describe('runner helpers', () => {
     expect(detectRunners(dir)).toEqual(['cypress', 'playwright']);
   });
 
+  it('counts a Vitest or Vite config only when it uses the pixsame package', async () => {
+    // a config for unit tests next to the Playwright one must not change the answer
+    await put('playwright.config.ts');
+    await put(
+      'vitest.config.ts',
+      "import { defineConfig } from 'vitest/config';",
+    );
+    expect(detectRunners(dir)).toEqual(['playwright']);
+    await put(
+      'vite.config.mts',
+      "import { visualRegression } from '@pixsame/vitest-visual-regression-diff';",
+    );
+    expect(detectRunners(dir)).toEqual(['playwright', 'vitest']);
+  });
+
+  it('runs Vitest once, not in watch mode, with the environment variable', async () => {
+    const plan = updatePlan({ runner: 'vitest', dir, failuresOnly: false });
+    expect(plan.command).toEqual(['npx', 'vitest', 'run']);
+    expect(plan.env).toEqual({ PIXSAME_UPDATE_IMAGES: 'true' });
+  });
+
   it('uses --expose from Cypress 15.10 and --env before it', () => {
     expect(supportsExpose('15.10.0')).toBe(true);
     expect(supportsExpose('16.0.1')).toBe(true);
@@ -173,7 +194,7 @@ describe('pixsame baselines --update', () => {
       put('app/snapshots/a.png', writeLayout(png(), layout)),
     );
     expect(await run(['baselines', '--update'], s.io)).toBe(0);
-    expect(s.asked[0]).toContain('No Cypress or Playwright config');
+    expect(s.asked[0]).toContain('No Cypress, Playwright or Vitest config');
     expect(s.ran[0].cwd).toBe(path.join(dir, 'app'));
   });
 
@@ -188,6 +209,41 @@ describe('pixsame baselines --update', () => {
       '--env',
       'pluginVisualRegressionUpdateImages=true',
     ]);
+  });
+
+  it('updates the baselines of a Vitest project', async () => {
+    await put(
+      'vitest.config.ts',
+      "import { visualRegression } from '@pixsame/vitest-visual-regression-diff';",
+    );
+    // where the Vitest package keeps baselines: next to the test file, with its mark
+    const baseline = 'src/__image_snapshots__/card_#0.png';
+    await put(baseline, png('FRSOURCE_CPVRD_V'));
+    const s = session(['y'], () =>
+      put(baseline, writeLayout(png('FRSOURCE_CPVRD_V'), layout)),
+    );
+    expect(await run(['baselines', '--update'], s.io)).toBe(0);
+    expect(s.ran[0].command.slice(-2)).toEqual(['vitest', 'run']);
+    expect(s.ran[0].env).toEqual({ PIXSAME_UPDATE_IMAGES: 'true' });
+  });
+
+  it('takes --runner vitest for a config that does not name the package, and offers only the runners found', async () => {
+    await put('vitest.config.ts');
+    await put('snapshots/a.png', png());
+    const forced = session(undefined);
+    await run(
+      ['baselines', '--update', '--yes', '--runner', 'vitest'],
+      forced.io,
+    );
+    expect(forced.ran[0].command.slice(-2)).toEqual(['vitest', 'run']);
+    await put('playwright.config.ts');
+    await put('vite.config.ts', '@pixsame/vitest-visual-regression-diff');
+    const asked = session(['cypress']);
+    expect(await run(['baselines', '--update'], asked.io)).toBe(1);
+    expect(asked.asked[0]).toContain('(playwright/vitest)');
+    const blind = session(undefined);
+    expect(await run(['baselines', '--update', '--yes'], blind.io)).toBe(2);
+    expect(blind.text()).toContain('--runner <name>');
   });
 
   it('without a terminal it says which flag answers each question', async () => {
@@ -247,5 +303,6 @@ describe('pixsame baselines without a known runner', () => {
       'PIXSAME_UPDATE_IMAGES=true npx playwright test',
     );
     expect(s.text()).toContain('npx cypress run --expose');
+    expect(s.text()).toContain('PIXSAME_UPDATE_IMAGES=true npx vitest run');
   });
 });
