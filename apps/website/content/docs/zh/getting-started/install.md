@@ -7,7 +7,7 @@ reviewed: false
 
 # 安装
 
-本页讲的是 Cypress 插件。Playwright 请参阅 [Playwright 插件](/products/playwright-plugin)页面。GitHub App 还在开发中。
+本页讲的是 Cypress 插件。Playwright 请参阅 [Playwright 插件](/products/playwright-plugin)页面。要在 Pull Request 上查看结果，请参阅 [GitHub App](/docs/integrations/github-app)。
 
 ## 添加依赖包
 

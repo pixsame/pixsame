@@ -31,6 +31,13 @@ if (!page.value)
     fatal: true,
   });
 
+// The GitHub App pages live next to the other integrations (integrations/github-app*.md, so that
+// /docs/integrations/github-app stays the overview) but get a sidebar group of their own.
+const groupOf = (rel: string): string =>
+  rel.startsWith('integrations/github-app')
+    ? 'github-app'
+    : (rel.split('/')[0] ?? '');
+
 // The sidebar lists the English pages (the complete set) with translated titles where they exist.
 const { data: pages } = await useAsyncData(
   () => `doc-nav:${locale.value}`,
@@ -51,21 +58,21 @@ const { data: pages } = await useAsyncData(
         return {
           path: `/docs/${rel}`,
           title: own.get(rel) ?? p.title,
-          group: rel.split('/')[0] ?? '',
+          group: groupOf(rel),
         };
       });
   },
   { watch: [locale] },
 );
 const groups = computed(() =>
-  ['getting-started', 'reference', 'integrations']
+  ['getting-started', 'reference', 'integrations', 'github-app']
     .map((key) => ({
       key,
       items: (pages.value ?? []).filter((p) => p.group === key),
     }))
     .filter((g) => g.items.length),
 );
-const group = computed(() => slug.value.split('/')[0] ?? '');
+const group = computed(() => groupOf(slug.value));
 const toc = computed(
   () => page.value?.body?.toc?.links?.filter((l) => l.depth === 2) ?? [],
 );

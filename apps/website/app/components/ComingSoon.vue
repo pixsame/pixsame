@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// Template for the short product pages: github-app, vitest, platform.
+// Template for the short product pages: platform.
 // A released product passes `docs` and gets a docs link in place of the waitlist form.
 const props = defineProps<{
-  page: 'githubApp' | 'vitest' | 'platform';
+  page: 'platform';
   product: string;
   docs?: string;
 }>();
