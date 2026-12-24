@@ -57,6 +57,7 @@ const setup = async (overrides: Partial<MatchImageEnv> = {}) => {
     rootDir,
     testPath: path.join(rootDir, 'src', 'card.test.ts'),
     browser,
+    projectName: 'chromium',
     renderer: rendererFor(browser.name, browser.version),
     comparer: createComparison(writer, { rootDir }),
     globals: {},
@@ -268,6 +269,38 @@ describe('runMatchImage', () => {
     );
     expect(second).toMatchObject({ status: 'passed', imgPath: first.imgPath });
     expect(second.imgNewPath).toMatch(/card renders_#1\.actual\.png$/);
+  });
+
+  it('keeps two projects of one browser apart: {project} in the path, the name as the variant', async () => {
+    const { env, payload, rootDir, manifestPath } = await setup({
+      projectName: 'mobile',
+      globals: { imagesPath: '{spec_path}/__image_snapshots__/{project}' },
+    });
+    const result = await runMatchImage(env, payload(oldImg));
+    expect(result.imgPath).toBe(
+      path.join(
+        rootDir,
+        'src',
+        '__image_snapshots__',
+        'mobile',
+        'card renders_#0.png',
+      ),
+    );
+    await env.comparer.close();
+    expect(readManifestFile(manifestPath).entries[0].variant).toBe('mobile');
+  });
+
+  it('refuses a matchAgainstPath that is not a PNG file', async () => {
+    const { env, payload, rootDir } = await setup();
+    await expect(
+      runMatchImage(
+        env,
+        payload(oldImg, {
+          options: { matchAgainstPath: 'vitest.config.ts', updateImages: true },
+        }),
+      ),
+    ).rejects.toThrow(/has to point to a \.png file/);
+    expect(fs.existsSync(path.join(rootDir, 'vitest.config.ts'))).toBe(false);
   });
 
   it('refuses a path the browser side may not touch, before anything is written', async () => {

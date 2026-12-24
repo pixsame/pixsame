@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { snapshotLayout } from '@pixsame/analysis';
 import type { Comparer } from 'visual-regression-compare';
 import type { Plugin } from 'vitest/config';
@@ -68,10 +69,12 @@ const browserVersionOf = (provider: unknown): string | undefined => {
  * (`server.fs`).
  */
 export const assertAccess = (project: TestProject, file: string) => {
-  if (
-    project.config.api?.allowWrite === false ||
-    project.vitest.config.api?.allowWrite === false
-  )
+  // Vitest 4 keeps the setting of the browser server under `browser.api`
+  const apis = [project.config, project.vitest.config].flatMap((config) => [
+    config.api,
+    (config.browser as { api?: { allowWrite?: boolean } } | undefined)?.api,
+  ]);
+  if (apis.some((api) => api?.allowWrite === false))
     throw new Error(
       `[pixsame] Cannot write "${file}": file writing is disabled (\`api.allowWrite\`), which is the default when the Vitest server is exposed to the network.`,
     );
@@ -105,16 +108,23 @@ export const visualRegression = (
   const closing = new WeakSet<object>();
   const { manifestPath, ...matchImageOptions } = options;
 
+  const manifestFileOf = (project: TestProject) =>
+    manifestPathFor(manifestPath, {
+      rootDir: project.config.root,
+      label: manifestLabelFor(
+        project.name,
+        project.config.browser.name,
+        project.vitest.config.shard,
+      ),
+    });
+
   const stateFor = (context: BrowserCommandContext): ProjectState => {
     const { project } = context;
     let state = projects.get(project);
     if (!state) {
       const rootDir = project.config.root;
       const browserName = project.config.browser.name;
-      const file = manifestPathFor(manifestPath, {
-        rootDir,
-        label: manifestLabelFor(project.name, browserName),
-      });
+      const file = manifestFileOf(project);
       const retry = project.config.retry;
       const shard = project.vitest.config.shard;
       const writer = file
@@ -162,6 +172,7 @@ export const visualRegression = (
         rootDir: project.config.root,
         testPath,
         browser,
+        projectName: project.name,
         renderer: rendererFor(browser.name, browser.version),
         comparer: stateFor(context).comparer,
         globals: matchImageOptions,
@@ -191,7 +202,11 @@ export const visualRegression = (
       id === RESOLVED_RUNTIME_MODULE_ID
         ? runtimeModuleSource(matchImageOptions)
         : undefined,
-    configureVitest({ vitest }) {
+    configureVitest({ vitest, project }) {
+      // The manifest of an earlier run would otherwise stay when this run
+      // takes no screenshot, and still list that run's failures.
+      const stale = project.config.browser?.enabled && manifestFileOf(project);
+      if (stale) fs.rmSync(stale, { force: true });
       // Vitest calls this once per project, and again after a config restart
       if (closing.has(vitest)) return;
       closing.add(vitest);

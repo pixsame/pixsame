@@ -2,18 +2,18 @@ import path from 'node:path';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants.js';
 
-/** What `{platform}`, `{os}` and `{browser}` expand to. */
-export type PathVariables = { os: string; browser: string };
+/** What `{platform}`, `{os}`, `{browser}` and `{project}` expand to. */
+export type PathVariables = { os: string; browser: string; project: string };
 
 const toPathToken = (value: string) => sanitize(value) || 'unknown';
 
 const replaceToken = (text: string, token: string, value: string) =>
   text.split(token).join(value);
 
-/** Expands `{platform}`, `{os}` and `{browser}` anywhere in a segment; unknown `{...}` stay literal. */
+/** Expands `{platform}`, `{os}`, `{browser}` and `{project}` anywhere in a segment; unknown `{...}` stay literal. */
 export const expandPathVariables = (
   pathPart: string,
-  { os, browser }: PathVariables,
+  { os, browser, project }: PathVariables,
 ) => {
   const osToken = toPathToken(os);
   const browserToken = toPathToken(browser);
@@ -21,6 +21,7 @@ export const expandPathVariables = (
     [PATH_VARIABLES.platform, `${osToken}-${browserToken}`],
     [PATH_VARIABLES.os, osToken],
     [PATH_VARIABLES.browser, browserToken],
+    [PATH_VARIABLES.project, toPathToken(project)],
   ].reduce(
     (result, [token, value]) => replaceToken(result, token, value),
     pathPart,

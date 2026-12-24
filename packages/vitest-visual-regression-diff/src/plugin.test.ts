@@ -33,7 +33,12 @@ const screenshot = fs
   .toString('base64');
 
 /** What the command reads from Vitest: a project of a run in the given root. */
-const fakeProject = (root: string, name: string, browser: string) => {
+const fakeProject = (
+  root: string,
+  name: string,
+  browser: string,
+  shard?: { index: number; count: number },
+) => {
   const vite = {
     config: {
       root,
@@ -50,6 +55,7 @@ const fakeProject = (root: string, name: string, browser: string) => {
       retry: 2,
       api: { allowWrite: true },
       browser: {
+        enabled: true,
         name: browser,
         headless: true,
         viewport: { width: 640, height: 400 },
@@ -59,7 +65,7 @@ const fakeProject = (root: string, name: string, browser: string) => {
     vitest: {
       version: '5.1.2',
       vite,
-      config: { watch: false, api: { allowWrite: true }, shard: undefined },
+      config: { watch: false, api: { allowWrite: true }, shard },
     },
   } as unknown as TestProject;
 };
@@ -81,9 +87,14 @@ const setup = async (options: VisualRegressionOptions = {}) => {
     };
   };
   const closers: (() => Promise<void>)[] = [];
-  (plugin.configureVitest as unknown as (context: unknown) => void)({
-    vitest: { onClose: (fn: () => Promise<void>) => closers.push(fn) },
-  });
+  const vitest = { onClose: (fn: () => Promise<void>) => closers.push(fn) };
+  /** What Vitest does with the plugin for every project before a run. */
+  const configure = (project: TestProject) =>
+    (plugin.configureVitest as unknown as (context: unknown) => void)({
+      vitest,
+      project,
+    });
+  configure({ config: {} } as unknown as TestProject);
   const run = (
     project: TestProject,
     extra: Partial<MatchImagePayload> = {},
@@ -109,6 +120,7 @@ const setup = async (options: VisualRegressionOptions = {}) => {
   return {
     root,
     run,
+    configure,
     close: () => Promise.all(closers.map((close) => close())),
   };
 };
@@ -178,6 +190,38 @@ describe('the matchImage command', () => {
       await off.run(fakeProject(off.root, 'chromium', 'chromium')),
     ).toMatchObject({ status: 'created' });
     expect(fs.readdirSync(off.root)).toEqual(['src']);
+  });
+
+  it('gives every shard its own manifest', async () => {
+    const { root, run, close } = await setup();
+    await run(
+      fakeProject(root, 'chromium', 'chromium', { index: 2, count: 3 }),
+    );
+    await close();
+    expect(fs.readdirSync(path.join(root, 'test-results'))).toEqual([
+      'visual-regression-manifest.vitest.chromium.shard-2-of-3.json',
+    ]);
+  });
+
+  it('removes the manifest an earlier run left for the project', async () => {
+    const { root, configure } = await setup();
+    const results = path.join(root, 'test-results');
+    const mine = path.join(
+      results,
+      'visual-regression-manifest.vitest.chromium.json',
+    );
+    const other = path.join(
+      results,
+      'visual-regression-manifest.playwright.w0.json',
+    );
+    fs.mkdirSync(results);
+    fs.writeFileSync(mine, '{}');
+    fs.writeFileSync(other, '{}');
+    configure(fakeProject(root, 'chromium', 'chromium'));
+    // registered once for the Vitest instance, however many projects it has
+    configure(fakeProject(root, 'firefox', 'firefox'));
+    expect(fs.existsSync(mine)).toBe(false);
+    expect(fs.existsSync(other)).toBe(true);
   });
 
   it('needs a test file', async () => {
@@ -308,9 +352,13 @@ describe('assertAccess', () => {
       rawFsDenyGlob: () => false,
     },
   });
-  const project = (allowWrite: boolean | undefined, allow = [root]) =>
+  const project = (
+    allowWrite: boolean | undefined,
+    allow = [root],
+    browserApi?: { allowWrite: boolean },
+  ) =>
     ({
-      config: { api: { allowWrite } },
+      config: { api: { allowWrite }, browser: { api: browserApi } },
       vite: viteConfig(allow),
       vitest: { config: { api: { allowWrite } }, vite: viteConfig(allow) },
     }) as unknown as TestProject;
@@ -324,6 +372,15 @@ describe('assertAccess', () => {
   it('refuses when writing is turned off', () => {
     expect(() =>
       assertAccess(project(false), path.join(root, 'src', 'a.png')),
+    ).toThrow(/api\.allowWrite/);
+  });
+
+  it('refuses when the browser server may not write (Vitest 4)', () => {
+    expect(() =>
+      assertAccess(
+        project(true, [root], { allowWrite: false }),
+        path.join(root, 'src', 'a.png'),
+      ),
     ).toThrow(/api\.allowWrite/);
   });
 

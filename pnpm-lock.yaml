@@ -645,9 +645,6 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
-      '@types/tmp':
-        specifier: 0.2.6
-        version: 0.2.6
       '@vitest/browser-playwright':
         specifier: 5.1.2
         version: 5.1.2(playwright@1.66.1)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vitest@5.1.2)

@@ -6,7 +6,7 @@ import {
   screenshotName,
 } from './screenshotPath.js';
 
-const vars = { os: 'linux', browser: 'chromium' };
+const vars = { os: 'linux', browser: 'chromium', project: 'mobile' };
 const dirFor = (imagesPath: string, specPath = 'src/nested/card.test.ts') =>
   resolveImagesDir({
     imagesPath,
@@ -42,13 +42,20 @@ describe('resolveImagesDir', () => {
   it('sanitises token values', () => {
     expect(
       expandPathVariables('{platform}', {
+        ...vars,
         os: 'win32',
         browser: 'my/br:ow*ser',
       }),
     ).toBe('win32-mybrowser');
-    expect(expandPathVariables('{browser}', { os: 'linux', browser: '' })).toBe(
+    expect(expandPathVariables('{browser}', { ...vars, browser: '' })).toBe(
       'unknown',
     );
+    expect(
+      expandPathVariables('{browser}-{project}', {
+        ...vars,
+        project: 'ui (mobile)/x',
+      }),
+    ).toBe('chromium-ui (mobile)x');
   });
 });
 

@@ -20,14 +20,22 @@ import { toPosix } from './fs.utils.js';
  * The part of the manifest file name that tells the projects of a run apart:
  * the project name with everything but letters, digits, `_` and `-` replaced.
  * Vitest names a browser instance after its browser unless told otherwise, so
- * this is usually `chromium`, `firefox` or `webkit`.
+ * this is usually `chromium`, `firefox` or `webkit`. A sharded run
+ * (`--shard`) adds its shard.
  */
-export const manifestLabelFor = (projectName: string, browserName: string) =>
-  [projectName, browserName, 'default']
+export const manifestLabelFor = (
+  projectName: string,
+  browserName: string,
+  shard?: { index: number; count: number },
+) => {
+  const label = [projectName, browserName, 'default']
     .map((name) =>
       name.replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, ''),
     )
     .find(Boolean) as string;
+  // the shards of one run must not overwrite each other's file
+  return shard ? `${label}.shard-${shard.index}-of-${shard.count}` : label;
+};
 
 /** `visual-regression-manifest.vitest.<label>.json`: one file per Vitest project. */
 export const manifestFileNameFor = (label: string) =>

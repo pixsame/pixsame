@@ -8,7 +8,7 @@ Published as `@pixsame/vitest-visual-regression-diff`. Visual regression testing
 
 Vitest has its own screenshot assertion, [`toMatchScreenshot()`](https://vitest.dev/guide/browser/visual-regression-testing), and you can keep using it next to this package. `matchImage` is a separate assertion with its own baselines. It adds two things:
 
-- **What changed, in words.** A failed comparison says "One element moved down by 40 px" and lists each change by element and style, instead of only reporting that the screenshot does not match.
+- **What changed, in words.** A failed comparison says "One element moved down by 40 px" and lists each change by element and style.
 - **One review flow.** Every comparison lands in the shared run manifest, so `npx pixsame review` and a pull request bot read Vitest, Playwright and Cypress runs alike.
 
 `toMatchScreenshot()` does one thing `matchImage` does not: it retries until two screenshots in a row are equal. `matchImage` takes one screenshot.
@@ -19,7 +19,7 @@ Vitest has its own screenshot assertion, [`toMatchScreenshot()`](https://vitest.
 npm i -D @pixsame/vitest-visual-regression-diff
 ```
 
-`vitest` >= 4.1 is a peer dependency, with browser mode set up. The package is tested with Vitest 4.1 and 5.1 and the Playwright provider (`@vitest/browser-playwright`). Node.js >= 20.9. Pre-releases are published on the `beta` and `canary` dist-tags.
+`vitest` >= 4.1 is a peer dependency, with browser mode set up. The tests of this package run on Vitest 5.1 with the Playwright provider (`@vitest/browser-playwright`) in Chromium; Vitest 4.1 was checked by hand. Node.js >= 20.9. Pre-releases are published on the `beta` and `canary` dist-tags.
 
 ## Use
 
@@ -42,6 +42,8 @@ export default defineConfig({
   },
 });
 ```
+
+Without the plugin, importing `matchImage` fails with `Failed to resolve import "virtual:pixsame/vitest-runtime"`.
 
 Then call `matchImage` in a browser-mode test:
 
@@ -68,7 +70,7 @@ Without a target it captures the `<body>` of the page the test runs in, like `pa
 
 It resolves to `{ status, message, diffValue, imgPath, imgNewPath, imgDiffPath }`.
 
-The screenshot is taken by `page.screenshot()` of `vitest/browser`, so `matchImage` shares its limits: it does not work in a concurrent test (`test.concurrent`), and it needs a browser provider that can take screenshots.
+The screenshot is taken by `page.screenshot()` of `vitest/browser`, so `matchImage` shares its limits: it does not work in a concurrent test (`test.concurrent`), and it needs a browser provider that can take screenshots. It writes files, so it also needs `api.allowWrite`, which Vitest turns off when its server is exposed to the network.
 
 ### Options
 
@@ -88,19 +90,19 @@ export default defineConfig({
 });
 ```
 
-| option                   | default                             | meaning                                                                                                                                                                                                                                                                                                           |
-| ------------------------ | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `imagesPath`             | `'{spec_path}/__image_snapshots__'` | Where baselines live; relative paths resolve against the project `root`. Tokens: `{spec_path}` (directory of the test file, whole segment only), `{platform}` (`{os}-{browser}`), `{os}` (`linux`, `darwin`, `win32`: the system Vitest runs on), `{browser}` (the browser of the instance, e.g. `chromium`).     |
-| `maxDiffThreshold`       | `0.01`                              | Maximum share of differing pixels, 0..1.                                                                                                                                                                                                                                                                          |
-| `diffConfig`             | `{}`                                | [pixelmatch options](https://github.com/mapbox/pixelmatch#pixelmatchimg1-img2-output-width-height-options); `includeAA: false` unless you say otherwise.                                                                                                                                                          |
-| `createMissingImages`    | `true`                              | Create the baseline from the first screenshot instead of failing.                                                                                                                                                                                                                                                 |
-| `updateImages`           | `false`                             | `true` overwrites every baseline without comparing; `'failures-only'` compares first and overwrites only the ones above the threshold. The environment variable `PIXSAME_UPDATE_IMAGES` (`true` or `failures-only`) overrides it for one run. Vitest's `--update` flag does not change baselines of `matchImage`. |
-| `title`                  | test title path joined by spaces    | Screenshot name; repeated names within a test get `_#0`, `_#1`, ...                                                                                                                                                                                                                                               |
-| `matchAgainstPath`       |                                     | Compare against this file instead of the derived baseline path (never token-expanded).                                                                                                                                                                                                                            |
-| `screenshotConfig`       | `{}`                                | Passed to `page.screenshot()` of `vitest/browser`, e.g. `{ mask: [...] }` with the Playwright provider. Set it per call when it holds locators or elements.                                                                                                                                                       |
-| `deterministicRendering` | `true`                              | Disables CSS animations and hides the caret for the screenshot (`animations: 'disabled'`, `caret: 'hide'`). Only with the Playwright provider; other providers have no such options.                                                                                                                              |
-| `analysis`               | `true`                              | Describe what changed when a comparison finds differences, e.g. "One element moved down by 40 px. Changed: added div.promo \"Free shipping\"." The sentence is part of the failure message and is recorded in the run manifest as `extra.pixsame.analysis`. It never changes whether the comparison passes.       |
-| `manifestPath`           | see above                           | Only in `visualRegression()`. Where the run manifest goes; `false` turns it off.                                                                                                                                                                                                                                  |
+| option                   | default                             | meaning                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `imagesPath`             | `'{spec_path}/__image_snapshots__'` | Where baselines live; relative paths resolve against the project `root`. Tokens: `{spec_path}` (directory of the test file, whole segment only), `{platform}` (`{os}-{browser}`), `{os}` (`linux`, `darwin`, `win32`: the system Vitest runs on), `{browser}` (the browser of the instance, e.g. `chromium`), `{project}` (the name of the Vitest project; an instance without a name is named after its browser). |
+| `maxDiffThreshold`       | `0.01`                              | Maximum share of differing pixels, 0..1.                                                                                                                                                                                                                                                                                                                                                                           |
+| `diffConfig`             | `{}`                                | [pixelmatch options](https://github.com/mapbox/pixelmatch#pixelmatchimg1-img2-output-width-height-options); `includeAA: false` unless you say otherwise.                                                                                                                                                                                                                                                           |
+| `createMissingImages`    | `true`                              | Create the baseline from the first screenshot instead of failing.                                                                                                                                                                                                                                                                                                                                                  |
+| `updateImages`           | `false`                             | `true` overwrites every baseline without comparing; `'failures-only'` compares first and overwrites only the ones above the threshold. The environment variable `PIXSAME_UPDATE_IMAGES` (`true` or `failures-only`) overrides it for one run. Vitest's `--update` flag does not change baselines of `matchImage`.                                                                                                  |
+| `title`                  | test title path joined by spaces    | Screenshot name; repeated names within a test get `_#0`, `_#1`, ...                                                                                                                                                                                                                                                                                                                                                |
+| `matchAgainstPath`       |                                     | Compare against this `.png` file instead of the derived baseline path (never token-expanded).                                                                                                                                                                                                                                                                                                                      |
+| `screenshotConfig`       | `{}`                                | Passed to `page.screenshot()` of `vitest/browser`, e.g. `{ mask: [...] }` with the Playwright provider. Set it per call when it holds locators or elements.                                                                                                                                                                                                                                                        |
+| `deterministicRendering` | `true`                              | Disables CSS animations and hides the caret for the screenshot (`animations: 'disabled'`, `caret: 'hide'`). Only with the Playwright provider; other providers have no such options.                                                                                                                                                                                                                               |
+| `analysis`               | `true`                              | Describe what changed when a comparison finds differences, e.g. "One element moved down by 40 px. Changed: added div.promo \"Free shipping\"." The sentence is part of the failure message and is recorded in the run manifest as `extra.pixsame.analysis`. It never changes whether the comparison passes.                                                                                                        |
+| `manifestPath`           | see above                           | Only in `visualRegression()`. Where the run manifest goes; `false` turns it off.                                                                                                                                                                                                                                                                                                                                   |
 
 Screenshots are taken at the device scale factor of the browser context; nothing is rescaled.
 
@@ -116,11 +118,13 @@ visualRegression({
 });
 ```
 
+Two instances of the same browser, for example a desktop and a mobile viewport, need names (`instances: [{ browser: 'chromium', name: 'mobile', ... }]`) and `{project}` in `imagesPath`. The manifest then records the name as the `variant` of each entry.
+
 Screenshots differ between operating systems too. If you create baselines on macOS and compare on Linux CI, expect differences in text rendering. `{os}` keeps them apart; running the tests in one container image everywhere removes the difference.
 
 ## Run manifest
 
-Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin and the Playwright package. Each Vitest project (each browser instance) writes `test-results/visual-regression-manifest.vitest.<project>.json` in its `root`. Add `test-results` to `.gitignore`. Use `manifestPath` to write the manifest elsewhere (each project still gets its own suffix) or `false` to turn it off.
+Every comparison is recorded in a manifest, an open JSON format documented at [visual-regression.dev/manifest](https://visual-regression.dev/manifest) and shared with the Cypress plugin and the Playwright package. Each Vitest project (each browser instance) writes `test-results/visual-regression-manifest.vitest.<project>.json` in its `root`. A sharded run (`--shard=1/3`) adds `.shard-1-of-3` to the name, so the shards can be uploaded together. A run starts by removing the manifests its projects wrote before. Add `test-results` to `.gitignore`. Use `manifestPath` to write the manifest elsewhere (each project still gets its own suffix) or `false` to turn it off.
 
 On CI, upload the manifests and the `__image_snapshots__` folders in one artifact, so the images keep their place relative to the manifest. On GitHub Actions, with tests in `src`:
 

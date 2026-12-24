@@ -63,6 +63,12 @@ describe('manifestLabelFor', () => {
     expect(manifestLabelFor('', 'firefox')).toBe('firefox');
     expect(manifestLabelFor('()', '')).toBe('default');
   });
+
+  it('adds the shard of a sharded run', () => {
+    expect(manifestLabelFor('', 'chromium', { index: 1, count: 3 })).toBe(
+      'chromium.shard-1-of-3',
+    );
+  });
 });
 
 describe('manifestPathFor', () => {

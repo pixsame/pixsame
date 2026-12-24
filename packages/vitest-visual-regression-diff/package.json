@@ -51,7 +51,6 @@
   "devDependencies": {
     "@frsource/prettier-config": "^1.11.0",
     "@types/node": "26.6.12",
-    "@types/tmp": "0.2.6",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "del-cli": "7.0.0",

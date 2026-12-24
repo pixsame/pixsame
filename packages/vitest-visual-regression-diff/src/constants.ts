@@ -23,6 +23,8 @@ export const PATH_VARIABLES = {
   os: '{os}',
   /** The browser of the Vitest browser instance, e.g. `chromium`, `firefox` or `webkit` */
   browser: '{browser}',
+  /** The name of the Vitest project; a browser instance without a name is named after its browser */
+  project: '{project}',
   unixSystemRootPath: '{unix_system_root_path}',
   winSystemRootPath: '{win_system_root_path}',
 } as const;

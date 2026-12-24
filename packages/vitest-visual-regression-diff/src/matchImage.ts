@@ -85,6 +85,8 @@ export type MatchImageEnv = {
   /** Absolute path of the test file. */
   testPath: string;
   browser: { name: string; version?: string; headless: boolean };
+  /** The Vitest project's name; empty for an unnamed project. */
+  projectName: string;
   renderer: ManifestRenderer;
   comparer: Comparer;
   /** The options passed to the plugin. */
@@ -112,13 +114,21 @@ export const runMatchImage = async (
     imagesPath: cfg.imagesPath,
     specPath: toPosix(path.relative(rootDir, env.testPath)),
     rootDir,
-    pathVariables: { os: process.platform, browser: env.browser.name },
+    pathVariables: {
+      os: process.platform,
+      browser: env.browser.name,
+      project: env.projectName || env.browser.name,
+    },
   });
   const name = screenshotName(payload.title, payload.index);
   const actualPath = path.join(dir, `${name}${FILE_SUFFIX.actual}.png`);
   const baselinePath = cfg.matchAgainstPath
     ? path.resolve(rootDir, cfg.matchAgainstPath)
     : path.join(dir, `${name}.png`);
+  if (path.extname(baselinePath).toLowerCase() !== '.png')
+    throw new Error(
+      `[pixsame] matchAgainstPath has to point to a .png file, got "${cfg.matchAgainstPath}".`,
+    );
   // the paths come from test code that runs in the browser
   env.assertAccess(actualPath);
   env.assertAccess(baselinePath);
@@ -159,6 +169,11 @@ export const runMatchImage = async (
           },
           viewport: payload.viewport,
         },
+        // two instances of one browser (say, two viewports) are told apart by name
+        ...(env.projectName &&
+          env.projectName !== env.browser.name && {
+            variant: env.projectName,
+          }),
         extra: { pixsame: { options: toManifestOptions(cfg) } },
         entry: { renderer: env.renderer },
       },

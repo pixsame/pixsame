@@ -55,6 +55,8 @@ export type CompareInput = {
   test?: { filePath: string; titlePath: string[]; retry: number };
   /** What the screenshot shows, where it differs from the run's `target`. */
   target?: ManifestTarget;
+  /** Tells apart screenshots of one name and one target, e.g. two projects that use the same browser. */
+  variant?: string;
   /** Entry `extra` the comparer cannot know, e.g. the resolved `matchImage` options under `pixsame.options`. */
   extra?: ManifestExtra;
   /** Entry fields the comparer cannot know: the `renderer`. */
@@ -237,6 +239,7 @@ export const compareImages = async (
         },
         test: cfg.test,
         target: cfg.target,
+        ...(cfg.variant && { variant: cfg.variant }),
         extra: cfg.extra,
         entry: cfg.entry,
         options: {
