@@ -161,7 +161,7 @@
     "crumb": "Fixierter Renderer",
     "title": "Ein Ökosystem für visuelle Regression.",
     "body": "pixsame ist eine wachsende Sammlung offener Tools, die visuelle Regressionstests verlässlich machen: ein gemeinsames Format, ein Renderer, Review im Pull Request. Das Cypress-Plugin, das Playwright-Plugin und das Manifest sind heute verfügbar, der Rest folgt.",
-    "status": "Cypress- und Playwright-Plugin: verfügbar · der Rest: demnächst",
+    "status": "Cypress-, Playwright- und Vitest-Plugin: verfügbar · der Rest: demnächst",
     "start": "Plugin installieren",
     "stats": {
       "manifest": {
@@ -169,8 +169,8 @@
         "label": "Offenes Manifest-Format"
       },
       "runners": {
-        "value": "2",
-        "label": "Runner heute: Cypress und Playwright. Vitest folgt"
+        "value": "3",
+        "label": "Runner heute: Cypress, Playwright und Vitest"
       },
       "license": {
         "value": "MIT",
@@ -220,7 +220,7 @@
       },
       "vitest": {
         "name": "Vitest runner",
-        "body": "Dieselbe Vergleichs-Engine und dasselbe Manifest für den Vitest-Browser-Modus. Baselines bleiben in Ihrem Repo."
+        "body": "Dieselbe Vergleichs-Engine und dasselbe Manifest für den Vitest-Browser-Modus. Baselines bleiben in Ihrem Repo. Heute verfügbar."
       }
     },
     "available": "Verfügbar"
@@ -240,13 +240,6 @@
       "b1": "Server-Renderer für byte-identische Screenshots",
       "b2": "Online-Manager für Bilder, Diffs und Baselines",
       "b3": "KI-Auto-Evaluator für Routineänderungen (Enterprise, begrenzt in Team)"
-    },
-    "vitest": {
-      "title": "Visuelle Regression für Vitest.",
-      "body": "Dieselbe Vergleichs-Engine und dasselbe Manifest wie das Cypress-Plugin, für Vitest-Projekte. Baselines bleiben in Ihrem Repo.",
-      "b1": "Baselines im eigenen Repository",
-      "b2": "Ein Diff erscheint, wenn sich Screenshots ändern",
-      "b3": "Schreibt das gemeinsame Run-Manifest"
     }
   },
   "waitlist": {
@@ -325,6 +318,12 @@
     "eyebrow": "Open Source · MIT · Playwright",
     "title": "Visuelle Regression für Playwright.",
     "body": "Rufen Sie matchImage in jedem Test auf. Es macht einen Screenshot, vergleicht ihn mit der Baseline vom letzten Mal und sagt bei Abweichungen, was sich geändert hat, und hängt das Diff an den Playwright-Report an. Der Browser kann in Docker laufen, sodass lokale und CI-Screenshots übereinstimmen."
+  },
+  "vitest": {
+    "crumb": "Vitest-Plugin",
+    "eyebrow": "Open Source · MIT · Vitest",
+    "title": "Visuelle Regression für Vitest.",
+    "body": "Rufen Sie matchImage in einem Test im Browser-Modus auf. Es macht einen Screenshot, vergleicht ihn mit der Baseline vom letzten Mal und sagt bei Abweichungen, was sich geändert hat. Es schreibt dasselbe Manifest wie die Plugins für Cypress und Playwright."
   },
   "changelogs": {
     "title": "Changelogs",

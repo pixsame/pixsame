@@ -161,7 +161,7 @@
     "crumb": "Przypięty renderer",
     "title": "Jeden ekosystem dla regresji wizualnej.",
     "body": "pixsame to rosnący zestaw otwartych narzędzi, dzięki którym testy regresji wizualnej można traktować poważnie: wspólny format, renderer i przegląd w pull requeście. Wtyczka do Cypressa, wtyczka do Playwright i manifest są dostępne już dziś, reszta jest w drodze.",
-    "status": "Wtyczki do Cypressa i Playwright: dostępne · reszta: wkrótce",
+    "status": "Wtyczki do Cypressa, Playwright i Vitest: dostępne · reszta: wkrótce",
     "start": "Zainstaluj wtyczkę",
     "stats": {
       "manifest": {
@@ -169,8 +169,8 @@
         "label": "Otwarty format manifestu"
       },
       "runners": {
-        "value": "2",
-        "label": "Runnery dziś: Cypress i Playwright. Vitest w kolejce"
+        "value": "3",
+        "label": "Runnery dziś: Cypress, Playwright i Vitest"
       },
       "license": {
         "value": "MIT",
@@ -220,7 +220,7 @@
       },
       "vitest": {
         "name": "Vitest runner",
-        "body": "Ten sam silnik porównań i manifest, dla trybu przeglądarkowego Vitest. Wzorce zostają w Twoim repozytorium."
+        "body": "Ten sam silnik porównań i manifest, dla trybu przeglądarkowego Vitest. Wzorce zostają w Twoim repozytorium. Dostępne już dziś."
       }
     },
     "available": "Dostępne"
@@ -240,13 +240,6 @@
       "b1": "Serwerowy renderer dla zrzutów identycznych co do bajta",
       "b2": "Internetowy menedżer obrazów, różnic i wzorców",
       "b3": "AI auto-evaluator dla rutynowych zmian (Enterprise, ograniczony w Team)"
-    },
-    "vitest": {
-      "title": "Regresja wizualna dla Vitest.",
-      "body": "Ten sam silnik porównań i manifest co we wtyczce Cypress, dla projektów Vitest. Wzorce zostają w Twoim repozytorium.",
-      "b1": "Wzorce przechowywane w repozytorium",
-      "b2": "Różnice pokazywane, gdy zrzuty się zmienią",
-      "b3": "Zapisuje manifest przebiegu testów używając wspólnego formatu"
     }
   },
   "waitlist": {
@@ -325,6 +318,12 @@
     "eyebrow": "Open source · MIT · Playwright",
     "title": "Regresja wizualna dla Playwrighta.",
     "body": "Wywołaj matchImage w dowolnym teście. Zrobi zrzut ekranu i porówna go ze wzorcem z poprzedniego uruchomienia, a gdy się różnią, powie, co się zmieniło, i dołączy diff do raportu Playwrighta. Przeglądarka może działać w Dockerze, dzięki czemu zrzuty lokalne i z CI się zgadzają."
+  },
+  "vitest": {
+    "crumb": "Wtyczka do Vitest",
+    "eyebrow": "Open source · MIT · Vitest",
+    "title": "Regresja wizualna dla Vitest.",
+    "body": "Funkcję matchImage wywołuje się w teście w trybie przeglądarkowym. Robi ona zrzut ekranu i porównuje go ze wzorcem z poprzedniego uruchomienia, a gdy się różnią, mówi, co się zmieniło. Zapisuje ten sam manifest co wtyczki do Cypressa i Playwrighta."
   },
   "changelogs": {
     "title": "Listy zmian",

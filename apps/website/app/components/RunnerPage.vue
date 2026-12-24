@@ -4,13 +4,15 @@
 // in the plugin package; a locale without one falls back to English (noindex), an unreviewed one shows a notice.
 import { README_LOCALES } from '~~/scripts/readme-locales.mjs';
 
-const props = defineProps<{ runner: 'cypress' | 'playwright' }>();
+const props = defineProps<{ runner: 'cypress' | 'playwright' | 'vitest' }>();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const isCypress = props.runner === 'cypress';
-const npmPackage = isCypress
-  ? '@pixsame/cypress-plugin-visual-regression-diff'
-  : '@pixsame/playwright-visual-regression-diff';
+const npmPackage = {
+  cypress: '@pixsame/cypress-plugin-visual-regression-diff',
+  playwright: '@pixsame/playwright-visual-regression-diff',
+  vitest: '@pixsame/vitest-visual-regression-diff',
+}[props.runner];
 useSeoMeta({
   title: () => t(`${props.runner}.title`),
   description: () => t(`${props.runner}.body`),
@@ -20,7 +22,9 @@ const { data: page } = await useAsyncData(
   () => `readme:${props.runner}:${locale.value}`,
   async () => {
     if (!isCypress) {
-      const doc = await queryCollection('readmePlaywright').first();
+      const doc = await queryCollection(
+        props.runner === 'vitest' ? 'readmeVitest' : 'readmePlaywright',
+      ).first();
       return doc ? { ...doc, fallback: locale.value !== 'en' } : null;
     }
     const suffix = (README_LOCALES as Record<string, string>)[locale.value];

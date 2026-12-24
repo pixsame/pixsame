@@ -161,7 +161,7 @@
     "crumb": "固定渲染器",
     "title": "面向视觉回归的统一生态。",
     "body": "pixsame 是一组不断壮大的开源工具，让视觉回归测试值得信赖：共享的格式、渲染器，以及在 Pull Request 中完成审查。Cypress 插件、Playwright 插件和清单现已可用，其余部分正在路上。",
-    "status": "Cypress 和 Playwright 插件：已提供 · 其余：即将推出",
+    "status": "Cypress、Playwright 和 Vitest 插件：已提供 · 其余：即将推出",
     "start": "安装插件",
     "stats": {
       "manifest": {
@@ -169,8 +169,8 @@
         "label": "开放的清单格式"
       },
       "runners": {
-        "value": "2",
-        "label": "运行器：现有 Cypress 和 Playwright，下一个是 Vitest"
+        "value": "3",
+        "label": "运行器：现有 Cypress、Playwright 和 Vitest"
       },
       "license": {
         "value": "MIT",
@@ -220,7 +220,7 @@
       },
       "vitest": {
         "name": "Vitest runner",
-        "body": "相同的比较引擎和清单，用于 Vitest 浏览器模式。基线保留在你的仓库中。"
+        "body": "相同的比较引擎和清单，用于 Vitest 浏览器模式。基线保留在你的仓库中。现已可用。"
       }
     },
     "available": "已提供"
@@ -240,13 +240,6 @@
       "b1": "服务器渲染器，截图逐字节一致",
       "b2": "在线图像、差异与基线管理器",
       "b3": "AI auto-evaluator 自动处理常规变更（企业版提供，团队版有限额）"
-    },
-    "vitest": {
-      "title": "面向 Vitest 的视觉回归。",
-      "body": "与 Cypress 插件相同的比较引擎和清单，用于 Vitest 项目。基线保留在你的仓库中。",
-      "b1": "基线保存在你的仓库",
-      "b2": "截图变化时显示差异",
-      "b3": "写出共享的运行清单"
     }
   },
   "waitlist": {
@@ -325,6 +318,12 @@
     "eyebrow": "开源 · MIT · Playwright",
     "title": "面向 Playwright 的视觉回归。",
     "body": "在任意测试中调用 matchImage。它会截图并与上次的基线比较，出现差异时说明发生了什么变化，并把差异附加到 Playwright 报告中。浏览器可以在 Docker 中运行，让本地和 CI 的截图保持一致。"
+  },
+  "vitest": {
+    "crumb": "Vitest 插件",
+    "eyebrow": "开源 · MIT · Vitest",
+    "title": "面向 Vitest 的视觉回归。",
+    "body": "在浏览器模式的测试中调用 matchImage。它会截图并与上次的基线比较，出现差异时说明发生了什么变化。它写出的清单与 Cypress 和 Playwright 插件相同。"
   },
   "changelogs": {
     "title": "更新日志",

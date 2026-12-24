@@ -279,6 +279,31 @@ test('translated docs are indexable, in their language, and flagged as unreviewe
   );
 });
 
+test('the Vitest plugin page renders the package README, with no waitlist form', async ({
+  page,
+}) => {
+  await page.goto('/vitest/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Visual regression for Vitest.',
+  );
+  await expect(page.getByRole('heading', { name: 'Install' })).toBeVisible();
+  await expect(page.locator('article')).toContainText(
+    '@pixsame/vitest-visual-regression-diff/browser',
+  );
+  await expect(page.getByRole('heading', { name: 'Development' })).toHaveCount(
+    0,
+  );
+  await expect(page.locator('body')).not.toContainText('Notify me');
+  // no translation of this README yet: other locales show the English text, not indexed
+  await page.goto('/pl/vitest/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Regresja wizualna dla Vitest.',
+  );
+  await expect(
+    page.locator('meta[name="robots"][content*="noindex"]'),
+  ).toHaveCount(1);
+});
+
 test('the Cypress plugin page renders the package README without the GitHub-only parts', async ({
   page,
 }) => {

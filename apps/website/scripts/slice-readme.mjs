@@ -58,3 +58,6 @@ export const slicePlaywrightReadme = (markdown) => {
     throw new Error('README.md: "## Why not" heading not found');
   return markdown.slice(start, end === -1 ? undefined : end);
 };
+
+// The Vitest plugin page: the Vitest package README has the same sections, so it is cut the same way.
+export const sliceVitestReadme = slicePlaywrightReadme;
