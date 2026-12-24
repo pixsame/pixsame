@@ -3,7 +3,7 @@ title: Privacy Policy
 description: What pixsame.com collects, why, who processes it and how long we keep it.
 ---
 
-Last updated: 24 December 2026
+Last updated: 17 October 2026
 
 ## Who we are
 
@@ -60,7 +60,7 @@ Giving us your data is voluntary. Without it, we cannot answer you or add you to
 
 The open-source plugins (Cypress, Playwright) run locally or in your CI and **currently send nothing to us**: no telemetry, no analytics. If we ever add telemetry, it will be opt-in, off by default, described in the README (what is sent, why, how to switch it off), and this policy will be updated before it ships.
 
-The hosted GitHub App is available at github.pixsame.com. What it stores and for how long is described in [Privacy and data](/docs/integrations/github-app-privacy). The hosted platform is not available yet. When it launches, it will have its own terms and privacy information, published here first.
+The hosted GitHub App and platform are not available yet. When they launch, they will have their own terms and privacy information, published here first.
 
 ## Changes
 
