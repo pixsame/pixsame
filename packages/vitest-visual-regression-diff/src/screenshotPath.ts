@@ -1,7 +1,7 @@
 import path from 'node:path';
+import { fitFileName } from '@pixsame/analysis';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants.js';
-import { fitFileName } from './fileName.utils.js';
 
 /** What `{platform}`, `{os}`, `{browser}` and `{project}` expand to. */
 export type PathVariables = { os: string; browser: string; project: string };

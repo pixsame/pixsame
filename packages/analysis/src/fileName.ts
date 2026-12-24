@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 
 /**
- * The longest file name the common file systems take: 255 bytes on ext4 and
- * APFS. NTFS takes 255 UTF-16 units, which is never fewer characters than 255
- * bytes of UTF-8.
+ * The longest file name every common file system takes: ext4 allows 255
+ * bytes, NTFS and APFS 255 UTF-16 units. A name of 255 bytes of UTF-8 is
+ * never more than 255 units, so the byte limit is safe on all three, and the
+ * same title gets the same name on every system.
  */
 const MAX_FILE_NAME_BYTES = 255;
 

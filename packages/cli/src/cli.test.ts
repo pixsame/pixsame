@@ -230,6 +230,9 @@ describe('pixsame baselines --update', () => {
   it('takes --runner vitest for a config that does not name the package, and offers only the runners found', async () => {
     await put('vitest.config.ts');
     await put('snapshots/a.png', png());
+    const hint = session(undefined);
+    expect(await run(['baselines', '--update', '--yes'], hint.io)).toBe(2);
+    expect(hint.text()).toContain('pass --runner vitest');
     const forced = session(undefined);
     await run(
       ['baselines', '--update', '--yes', '--runner', 'vitest'],

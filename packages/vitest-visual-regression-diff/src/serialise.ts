@@ -6,8 +6,8 @@ type LocatorLike = { selector: string; element: () => unknown };
 type ElementLike = {
   nodeType: number;
   tagName: string;
-  id?: string;
-  classList?: Iterable<string>;
+  // the attributes, not `element.id`: a form control named `id` shadows that property
+  getAttribute?: (name: string) => string | null;
 };
 
 const isLocator = (value: object): value is LocatorLike =>
@@ -19,12 +19,15 @@ const isElement = (value: object): value is ElementLike =>
   typeof (value as ElementLike).tagName === 'string';
 
 /** `button#buy.primary.large`: enough to recognise the element in a manifest; not a unique selector. */
-const describeElement = ({ tagName, id, classList }: ElementLike) =>
-  [
-    tagName.toLowerCase(),
+const describeElement = (element: ElementLike) => {
+  const id = element.getAttribute?.('id');
+  const classes = element.getAttribute?.('class')?.split(/\s+/) ?? [];
+  return [
+    element.tagName.toLowerCase(),
     id ? `#${id}` : '',
-    ...[...(classList ?? [])].map((name) => `.${name}`),
+    ...classes.filter(Boolean).map((name) => `.${name}`),
   ].join('');
+};
 
 const isPlain = (value: object) => {
   const proto: unknown = Object.getPrototypeOf(value);
@@ -42,8 +45,12 @@ const isPlain = (value: object) => {
  * - a locator of `vitest/browser`: `{ locator: '<its selector>' }`;
  * - a DOM element: `{ element: 'button#buy.primary' }` (tag, id, classes);
  * - anything else is named and not copied: `'[function]'`, `'[symbol]'`,
- *   `'[bigint]'`, `'[number NaN]'`, `'[object Date]'`, `'[circular]'` for a
+ *   `'[bigint]'`, `'[number NaN]'` and `'[number Infinity]'`, any other
+ *   object by its class tag (`'[object Date]'`, `'[object Map]'`, and
+ *   `'[object Object]'` for an instance of a class), `'[circular]'` for a
  *   value inside itself and `'[too deep]'` below 8 levels.
+ *
+ * Keys that are symbols are not enumerated, like in JSON.
  */
 export const serialisable = (value: unknown, path: object[] = []): unknown => {
   if (value === null || value === undefined) return value;

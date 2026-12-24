@@ -19,4 +19,6 @@ npx pixsame baselines
 npx pixsame baselines --update
 ```
 
+`vitest.config.*` 或 `vite.config.*` 只有在其中提到 `@pixsame/vitest-visual-regression-diff` 時才算數；否則請傳入 `--runner vitest`。
+
 這次執行會取代每一張基準圖，與 `pluginVisualRegressionUpdateImages=true` 相同。加上 `--failures-only` 則只取代失敗的基準圖。接著提交結果。

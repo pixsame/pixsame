@@ -41,6 +41,11 @@ export const detectRunners = (dir: string): Runner[] =>
     }),
   );
 
+/** A Vitest or Vite config is in `dir` but does not name the pixsame package, so it was not counted. */
+export const hasOtherVitestConfig = (dir: string): boolean =>
+  !detectRunners(dir).includes('vitest') &&
+  CONFIG.vitest.some((name) => existsSync(path.join(dir, name)));
+
 /** How to run a package's binary with the project's package manager, from its lockfile. */
 export const execPrefix = (dir: string): string[] => {
   for (let at = path.resolve(dir); ; at = path.dirname(at)) {

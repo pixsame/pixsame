@@ -17,6 +17,7 @@ import {
   rendererFor,
 } from './manifest.utils.js';
 import { runMatchImage } from './matchImage.js';
+import { serialisable } from './serialise.js';
 import type {
   MatchImagePayload,
   MatchImageResponse,
@@ -38,6 +39,26 @@ export const runtimeModuleSource = ({
     `export const globalOptions = ${JSON.stringify({ screenshotConfig, deterministicRendering, analysis })};`,
     `export const snapshotLayout = ${snapshotLayout.toString()};`,
   ].join('\n');
+
+/**
+ * The global `screenshotConfig` reaches the browser as JSON. A function, a
+ * `Date` or `NaN` would be dropped or changed on the way without a word, so
+ * it is refused here; such a value can be passed per call.
+ */
+export const assertPlainJson = (screenshotConfig: unknown) => {
+  if (screenshotConfig === undefined) return;
+  const asJson = () => {
+    try {
+      return JSON.stringify(screenshotConfig);
+    } catch {
+      return undefined; // a bigint or a value inside itself
+    }
+  };
+  if (JSON.stringify(serialisable(screenshotConfig)) !== asJson())
+    throw new Error(
+      '[pixsame] `screenshotConfig` of visualRegression() has to be plain JSON (strings, numbers, booleans, null, arrays and plain objects): it is sent to the browser. Pass other values in the `screenshotConfig` of a matchImage call.',
+    );
+};
 
 /** Runs the jobs of one key one after another, in the order they were asked for. */
 export const createSerializer = () => {
@@ -107,6 +128,7 @@ export const visualRegression = (
   let noticed = false;
   const closing = new WeakSet<object>();
   const { manifestPath, ...matchImageOptions } = options;
+  assertPlainJson(matchImageOptions.screenshotConfig);
 
   const manifestFileOf = (project: TestProject) =>
     manifestPathFor(manifestPath, {

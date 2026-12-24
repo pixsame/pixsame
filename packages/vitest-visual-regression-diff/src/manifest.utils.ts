@@ -98,7 +98,7 @@ export type ResolvedMatchImageOptions = {
   updateImages: boolean | 'failures-only';
   title?: string;
   matchAgainstPath?: string;
-  /** The screenshot options; only JSON-serialisable keys are recorded. */
+  /** The screenshot options, as `serialisable` made them for the manifest. */
   screenshotConfig: object;
 };
 

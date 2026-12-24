@@ -8,6 +8,7 @@ import { snap, SNAP_HELP } from './snap/snap';
 import {
   cypressVersionOf,
   detectRunners,
+  hasOtherVitestConfig,
   isRunner,
   RUNNERS,
   show,
@@ -45,7 +46,8 @@ ${SNAP_HELP}
 ${INIT_HELP}
 
 Run baselines in the directory with cypress.config.*, playwright.config.* or
-vitest.config.*.
+vitest.config.* (or vite.config.*). A Vitest or Vite config counts only when it
+names @pixsame/vitest-visual-regression-diff; otherwise pass --runner vitest.
 `;
 
 export type { Io } from './io';
@@ -137,13 +139,13 @@ const resolveTarget = async (flags: Flags, io: Io) => {
   let dir = path.resolve(io.cwd, flags.dir ?? '.');
   let found = detectRunners(dir);
   while (found.length === 0 && !flags.runner) {
-    if (!io.ask)
-      throw need(
-        `No Cypress, Playwright or Vitest config in ${dir}`,
-        '--dir <path> or --runner',
-      );
+    // a Vitest config for unit tests is common, so it only counts with the package in it
+    const missing = hasOtherVitestConfig(dir)
+      ? `No Cypress or Playwright config in ${dir}, and the Vitest config there does not name @pixsame/vitest-visual-regression-diff (if it is the one, pass --runner vitest)`
+      : `No Cypress, Playwright or Vitest config in ${dir}`;
+    if (!io.ask) throw need(missing, '--dir <path> or --runner');
     const answer = await io.ask(
-      `No Cypress, Playwright or Vitest config in ${dir}.\nPath to the directory that has it (empty to cancel):`,
+      `${missing}.\nPath to the directory that has it (empty to cancel):`,
     );
     if (!answer) throw new Stop('Cancelled.');
     dir = path.resolve(io.cwd, answer);

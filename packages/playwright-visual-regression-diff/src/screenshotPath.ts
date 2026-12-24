@@ -1,7 +1,8 @@
+import fs from 'fs';
 import path from 'path';
+import { fitFileName } from '@pixsame/analysis';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants';
-import { fitFileName } from './fileName.utils';
 import { targetPlatformFor } from './manifest.utils';
 
 /** What `{platform}`, `{os}` and `{browser}` expand to. `browser` is the browser that rendered the screenshot, `os` the system that browser runs on. */
@@ -87,7 +88,14 @@ export class ScreenshotNamer {
     const stem = path.join(dir, fitFileName(sanitize(title), '', title));
     const n = (this.counters.get(stem) ?? -1) + 1;
     this.counters.set(stem, n);
-    // a name the file system would refuse is shortened, see `fitFileName`
-    return fitFileName(sanitize(title), `_#${n}`, title);
+    const before = `${sanitize(title)}_#${n}`;
+    // a name the file system could refuse is shortened, see `fitFileName`
+    const name = fitFileName(sanitize(title), `_#${n}`, title);
+    // Before names were shortened, some of them still worked: up to 251 bytes
+    // as long as the comparison passed, and more where the file system counts
+    // characters. A baseline saved under such a name keeps it.
+    return name !== before && fs.existsSync(path.join(dir, `${before}.png`))
+      ? before
+      : name;
   }
 }

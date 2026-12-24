@@ -18,4 +18,6 @@ Then let the CLI run your tests once so the runner replaces them. Run it in the 
 npx pixsame baselines --update
 ```
 
+A `vitest.config.*` or `vite.config.*` counts only when it names `@pixsame/vitest-visual-regression-diff`; otherwise pass `--runner vitest`.
+
 It replaces every baseline in that run, like `pluginVisualRegressionUpdateImages=true`. Add `--failures-only` to replace only the failing ones. Commit the result.

@@ -9,8 +9,10 @@ const locator = (selector: string) => ({
 const element = (tagName: string, id = '', classes: string[] = []) => ({
   nodeType: 1,
   tagName,
-  id,
-  classList: classes,
+  // what a form with a control named `id` has in place of its id
+  id: { nodeType: 1, tagName: 'INPUT' },
+  getAttribute: (name: string) =>
+    ({ id: id || null, class: classes.join('  ') || null })[name] ?? null,
   ownerDocument: {},
 });
 

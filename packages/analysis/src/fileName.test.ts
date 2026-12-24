@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitFileName, MAX_NAME_BYTES } from './fileName.utils.js';
+import { fitFileName, MAX_NAME_BYTES } from './fileName';
 
 const bytes = (text: string) => Buffer.byteLength(text, 'utf8');
 
@@ -59,17 +59,5 @@ describe('fitFileName', () => {
     );
     expect(new Set(names).size).toBe(4);
     for (const name of names) expect(bytes(name)).toBe(MAX_NAME_BYTES);
-  });
-});
-
-describe('the copy in the Playwright package', () => {
-  it('is the same file, so both packages name files the same way', async () => {
-    const fs = await import('node:fs');
-    const here = new URL('./fileName.utils.ts', import.meta.url);
-    const there = new URL(
-      '../../playwright-visual-regression-diff/src/fileName.utils.ts',
-      import.meta.url,
-    );
-    expect(fs.readFileSync(there, 'utf8')).toBe(fs.readFileSync(here, 'utf8'));
   });
 });

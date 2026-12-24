@@ -312,6 +312,26 @@ describe('runtimeModuleSource', () => {
   });
 });
 
+describe('the global screenshotConfig', () => {
+  it('takes plain JSON, nested', () => {
+    expect(() =>
+      visualRegression({
+        screenshotConfig: { scale: 'css', clip: { x: 0, y: 0 }, style: ['a'] },
+      } as VisualRegressionOptions),
+    ).not.toThrow();
+    expect(() => visualRegression()).not.toThrow();
+  });
+
+  it('refuses what would be dropped or changed on the way to the browser', () => {
+    for (const value of [() => 1, new Date(0), Number.NaN, 10n, new Map()])
+      expect(() =>
+        visualRegression({
+          screenshotConfig: { scale: 'css', nested: [{ value }] },
+        } as VisualRegressionOptions),
+      ).toThrow(/has to be plain JSON/);
+  });
+});
+
 describe('createSerializer', () => {
   it('runs the jobs of one key in order, and the keys side by side', async () => {
     const serialize = createSerializer();

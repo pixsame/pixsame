@@ -19,4 +19,6 @@ Potem pozwól CLI uruchomić testy raz, żeby runner zastąpił baseline'y. Uruc
 npx pixsame baselines --update
 ```
 
+Plik `vitest.config.*` lub `vite.config.*` liczy się tylko wtedy, gdy wymienia `@pixsame/vitest-visual-regression-diff`; w innym przypadku należy podać `--runner vitest`.
+
 Zastępuje to wszystkie baseline'y w tym przebiegu, tak jak `pluginVisualRegressionUpdateImages=true`. Dodaj `--failures-only`, żeby zastąpić tylko te, które nie przechodzą. Zatwierdź wynik.

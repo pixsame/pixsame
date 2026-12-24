@@ -19,4 +19,6 @@ Lassen Sie dann die CLI Ihre Tests einmal laufen, damit der Runner sie ersetzt. 
 npx pixsame baselines --update
 ```
 
+Eine `vitest.config.*` oder `vite.config.*` zählt nur, wenn sie `@pixsame/vitest-visual-regression-diff` nennt; sonst übergeben Sie `--runner vitest`.
+
 Dabei wird jede Baseline in diesem Lauf ersetzt, wie bei `pluginVisualRegressionUpdateImages=true`. Mit `--failures-only` werden nur die fehlschlagenden ersetzt. Committen Sie das Ergebnis.
