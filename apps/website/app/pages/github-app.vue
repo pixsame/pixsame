@@ -168,7 +168,7 @@ const safe = ['write', 'paths', 'bound', 'dirs'] as const;
         <li>
           <AvailabilityCard
             to="/vitest"
-            :available="false"
+            available
             :title="t('pricing.oss.vitest')"
             :body="t('pricing.oss.vitestBody')"
           />

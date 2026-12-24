@@ -23,7 +23,7 @@ A reviewer approves with a button on a check, or by commenting `/pixsame approve
 ## Works with
 
 - [Cypress plugin](/docs/integrations/cypress-plugin) and [Playwright plugin](/docs/integrations/playwright-reporter): both write the manifest.
-- [Vitest](/docs/integrations/vitest): coming. It will write the same manifest.
+- [Vitest plugin](/docs/integrations/vitest): writes the same manifest.
 - Any other tool that writes the [manifest](/docs/reference/manifest).
 
 ## Install

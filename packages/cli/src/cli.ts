@@ -8,6 +8,9 @@ import { snap, SNAP_HELP } from './snap/snap';
 import {
   cypressVersionOf,
   detectRunners,
+  hasOtherVitestConfig,
+  isRunner,
+  RUNNERS,
   show,
   updatePlan,
   type Plan,
@@ -22,7 +25,8 @@ Commands:
     --update           Run your tests once so the runner replaces them
     --failures-only    With --update: replace only the baselines that fail
     --yes              With --update: do not ask before running
-    --runner <name>    cypress or playwright (default: found from the config)
+    --runner <name>    cypress, playwright or vitest (default: found from the
+                       config)
     --dir <path>       The directory with the runner config (default: here)
     --cypress-version  Cypress version, when it is not installed there
     --json             Print the report as JSON
@@ -41,7 +45,9 @@ ${SNAP_HELP}
 
 ${INIT_HELP}
 
-Run baselines in the directory with cypress.config.* or playwright.config.*.
+Run baselines in the directory with cypress.config.*, playwright.config.* or
+vitest.config.* (or vite.config.*). A Vitest or Vite config counts only when it
+names @pixsame/vitest-visual-regression-diff; otherwise pass --runner vitest.
 `;
 
 export type { Io } from './io';
@@ -70,6 +76,7 @@ const text = (report: Report, plan?: Plan) => {
       : [
           '  Cypress     npx cypress run --expose pluginVisualRegressionUpdateImages=true  (--env before Cypress 15.10)',
           '  Playwright  PIXSAME_UPDATE_IMAGES=true npx playwright test',
+          '  Vitest      PIXSAME_UPDATE_IMAGES=true npx vitest run',
         ]),
   ].join('\n');
 };
@@ -132,33 +139,37 @@ const resolveTarget = async (flags: Flags, io: Io) => {
   let dir = path.resolve(io.cwd, flags.dir ?? '.');
   let found = detectRunners(dir);
   while (found.length === 0 && !flags.runner) {
-    if (!io.ask)
-      throw need(
-        `No Cypress or Playwright config in ${dir}`,
-        '--dir <path> or --runner',
-      );
+    // a Vitest config for unit tests is common, so it only counts with the package in it
+    const missing = hasOtherVitestConfig(dir)
+      ? `No Cypress or Playwright config in ${dir}, and the Vitest config there does not name @pixsame/vitest-visual-regression-diff (if it is the one, pass --runner vitest)`
+      : `No Cypress, Playwright or Vitest config in ${dir}`;
+    if (!io.ask) throw need(missing, '--dir <path> or --runner');
     const answer = await io.ask(
-      `No Cypress or Playwright config in ${dir}.\nPath to the directory that has it (empty to cancel):`,
+      `${missing}.\nPath to the directory that has it (empty to cancel):`,
     );
     if (!answer) throw new Stop('Cancelled.');
     dir = path.resolve(io.cwd, answer);
     found = detectRunners(dir);
   }
-  let runner = flags.runner as Runner | undefined;
-  if (runner && runner !== 'cypress' && runner !== 'playwright')
-    throw new Stop(`Unknown runner "${runner}": use cypress or playwright.`, 2);
+  const asked = flags.runner;
+  if (asked !== undefined && !isRunner(asked))
+    throw new Stop(
+      `Unknown runner "${asked}": use ${RUNNERS.slice(0, -1).join(', ')} or ${RUNNERS.at(-1)}.`,
+      2,
+    );
+  let runner: Runner | undefined = asked;
   if (!runner) {
     if (found.length === 1) runner = found[0];
     else if (!io.ask)
       throw need(
-        'Both a Cypress and a Playwright config are here',
+        `More than one runner has a config here (${found.join(', ')})`,
         '--runner <name>',
       );
     else {
       const answer = await io.ask(
-        'Both configs are here. Which runner? (cypress/playwright)',
+        `More than one runner has a config here. Which runner? (${found.join('/')})`,
       );
-      if (answer !== 'cypress' && answer !== 'playwright')
+      if (!isRunner(answer) || !found.includes(answer))
         throw new Stop('Cancelled.');
       runner = answer;
     }

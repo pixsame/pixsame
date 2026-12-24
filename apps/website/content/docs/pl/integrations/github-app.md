@@ -24,7 +24,7 @@ Akceptacja odbywa się przyciskiem na checku albo komentarzem `/pixsame approve`
 ## Współpraca z narzędziami
 
 - [Plugin dla Cypress](/docs/integrations/cypress-plugin) i [plugin dla Playwright](/docs/integrations/playwright-reporter): oba zapisują manifest.
-- [Vitest](/docs/integrations/vitest): wkrótce. Będzie zapisywał ten sam manifest.
+- [Plugin dla Vitest](/docs/integrations/vitest): zapisuje ten sam manifest.
 - Każde inne narzędzie, które zapisuje [manifest](/docs/reference/manifest).
 
 ## Instalacja

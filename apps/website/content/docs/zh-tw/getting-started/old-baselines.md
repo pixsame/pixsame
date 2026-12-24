@@ -13,10 +13,12 @@ reviewed: false
 npx pixsame baselines
 ```
 
-接著讓 CLI 執行一次測試，由測試執行器取代基準圖。請在包含 `cypress.config.*` 或 `playwright.config.*` 的目錄中執行；它會顯示指令、執行前先詢問，並詢問它自己找不到的資訊（例如設定檔所在的目錄）：
+接著讓 CLI 執行一次測試，由測試執行器取代基準圖。請在包含 `cypress.config.*`、`playwright.config.*` 或 `vitest.config.*` 的目錄中執行；它會顯示指令、執行前先詢問，並詢問它自己找不到的資訊（例如設定檔所在的目錄）：
 
 ```bash
 npx pixsame baselines --update
 ```
+
+`vitest.config.*` 或 `vite.config.*` 只有在其中提到 `@pixsame/vitest-visual-regression-diff` 時才算數；否則請傳入 `--runner vitest`。
 
 這次執行會取代每一張基準圖，與 `pluginVisualRegressionUpdateImages=true` 相同。加上 `--failures-only` 則只取代失敗的基準圖。接著提交結果。

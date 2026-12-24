@@ -9,7 +9,7 @@ const integrations = [
   { key: 'cypress', to: '/products/cypress-plugin/changelog', available: true },
   { key: 'manifest', to: '/docs/reference/manifest', available: true },
   { key: 'playwright', available: true },
-  { key: 'vitest', available: false },
+  { key: 'vitest', available: true },
   { key: 'renderer', available: false },
   { key: 'githubApp', available: true },
 ] as { key: string; to?: string; available: boolean }[];

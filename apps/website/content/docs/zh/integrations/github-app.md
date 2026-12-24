@@ -24,7 +24,7 @@ pixsame GitHub App 会把一次 CI 运行产生的截图展示在 Pull Request �
 ## 适用范围
 
 - [Cypress 插件](/docs/integrations/cypress-plugin)和 [Playwright 插件](/docs/integrations/playwright-reporter)：两者都会写入清单。
-- [Vitest](/docs/integrations/vitest)：即将推出，它将写入同样的清单。
+- [Vitest 插件](/docs/integrations/vitest)：写入同样的清单。
 - 其他任何能写出[清单](/docs/reference/manifest)的工具。
 
 ## 安装

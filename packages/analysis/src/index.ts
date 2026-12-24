@@ -1,4 +1,5 @@
 export { analyze, type AnalyzeInput } from './analyze';
+export { fitFileName, MAX_NAME_BYTES } from './fileName';
 export {
   drawPins,
   pinsOf,

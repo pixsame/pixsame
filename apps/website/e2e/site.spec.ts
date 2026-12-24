@@ -140,7 +140,7 @@ test('waitlist form needs consent, then posts to the Apps Script endpoint', asyn
     sent = Object.fromEntries(new URL(route.request().url()).searchParams);
     await route.fulfill({ json: { result: 'success' } });
   });
-  await page.goto('/vitest/');
+  await page.goto('/platform/');
   await hydrated(page);
   await page.getByLabel('Email address').fill('dana@example.com');
   await page.getByRole('button', { name: 'Notify me' }).click();
@@ -151,7 +151,7 @@ test('waitlist form needs consent, then posts to the Apps Script endpoint', asyn
   await expect(page.getByRole('status')).toContainText('Thanks');
   expect(sent).toMatchObject({
     email: 'dana@example.com',
-    product: 'vitest',
+    product: 'platform',
     locale: 'en',
     consent: 'yes',
     website: '',
@@ -277,6 +277,31 @@ test('translated docs are indexable, in their language, and flagged as unreviewe
   await expect(page).toHaveURL(
     /\/pl\/docs\/getting-started\/migrate-from-frsource\/?$/,
   );
+});
+
+test('the Vitest plugin page renders the package README, with no waitlist form', async ({
+  page,
+}) => {
+  await page.goto('/vitest/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Visual regression for Vitest.',
+  );
+  await expect(page.getByRole('heading', { name: 'Install' })).toBeVisible();
+  await expect(page.locator('article')).toContainText(
+    '@pixsame/vitest-visual-regression-diff/browser',
+  );
+  await expect(page.getByRole('heading', { name: 'Development' })).toHaveCount(
+    0,
+  );
+  await expect(page.locator('body')).not.toContainText('Notify me');
+  // no translation of this README yet: other locales show the English text, not indexed
+  await page.goto('/pl/vitest/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Regresja wizualna dla Vitest.',
+  );
+  await expect(
+    page.locator('meta[name="robots"][content*="noindex"]'),
+  ).toHaveCount(1);
 });
 
 test('the Cypress plugin page renders the package README without the GitHub-only parts', async ({

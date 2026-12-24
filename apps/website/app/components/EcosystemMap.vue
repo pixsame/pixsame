@@ -13,7 +13,7 @@ const columns: { key: string; parts: Part[] }[] = [
     parts: [
       { key: 'cypress', to: '/products/cypress-plugin', available: true },
       { key: 'playwright', to: '/products/playwright-plugin', available: true },
-      { key: 'vitest', to: '/vitest' },
+      { key: 'vitest', to: '/vitest', available: true },
     ],
   },
   {

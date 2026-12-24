@@ -160,8 +160,8 @@
   "product": {
     "crumb": "Pinned renderer",
     "title": "One ecosystem for visual regression.",
-    "body": "pixsame is a set of open tools built around one idea: a screenshot test should only fail when something changed. It has a shared manifest, a renderer that gives you the same bytes everywhere, and review from the pull request. The Cypress plugin, the Playwright plugin, the manifest and the GitHub App are out. The rest is in progress, and the map below says which is which.",
-    "status": "Cypress and Playwright plugins and GitHub App: available · the rest: coming soon",
+    "body": "pixsame is a set of open tools built around one idea: a screenshot test should only fail when something changed. It has a shared manifest, a renderer that gives you the same bytes everywhere, and review from the pull request. The Cypress, Playwright and Vitest plugins, the manifest and the GitHub App are out. The rest is in progress, and the map below says which is which.",
+    "status": "Cypress, Playwright and Vitest plugins and GitHub App: available · the rest: coming soon",
     "start": "Install the plugin",
     "stats": {
       "manifest": {
@@ -169,8 +169,8 @@
         "label": "Open manifest format"
       },
       "runners": {
-        "value": "2",
-        "label": "Runners today: Cypress and Playwright. Vitest is next"
+        "value": "3",
+        "label": "Runners today: Cypress, Playwright and Vitest"
       },
       "license": {
         "value": "MIT",
@@ -220,7 +220,7 @@
       },
       "vitest": {
         "name": "Vitest runner",
-        "body": "Same comparison engine and manifest, for Vitest browser mode. Baselines stay in your repo."
+        "body": "Same comparison engine and manifest, for Vitest browser mode. Baselines stay in your repo. Out now."
       }
     },
     "available": "Available"
@@ -233,13 +233,6 @@
       "b1": "Server renderer for byte-identical screenshots",
       "b2": "Online image, diff and baseline manager",
       "b3": "AI auto-evaluator for routine changes (Enterprise, limited in Team)"
-    },
-    "vitest": {
-      "title": "Visual regression for Vitest.",
-      "body": "The Cypress plugin's comparison engine and manifest, for Vitest browser mode. Baselines stay in your repo, next to the tests.",
-      "b1": "Baselines kept in your repository",
-      "b2": "Shows you a diff when a screenshot changes",
-      "b3": "Writes the shared run manifest"
     }
   },
   "waitlist": {
@@ -319,6 +312,12 @@
     "eyebrow": "Open source · MIT · Playwright",
     "title": "Visual regression for Playwright.",
     "body": "Call matchImage in any test. It takes a screenshot, compares it with the baseline from last time, and when they differ it says what changed and attaches the diff to Playwright's report. The browser can run in Docker, so local and CI screenshots match."
+  },
+  "vitest": {
+    "crumb": "Vitest plugin",
+    "eyebrow": "Open source · MIT · Vitest",
+    "title": "Visual regression for Vitest.",
+    "body": "Call matchImage in a browser mode test. It takes a screenshot, compares it with the baseline from last time, and when they differ it says what changed. It writes the same manifest as the Cypress and Playwright plugins."
   },
   "changelogs": {
     "title": "Changelogs",
@@ -502,7 +501,7 @@
       "title": "Three steps, no extra tool.",
       "s1": {
         "title": "Upload the artifact",
-        "body": "Your workflow uploads the manifest and the snapshot folders. Cypress and Playwright write the manifest for you."
+        "body": "Your workflow uploads the manifest and the snapshot folders. Cypress, Playwright and Vitest write the manifest for you."
       },
       "s2": {
         "title": "Get the report",
@@ -543,8 +542,8 @@
     },
     "runners": {
       "eyebrow": "Runners",
-      "title": "Cypress and Playwright, the same way.",
-      "body": "Both plugins write the same manifest, and the App reads it. Any other tool that writes the manifest works too."
+      "title": "Cypress, Playwright and Vitest, the same way.",
+      "body": "All three plugins write the same manifest, and the App reads it. Any other tool that writes the manifest works too."
     },
     "safe": {
       "eyebrow": "Safe by design",

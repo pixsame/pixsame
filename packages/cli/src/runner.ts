@@ -2,20 +2,49 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-export type Runner = 'cypress' | 'playwright';
+export const RUNNERS = ['cypress', 'playwright', 'vitest'] as const;
+export type Runner = (typeof RUNNERS)[number];
 
-const CONFIG = {
+export const isRunner = (name: string | undefined): name is Runner =>
+  RUNNERS.includes(name as Runner);
+
+const EXTENSIONS = ['ts', 'js', 'mjs', 'cjs', 'mts', 'cts'];
+const CONFIG: Record<Runner, string[]> = {
   cypress: ['ts', 'js', 'mjs', 'cjs'].map((ext) => `cypress.config.${ext}`),
-  playwright: ['ts', 'js', 'mjs', 'cjs', 'mts', 'cts'].map(
-    (ext) => `playwright.config.${ext}`,
+  playwright: EXTENSIONS.map((ext) => `playwright.config.${ext}`),
+  vitest: ['vitest', 'vite'].flatMap((name) =>
+    EXTENSIONS.map((ext) => `${name}.config.${ext}`),
   ),
+};
+
+const VITEST_PACKAGE = '@pixsame/vitest-visual-regression-diff';
+
+/**
+ * Many projects have a Vitest or Vite config for unit tests next to their
+ * Cypress or Playwright one. It only counts as the visual regression runner
+ * when it names the pixsame package for Vitest.
+ */
+const usesPixsame = (file: string) => {
+  try {
+    return readFileSync(file, 'utf8').includes(VITEST_PACKAGE);
+  } catch {
+    return false;
+  }
 };
 
 /** The runners that have a config file directly in `dir`. */
 export const detectRunners = (dir: string): Runner[] =>
-  (Object.keys(CONFIG) as Runner[]).filter((runner) =>
-    CONFIG[runner].some((file) => existsSync(path.join(dir, file))),
+  RUNNERS.filter((runner) =>
+    CONFIG[runner].some((name) => {
+      const file = path.join(dir, name);
+      return existsSync(file) && (runner !== 'vitest' || usesPixsame(file));
+    }),
   );
+
+/** A Vitest or Vite config is in `dir` but does not name the pixsame package, so it was not counted. */
+export const hasOtherVitestConfig = (dir: string): boolean =>
+  !detectRunners(dir).includes('vitest') &&
+  CONFIG.vitest.some((name) => existsSync(path.join(dir, name)));
 
 /** How to run a package's binary with the project's package manager, from its lockfile. */
 export const execPrefix = (dir: string): string[] => {
@@ -53,7 +82,7 @@ export const supportsExpose = (version: string): boolean => {
 export type Plan = {
   /** The program and its arguments, to run in `cwd`. */
   command: string[];
-  /** Variables to add to the environment (Playwright has no command line switch for this). */
+  /** Variables to add to the environment (Playwright and Vitest have no command line switch for this). */
   env: Record<string, string>;
   cwd: string;
 };
@@ -75,6 +104,13 @@ export const updatePlan = ({
   if (runner === 'playwright')
     return {
       command: [...prefix, 'playwright', 'test'],
+      env: { PIXSAME_UPDATE_IMAGES: value },
+      cwd: dir,
+    };
+  if (runner === 'vitest')
+    return {
+      // `run`: without it Vitest stays in watch mode in a terminal
+      command: [...prefix, 'vitest', 'run'],
       env: { PIXSAME_UPDATE_IMAGES: value },
       cwd: dir,
     };

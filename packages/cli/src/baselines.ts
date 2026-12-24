@@ -17,7 +17,7 @@ export type Report = {
   counts: Record<Status, number>;
 };
 
-/** Marks images written by the plugins (Cypress and Playwright adapters alike). */
+/** Marks images written by the plugins (Cypress, Playwright and Vitest adapters alike). */
 const IMAGE_MARKER = Buffer.from('FRSOURCE_CPVRD_V');
 /** Folders the runners keep baselines in, for baselines that carry no mark. */
 const BASELINE_DIR =

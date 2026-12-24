@@ -4,6 +4,7 @@ import {
   readmeHeadingIds,
   slicePlaywrightReadme,
   sliceReadme,
+  sliceVitestReadme,
 } from './scripts/slice-readme.mjs';
 
 type Node = string | [string, Record<string, unknown>, ...Node[]];
@@ -39,6 +40,10 @@ export default defineNuxtConfig({
     'content:file:beforeParse'(ctx) {
       if (ctx.collection.name === 'readmePlaywright') {
         ctx.file.body = slicePlaywrightReadme(ctx.file.body);
+        return;
+      }
+      if (ctx.collection.name === 'readmeVitest') {
+        ctx.file.body = sliceVitestReadme(ctx.file.body);
         return;
       }
       if (ctx.collection.name !== 'readme') return;
