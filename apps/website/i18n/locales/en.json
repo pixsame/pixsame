@@ -35,7 +35,7 @@
     "copy": "COPY",
     "copied": "COPIED",
     "docs": "Read the docs",
-    "soonNote": "What you can install today: the Cypress plugin, the Playwright plugin and the manifest. The pinned renderer, the forensic diff and approval in the pull request are still being built."
+    "soonNote": "What you can install today: the Cypress plugin, the Playwright plugin, the manifest and the GitHub App. The pinned renderer and the forensic diff are still being built."
   },
   "detect": {
     "demo": "Illustrative example of an AI detection pass",
@@ -74,7 +74,7 @@
     },
     "approve": {
       "title": "Approve",
-      "body": "Approve from the pull request or from the pixsame platform. It's the same baseline either way, so nobody re-reviews the same change in the other place."
+      "body": "Approve a changed screenshot from the pull request, with a button or a comment. The GitHub App commits the new baseline to the branch."
     }
   },
   "pricing": {
@@ -160,8 +160,8 @@
   "product": {
     "crumb": "Pinned renderer",
     "title": "One ecosystem for visual regression.",
-    "body": "pixsame is a set of open tools built around one idea: a screenshot test should only fail when something changed. It has a shared manifest, a renderer that gives you the same bytes everywhere, and review from the pull request. The Cypress plugin, the Playwright plugin and the manifest are out. The rest is in progress, and the map below says which is which.",
-    "status": "Cypress and Playwright plugins: available · the rest: coming soon",
+    "body": "pixsame is a set of open tools built around one idea: a screenshot test should only fail when something changed. It has a shared manifest, a renderer that gives you the same bytes everywhere, and review from the pull request. The Cypress plugin, the Playwright plugin, the manifest and the GitHub App are out. The rest is in progress, and the map below says which is which.",
+    "status": "Cypress and Playwright plugins and GitHub App: available · the rest: coming soon",
     "start": "Install the plugin",
     "stats": {
       "manifest": {
@@ -216,7 +216,7 @@
       },
       "githubApp": {
         "name": "GitHub App",
-        "body": "Diffs show up as a check in the PR. New baselines get approved with one click, without leaving GitHub."
+        "body": "Diffs show up as a check in the PR. New baselines get approved with one click, without leaving GitHub. Out now."
       },
       "vitest": {
         "name": "Vitest runner",
@@ -227,13 +227,6 @@
   },
   "soon": {
     "status": "Coming soon",
-    "githubApp": {
-      "title": "A GitHub App for visual review.",
-      "body": "The app posts a check run and PR comments with the image diffs in them. If a change was intended, you approve the new baseline from the PR and that's the whole flow.",
-      "b1": "Image diffs right in the PR conversation",
-      "b2": "Approve or reject baselines without leaving GitHub",
-      "b3": "Reads the shared manifest, so any runner that writes one works"
-    },
     "platform": {
       "title": "The pixsame platform.",
       "body": "We render the screenshots on our servers, so nobody's laptop is the source of truth anymore. The whole team gets one place to browse images, compare diffs and manage baselines.",
@@ -264,7 +257,8 @@
     "groups": {
       "getting-started": "Getting started",
       "reference": "Reference",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "github-app": "GitHub App"
     },
     "onThisPage": "On this page",
     "menu": "Docs menu",
@@ -491,6 +485,106 @@
       "title": "Your agent can check its own edits.",
       "body": "After an agent edits a component, pixsame snap says what changed on the page, as text: which element, which style, from what to what. It needs no test and uses the Chrome you already have.",
       "cta": "pixsame for coding agents"
+    }
+  },
+  "githubApp": {
+    "seoTitle": "pixsame GitHub App: review screenshots in the pull request",
+    "seoDescription": "The pixsame GitHub App posts a check and a comment with the old, diff and new image of every failing screenshot. A reviewer approves new baselines with a button or a comment. Free.",
+    "crumb": "GitHub App",
+    "eyebrow": "GitHub App · Free",
+    "title": "Review screenshots where you review the code.",
+    "tagline": "A check, a comment and an Approve button on the pull request.",
+    "body": "When your CI run finishes, the App posts every failing screenshot as an old, a diff and a new image. A reviewer approves the change in the pull request, and the App commits the new baseline. No checkout, no second test run.",
+    "install": "Install on GitHub",
+    "docs": "Read the docs",
+    "demo": "What the App adds to a pull request",
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, no extra tool.",
+      "s1": {
+        "title": "Upload the artifact",
+        "body": "Your workflow uploads the manifest and the snapshot folders. Cypress and Playwright write the manifest for you."
+      },
+      "s2": {
+        "title": "Get the report",
+        "body": "When the run finishes, the App posts a check and one comment. Failing screenshots show old, diff and new. Passed ones are collapsed."
+      },
+      "s3": {
+        "title": "Approve",
+        "body": "A reviewer clicks Approve on a check, or comments. The App commits the new baselines to the pull request branch."
+      }
+    },
+    "get": {
+      "eyebrow": "What you get",
+      "title": "Review without leaving GitHub.",
+      "diff": {
+        "title": "Old, diff and new",
+        "body": "Every failing screenshot shows the three images in the comment."
+      },
+      "checks": {
+        "title": "A check per screenshot",
+        "body": "The summary check pixsame, and one check with an Approve button for each failing screenshot."
+      },
+      "approve": {
+        "title": "A button or a comment",
+        "body": "Approve one screenshot, approve all, or comment /pixsame approve with names."
+      },
+      "commit": {
+        "title": "Committed as the approver",
+        "body": "The new baselines land on the pull request branch. The person who approved is the author of the commit."
+      },
+      "same": {
+        "title": "The image you saw",
+        "body": "The App copies the .actual.png of the run over the baseline. Nothing is rendered again."
+      },
+      "setup": {
+        "title": "Little setup",
+        "body": "Upload one artifact. An optional .github/pixsame.yml changes the defaults."
+      }
+    },
+    "runners": {
+      "eyebrow": "Runners",
+      "title": "Cypress and Playwright, the same way.",
+      "body": "Both plugins write the same manifest, and the App reads it. Any other tool that writes the manifest works too."
+    },
+    "safe": {
+      "eyebrow": "Safe by design",
+      "title": "An approval can only write what it should.",
+      "write": {
+        "title": "Write access only",
+        "body": "Only people with write access can approve. Bots cannot."
+      },
+      "paths": {
+        "title": "PNG files at baseline paths",
+        "body": "The App refuses dot folders such as .github/, symlinks, Windows-reserved names and paths outside your snapshot folders."
+      },
+      "bound": {
+        "title": "Bound to the run",
+        "body": "An approval works only for the run and the commit that were reported. If the branch moved, it is refused."
+      },
+      "dirs": {
+        "title": "New folders need a look",
+        "body": "A baseline in a folder with no screenshots yet is left out of Approve all. You approve it by name."
+      },
+      "link": "Security and permissions"
+    },
+    "host": {
+      "eyebrow": "Hosted or your own",
+      "title": "Free to use, free to run yourself.",
+      "hosted": {
+        "title": "The hosted instance",
+        "body": "Install the App from GitHub. It runs at github.pixsame.com and costs nothing. There is no database, and artifact files are kept for 24 hours."
+      },
+      "own": {
+        "title": "Your own instance",
+        "body": "The same code as a Docker image. Register your own GitHub App and the files stay on your server."
+      },
+      "privacy": "Privacy and data",
+      "selfHost": "Self-hosting"
+    },
+    "cta": {
+      "title": "Put the review where the pull request is.",
+      "body": "Install the App, upload one artifact and open a pull request."
     }
   }
 }

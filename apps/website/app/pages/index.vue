@@ -22,7 +22,7 @@ const features = [
   { key: 'manifest', available: true },
   { key: 'renderer', available: false },
   { key: 'forensic', available: false },
-  { key: 'approve', available: false },
+  { key: 'approve', available: true },
 ] as const;
 const runsIn = [
   'GitHub Actions',

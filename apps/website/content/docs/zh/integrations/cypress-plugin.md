@@ -11,4 +11,5 @@ Cypress 插件已经发布并在使用中。它在 e2e 测试和组件测试里�
 
 - [安装](/docs/getting-started/install)插件并生成您的第一张快照。
 - 每个选项及其默认值都在[配置](/docs/reference/configuration)页面。
+- 用 [GitHub App](/docs/integrations/github-app) 在 Pull Request 上审查结果。
 - [产品页面](/products/cypress-plugin)有概览和演示。[更新日志](/products/cypress-plugin/changelog)记录了什么时候改了什么。

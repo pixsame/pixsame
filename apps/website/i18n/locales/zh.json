@@ -35,7 +35,7 @@
     "copy": "复制",
     "copied": "已复制",
     "docs": "阅读文档",
-    "soonNote": "现已可用：Cypress 插件、Playwright 插件和清单格式。即将推出：固定渲染器、取证式差异分析和在 Pull Request 中审批。"
+    "soonNote": "现已可用：Cypress 插件、Playwright 插件、清单格式和 GitHub App。固定渲染器和取证式差异分析仍在开发中。"
   },
   "detect": {
     "demo": "AI 检测流程示意",
@@ -74,7 +74,7 @@
     },
     "approve": {
       "title": "批准",
-      "body": "在 Pull Request 或 pixsame 平台中审查变更，由团队自行选择。两种方式批准的是同一批基线。"
+      "body": "通过按钮或评论，直接在 Pull Request 中批准有变化的截图。GitHub App 会把新基线提交到分支。"
     }
   },
   "pricing": {
@@ -160,8 +160,8 @@
   "product": {
     "crumb": "固定渲染器",
     "title": "面向视觉回归的统一生态。",
-    "body": "pixsame 是一组不断壮大的开源工具，让视觉回归测试值得信赖：共享的格式、渲染器，以及在 Pull Request 中完成审查。Cypress 插件、Playwright 插件和清单现已可用，其余部分正在路上。",
-    "status": "Cypress 和 Playwright 插件：已提供 · 其余：即将推出",
+    "body": "pixsame 是一组不断壮大的开源工具，让视觉回归测试值得信赖：共享的格式、渲染器，以及在 Pull Request 中完成审查。Cypress 插件、Playwright 插件、清单和 GitHub App 现已可用，其余部分正在路上。",
+    "status": "Cypress 和 Playwright 插件以及 GitHub App：已提供 · 其余：即将推出",
     "start": "安装插件",
     "stats": {
       "manifest": {
@@ -216,7 +216,7 @@
       },
       "githubApp": {
         "name": "GitHub App",
-        "body": "在 Pull Request 中以检查形式展示差异，并可一键批准新基线。"
+        "body": "在 Pull Request 中以检查形式展示差异，并可一键批准新基线，无需离开 GitHub。现已可用。"
       },
       "vitest": {
         "name": "Vitest runner",
@@ -227,13 +227,6 @@
   },
   "soon": {
     "status": "即将推出",
-    "githubApp": {
-      "title": "用于视觉审查的 GitHub 应用。",
-      "body": "检查运行和带图像差异的 Pull Request 评论，并可一键在 PR 中批准变更的基线。",
-      "b1": "图像差异直接显示在 PR 讨论中",
-      "b2": "无需离开 GitHub 即可批准或拒绝基线",
-      "b3": "兼容任一运行器的共享清单"
-    },
     "platform": {
       "title": "pixsame 平台。",
       "body": "服务器端渲染，加上在线图像与差异查看和管理工具，让整个团队都能审查和管理基线。",
@@ -264,7 +257,8 @@
     "groups": {
       "getting-started": "快速开始",
       "reference": "参考",
-      "integrations": "集成"
+      "integrations": "集成",
+      "github-app": "GitHub App"
     },
     "onThisPage": "本页内容",
     "menu": "文档菜单",
@@ -491,6 +485,106 @@
       "title": "让智能体自己检查它的修改。",
       "body": "智能体修改组件之后，pixsame snap 用文本说明页面上变了什么：哪个元素、哪项样式、从什么值变成什么值。不需要测试，用的是已有的 Chrome。",
       "cta": "面向编程智能体的 pixsame"
+    }
+  },
+  "githubApp": {
+    "seoTitle": "pixsame GitHub App：在 Pull Request 中审查截图",
+    "seoDescription": "pixsame GitHub App 会发布一个检查和一条评论，展示每张失败截图的旧图、差异图和新图。审查者可以通过按钮或评论批准新基线。免费。",
+    "crumb": "GitHub App",
+    "eyebrow": "GitHub App · 免费",
+    "title": "在审查代码的地方审查截图。",
+    "tagline": "Pull Request 上的检查、评论和 Approve 按钮。",
+    "body": "CI 运行结束后，App 会把每张失败的截图以旧图、差异图和新图的形式发布出来。审查者在 Pull Request 中批准变更，App 随即提交新基线。无需检出分支，也无需再跑一遍测试。",
+    "install": "在 GitHub 上安装",
+    "docs": "阅读文档",
+    "demo": "App 为 Pull Request 增加了什么",
+    "how": {
+      "eyebrow": "工作原理",
+      "title": "三个步骤，无需额外工具。",
+      "s1": {
+        "title": "上传 artifact",
+        "body": "工作流上传清单和快照文件夹。清单由 Cypress 和 Playwright 自动写出。"
+      },
+      "s2": {
+        "title": "获取报告",
+        "body": "运行结束后，App 会发布一个检查和一条评论。失败的截图显示旧图、差异图和新图，通过的则折叠起来。"
+      },
+      "s3": {
+        "title": "批准",
+        "body": "审查者点击检查上的 Approve，或者发表评论。App 会把新基线提交到 Pull Request 的分支。"
+      }
+    },
+    "get": {
+      "eyebrow": "您能得到什么",
+      "title": "无需离开 GitHub 即可审查。",
+      "diff": {
+        "title": "旧图、差异图和新图",
+        "body": "每张失败的截图都会在评论中显示这三张图片。"
+      },
+      "checks": {
+        "title": "每张截图一个检查",
+        "body": "汇总检查 pixsame，以及为每张失败截图提供的、带 Approve 按钮的独立检查。"
+      },
+      "approve": {
+        "title": "按钮或评论",
+        "body": "可以批准单张截图、全部批准，或者评论 /pixsame approve 并附上名称。"
+      },
+      "commit": {
+        "title": "以批准者的名义提交",
+        "body": "新基线会提交到 Pull Request 的分支，提交的作者就是批准的人。"
+      },
+      "same": {
+        "title": "所见即所得",
+        "body": "App 会把本次运行的 .actual.png 复制到基线上，不会重新渲染。"
+      },
+      "setup": {
+        "title": "几乎无需设置",
+        "body": "上传一个 artifact 即可。可选的 .github/pixsame.yml 用于修改默认值。"
+      }
+    },
+    "runners": {
+      "eyebrow": "运行器",
+      "title": "Cypress 和 Playwright，用法一致。",
+      "body": "两个插件写出相同的清单，App 读取它。其他任何能写出清单的工具也同样适用。"
+    },
+    "safe": {
+      "eyebrow": "安全设计",
+      "title": "批准只能写入应当写入的内容。",
+      "write": {
+        "title": "仅限写权限",
+        "body": "只有拥有写权限的人才能批准，机器人不行。"
+      },
+      "paths": {
+        "title": "基线路径上的 PNG 文件",
+        "body": "App 会拒绝 .github/ 之类的点开头文件夹、符号链接、Windows 保留名称，以及快照文件夹之外的路径。"
+      },
+      "bound": {
+        "title": "与运行绑定",
+        "body": "批准只对已报告的那次运行和那个提交有效。如果分支已有新提交，批准会被拒绝。"
+      },
+      "dirs": {
+        "title": "新文件夹需要确认",
+        "body": "尚无截图的文件夹中的基线不会包含在全部批准中，需要按名称批准。"
+      },
+      "link": "安全与权限"
+    },
+    "host": {
+      "eyebrow": "托管版或自行部署",
+      "title": "免费使用，也可免费自行运行。",
+      "hosted": {
+        "title": "托管实例",
+        "body": "从 GitHub 安装 App。它运行在 github.pixsame.com，不收取任何费用。没有数据库，artifact 文件保留 24 小时。"
+      },
+      "own": {
+        "title": "您自己的实例",
+        "body": "同一份代码，以 Docker 镜像提供。注册您自己的 GitHub App，文件就留在您的服务器上。"
+      },
+      "privacy": "隐私与数据",
+      "selfHost": "自行部署"
+    },
+    "cta": {
+      "title": "把审查放在 Pull Request 所在的地方。",
+      "body": "安装 App，上传一个 artifact，然后创建一个 Pull Request。"
     }
   }
 }

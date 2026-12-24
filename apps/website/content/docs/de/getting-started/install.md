@@ -7,7 +7,7 @@ reviewed: false
 
 # Installation
 
-Diese Seite behandelt das Cypress-Plugin. Für Playwright siehe die Seite [Playwright-Plugin](/products/playwright-plugin). Die GitHub App ist noch im Bau.
+Diese Seite behandelt das Cypress-Plugin. Für Playwright siehe die Seite [Playwright-Plugin](/products/playwright-plugin). Um die Ergebnisse im Pull Request zu prüfen, siehe die [GitHub App](/docs/integrations/github-app).
 
 ## Paket hinzufügen
 

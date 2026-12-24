@@ -10,4 +10,5 @@ The Cypress plugin is out and in use. It works in e2e and component tests, doesn
 
 - [Install](/docs/getting-started/install) it and take your first snapshot.
 - Every option, with its default, is on the [Configuration](/docs/reference/configuration) page.
+- Review the results on the pull request with the [GitHub App](/docs/integrations/github-app).
 - The [product page](/products/cypress-plugin) has the overview and the demos. The [changelog](/products/cypress-plugin/changelog) has what changed and when.

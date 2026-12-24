@@ -1,0 +1,41 @@
+---
+title: 隱私與資料
+description: 託管版 pixsame GitHub App 會儲存什麼、存在哪裡、存多久。沒有資料庫。
+order: 15
+reviewed: false
+---
+
+# 隱私與資料
+
+這一頁說明的是位於 `github.pixsame.com` 的託管版 App，內容依據程式碼實際的行為撰寫。[隱私權政策](/privacy)涵蓋的是 pixsame.com。
+
+## 會儲存什麼
+
+- **沒有資料庫。** App 不保留帳號，也不保留歷史紀錄。
+- **artifact 檔案存放在伺服器的磁碟上。** 只保留 artifact 中的 PNG 和 JSON 檔案，讓影像連結持續有效，也讓核准時能讀取影像。zip 檔在解壓縮後就會立刻刪除。
+- **下載後保留 24 小時**，總量最多 1 GiB。快取滿了以後，最舊的 artifact 會先被移除。快取每小時清理一次。
+- **其餘一概不存。** App 不會記錄是誰開啟了影像。它只在記憶體中使用用戶端的位址來限制請求頻率。
+- **伺服器的營運日誌**：它處理過的事件、儲存庫名稱、執行 ID 和錯誤。日誌中不含影像。
+
+## 影像連結
+
+報告中的縮圖由 App 透過會過期的簽章連結提供。App 設定了連結的有效期限，最長 14 天。你可以在[設定](/docs/integrations/github-app-config)中用 `imageTtlDays` 縮短它。
+
+- 這些連結是**簽章過的，不是加密的**。連結中帶有安裝 ID、擁有者、儲存庫、執行 ID、artifact ID 和檔案路徑，任何拿到連結的人都能讀到這些資訊。簽章只能防止內容被竄改。
+- 任何拿到連結的人，在連結過期前都能開啟那張影像。分享 Pull Request 時請留意這一點。
+- 快取的檔案被清掉之後，較舊的連結仍然有效：只要 GitHub 還保留著 artifact，App 就會重新從 GitHub 下載。artifact 的保留期限由你的儲存庫設定。超過之後，連結會回應 `410` 和一張預留位置影像。
+- GitHub 會透過自己的影像代理來顯示影像，代理可能基於自身用途保留一份副本。App 無法刪除那份副本，連結過期也不會移除它。
+
+## App 在 GitHub 上讀取與寫入什麼
+
+- 它會讀取它所回報的執行的 artifact、Pull Request、`.github/pixsame.yml`，以及按下核准的人是否有寫入權限。
+- 它會寫入檢查、每個 Pull Request 一則留言、表情回應，以及核准的提交。該提交的作者是按下核准的人，使用的是他的 GitHub 名稱和 no-reply 信箱。
+
+完整的權限清單請見[安全性與權限](/docs/integrations/github-app-security)。
+
+## 敏感的截圖
+
+如果你的截圖含有不能離開自家基礎設施的資料：
+
+- 設定 `images: false`，讓報告只有文字。App 仍然會下載並快取 artifact，因為它要讀取清單，核准時也需要影像，只是不再提供任何影像。
+- 或者[自行架設](/docs/integrations/github-app-self-hosting)。這樣檔案就只會留在你自己的伺服器上。

@@ -11,7 +11,7 @@ const integrations = [
   { key: 'playwright', available: true },
   { key: 'vitest', available: false },
   { key: 'renderer', available: false },
-  { key: 'githubApp', available: false },
+  { key: 'githubApp', available: true },
 ] as { key: string; to?: string; available: boolean }[];
 </script>
 

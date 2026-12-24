@@ -3,7 +3,7 @@ title: Terms
 description: Terms for pixsame.com and the open-source pixsame software.
 ---
 
-Last updated: 17 October 2026
+Last updated: 24 December 2026
 
 These terms apply to pixsame.com and to the open-source pixsame software. The operator is FRS JAKUB FREISLER (pixsame.com), a sole proprietorship, al. Kijowska 48/24, 30-079 Kraków, Poland (VAT ID PL6783179514), pixsame@frsource.org.
 
@@ -29,7 +29,7 @@ What you send through the contact and waitlist forms is handled as described in 
 
 ## 5. Hosted services
 
-The hosted GitHub App and platform are not available yet. Their Terms of Service, Data Processing Addendum and subprocessor list will be published here before they launch, and they will apply only to the hosted service.
+The hosted GitHub App is available at github.pixsame.com and is free to use. Its Terms of Service, Data Processing Addendum and subprocessor list are not published yet. What the App stores is described in [Privacy and data](/docs/integrations/github-app-privacy). The hosted platform is not available yet. Its Terms of Service, Data Processing Addendum and subprocessor list will be published here before it launches, and they will apply only to the hosted service.
 
 ## 6. Third-party links and services
 

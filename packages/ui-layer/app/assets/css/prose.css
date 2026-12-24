@@ -97,6 +97,11 @@
   border-bottom: 1px solid var(--px-hairline);
   vertical-align: top;
 }
+.px-prose td:first-child code {
+  /* names of options and variables stay whole; the table scrolls sideways instead */
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
 .px-prose blockquote {
   border-left: 2px solid var(--px-coral-fill);
   padding-left: 1rem;

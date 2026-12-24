@@ -6,7 +6,7 @@ const packages = [
   { key: 'playwright', to: '/products/playwright-plugin', available: true },
   { key: 'vitest', to: '/vitest', available: false },
   { key: 'renderer', to: '/products', available: false },
-  { key: 'githubApp', to: '/github-app', available: false },
+  { key: 'githubApp', to: '/github-app', available: true },
 ];
 </script>
 
