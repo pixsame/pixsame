@@ -1,6 +1,6 @@
 import type { ManifestEntry } from 'visual-regression-manifest';
 
-export type RunnerName = 'cypress' | 'playwright';
+export type RunnerName = 'cypress' | 'playwright' | 'vitest';
 
 /** The fixture pages the harness serves; same markup for every runner. */
 export type Fixture = 'blue' | 'red' | 'tall' | 'banner';
@@ -8,7 +8,7 @@ export type Fixture = 'blue' | 'red' | 'tall' | 'banner';
 /** What a screenshot covers: the whole page, the viewport, or one element (`main`). */
 export type Capture = 'fullPage' | 'viewport' | 'element';
 
-/** The matchImage options both adapters understand. */
+/** The matchImage options every adapter understands. */
 export type CommonOptions = {
   createMissingImages?: boolean;
   updateImages?: boolean | 'failures-only';

@@ -4,6 +4,7 @@ import metaPng from 'meta-png';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { cypressDriver } from './drivers/cypress.js';
 import { playwrightDriver } from './drivers/playwright.js';
+import { vitestDriver } from './drivers/vitest.js';
 import { scenarios } from './scenarios.js';
 import { startFixtureServer } from './server.js';
 import type { Driver, Observed, RunExpectation } from './types.js';
@@ -12,7 +13,7 @@ import { removeWorkspace } from './workspace.js';
 const { getMetadata } = metaPng;
 const MARKER_KEY = 'FRSOURCE_CPVRD_V';
 
-const drivers: Driver[] = [cypressDriver, playwrightDriver];
+const drivers: Driver[] = [cypressDriver, playwrightDriver, vitestDriver];
 
 const hasMarker = (file: string) =>
   getMetadata(new Uint8Array(fs.readFileSync(file)), MARKER_KEY) !== undefined;
@@ -139,14 +140,14 @@ for (const driver of drivers) {
   });
 }
 
-// Both adapters sit on the same compare core: whatever shared scenario they
+// Every adapter sits on the same compare core: whatever shared scenario they
 // run, the manifest must tell the same story (status and reason per run).
 describe('runners agree', () => {
   for (const scenario of scenarios) {
     if (scenario.runners && scenario.runners.length < drivers.length) continue;
     it(scenario.name, () => {
       const byRunner = summaries.get(scenario.name);
-      expect(byRunner?.size, 'both runners ran').toBe(drivers.length);
+      expect(byRunner?.size, 'every runner ran').toBe(drivers.length);
       const [first, ...rest] = [...(byRunner?.values() ?? [])];
       for (const other of rest) expect(other).toEqual(first);
     });
