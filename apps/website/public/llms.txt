@@ -9,8 +9,8 @@
 - [Configuration](https://pixsame.com/docs/reference/configuration): every option of the Cypress plugin
 - [Migrate from @frsource](https://pixsame.com/docs/getting-started/migrate-from-frsource): move to the @pixsame package
 - [Cypress plugin](https://pixsame.com/products/cypress-plugin): overview and changelog
-- [Playwright plugin](https://pixsame.com/products/playwright-plugin): install, options, remote browser in Docker
 - [Vitest plugin](https://pixsame.com/vitest): install and options for Vitest browser mode
+- [Playwright plugin](https://pixsame.com/products/playwright-plugin): install, options, remote browser in Docker
 - [Manifest](https://visual-regression.dev/manifest): the runner-agnostic run manifest, specified on visual-regression.dev (`visual-regression-manifest` on npm); pixsame summary: https://pixsame.com/docs/reference/manifest
 
 ## For coding agents
