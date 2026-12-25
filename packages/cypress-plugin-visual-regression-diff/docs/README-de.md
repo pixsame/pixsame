@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 8b34f66a26df07ec
+source: 3fcfa118817c9261
 ---
 
 ## Erste Schritte
@@ -519,6 +519,14 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
   }),
 );
 ```
+
+### Was passiert mit einem sehr langen Testtitel?
+
+Der Dateiname ist `<title>_#<n>.png`, und jeder Vergleich schreibt zuerst `<title>_#<n>.actual.png` daneben. ext4 nimmt Dateinamen bis 255 Bytes an; NTFS und APFS nehmen 255 UTF-16-Einheiten an, also nie weniger Zeichen. Deshalb wird ein Name mit mehr als 244 Bytes (Bytes in UTF-8, nicht Zeichen) auf jedem System gleich gekürzt: der Anfang des Titels, der passt, dann `~` und 8 Hex-Ziffern des SHA-256 des ganzen Titels, dann der Zähler, zum Beispiel `a very long title … that goes~3f9c2a1b_#0.png`.
+
+Derselbe Titel ergibt immer denselben Namen, und zwei lange Titel mit demselben Anfang bekommen verschiedene Hashes. Namen mit 244 Bytes oder weniger bleiben unverändert. Gekürzt wird nur der Dateiname, nicht die Ordner aus `imagesPath`. Unter Windows kann ein so langer Pfad 260 Zeichen überschreiten; Git kommt damit nur mit `git config core.longpaths true` zurecht.
+
+Vorher funktionierte ein längerer Name nur für Titel mit Mehrbyte-Zeichen unter macOS und Windows. Eine Baseline, die unter einem solchen Namen existiert, behält ihn und schlägt unter Linux weiterhin fehl, wie zuvor; löschen Sie sie dort, um den kurzen Namen zu bekommen. Ein neuer Screenshot mit diesem Titel bekommt den kurzen Namen.
 
 ### Wie nehme ich den Browsernamen in die Bilddateinamen auf (für Cross-Browser-Tests)?
 

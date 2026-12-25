@@ -24,7 +24,7 @@ pixsame GitHub App 會把一次 CI 執行產生的截圖顯示在 Pull Request �
 ## 支援的工具
 
 - [Cypress 外掛](/docs/integrations/cypress-plugin)和 [Playwright 外掛](/docs/integrations/playwright-reporter)：兩者都會寫出清單。
-- [Vitest](/docs/integrations/vitest)：即將推出，會寫出相同的清單。
+- [Vitest 外掛](/docs/integrations/vitest)：會寫出相同的清單。
 - 任何會寫出[清單](/docs/reference/manifest)的其他工具。
 
 ## 安裝

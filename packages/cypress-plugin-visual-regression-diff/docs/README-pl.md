@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 8b34f66a26df07ec
+source: 3fcfa118817c9261
 ---
 
 ## Pierwsze kroki
@@ -519,6 +519,14 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
   }),
 );
 ```
+
+### Co się dzieje z bardzo długim tytułem testu?
+
+Nazwa pliku to `<title>_#<n>.png`, a każde porównanie najpierw zapisuje obok `<title>_#<n>.actual.png`. ext4 przyjmuje nazwy plików do 255 bajtów; NTFS i APFS przyjmują 255 jednostek UTF-16, czyli nigdy mniej znaków. Dlatego nazwa dłuższa niż 244 bajty (bajty UTF-8, nie znaki) jest skracana tak samo w każdym systemie: początek tytułu, który się mieści, potem `~` i 8 cyfr szesnastkowych skrótu SHA-256 całego tytułu, potem licznik, na przykład `a very long title … that goes~3f9c2a1b_#0.png`.
+
+Ten sam tytuł zawsze daje tę samą nazwę, a dwa długie tytuły o tym samym początku dostają różne skróty. Nazwy o długości 244 bajtów lub krótsze nie są zmieniane. Skracana jest tylko nazwa pliku, nie foldery z `imagesPath`. W systemie Windows tak długa ścieżka może przekroczyć 260 znaków, a Git obsługuje to tylko z `git config core.longpaths true`.
+
+Wcześniej dłuższa nazwa działała tylko dla tytułów ze znakami wielobajtowymi w systemach macOS i Windows. Baseline, który istnieje pod taką nazwą, zachowuje ją i w systemie Linux nadal kończy się błędem, tak jak wcześniej; żeby dostać krótką nazwę, należy go tam usunąć. Nowy zrzut ekranu z takim tytułem dostaje krótką nazwę.
 
 ### Jak dodać nazwę przeglądarki do nazw plików obrazów (testy cross-browser)?
 

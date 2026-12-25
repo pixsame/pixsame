@@ -1,11 +1,12 @@
 ---
 title: Vitest plugin
-description: The same comparison engine and manifest as the Cypress plugin, for Vitest browser mode. Coming soon.
+description: 'The pixsame plugin for Vitest browser mode: matchImage, what changed in words and baselines in your repository.'
 order: 4
 ---
 
 # Vitest plugin
 
-The Vitest plugin isn't out yet. It targets Vitest browser mode, reuses the comparison engine and [manifest](/docs/reference/manifest) of the [Cypress plugin](/docs/integrations/cypress-plugin), and keeps baselines in your repository next to the tests.
+The Vitest plugin is at 0.x, so options may still change before 1.0. It works in Vitest browser mode and uses the same comparison and the same [manifest](/docs/reference/manifest) as the Cypress and Playwright plugins. It is tested with the Playwright provider of Vitest.
 
-Want an email when it ships? Leave your address on the [Vitest page](/vitest).
+- Install and setup, every option and baselines per browser are on the [product page](/vitest).
+- The [manifest](/docs/reference/manifest) page explains what a run records and where to find the specification.

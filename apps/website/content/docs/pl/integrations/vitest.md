@@ -1,12 +1,13 @@
 ---
 title: Plugin dla Vitest
-description: Ten sam silnik porównywania i manifest co w pluginie dla Cypress, tym razem dla trybu przeglądarkowego Vitest. Wkrótce.
+description: "Plugin pixsame dla trybu przeglądarkowego Vitest: matchImage, opis zmian słowami i baseline'y w repozytorium."
 order: 4
 reviewed: false
 ---
 
 # Plugin dla Vitest
 
-Pluginu dla Vitest jeszcze nie ma. Celuje w tryb przeglądarkowy Vitest, korzysta z silnika porównywania i [manifestu](/docs/reference/manifest) [pluginu dla Cypress](/docs/integrations/cypress-plugin) i trzyma baseline'y w twoim repozytorium, tuż obok testów.
+Plugin dla Vitest jest w wersji 0.x, więc opcje mogą się jeszcze zmienić przed 1.0. Działa w trybie przeglądarkowym Vitest i używa tego samego porównania i tego samego [manifestu](/docs/reference/manifest) co pluginy dla Cypress i Playwright. Jest testowany z providerem Playwright w Vitest.
 
-Chcesz maila, gdy wyjdzie? Zostaw adres na [stronie Vitest](/vitest).
+- Instalacja i konfiguracja, wszystkie opcje i osobne baseline'y dla każdej przeglądarki są na [stronie produktu](/vitest).
+- Strona [manifestu](/docs/reference/manifest) wyjaśnia, co zapisuje uruchomienie i gdzie znaleźć specyfikację.

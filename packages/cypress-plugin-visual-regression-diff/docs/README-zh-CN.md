@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 8b34f66a26df07ec
+source: 3fcfa118817c9261
 ---
 
 ## 快速开始
@@ -519,6 +519,14 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
   }),
 );
 ```
+
+### 测试标题很长时会怎样？
+
+文件名是 `<title>_#<n>.png`，每次比较都会先在旁边写入 `<title>_#<n>.actual.png`。ext4 接受最长 255 字节的文件名；NTFS 和 APFS 接受 255 个 UTF-16 单元，能容纳的字符数不会更少。因此，超过 244 字节（UTF-8 字节，不是字符）的名称在所有系统上都按同一方式缩短：标题中放得下的开头部分，然后是 `~` 和整个标题的 SHA-256 的 8 位十六进制数字，最后是计数器，例如 `a very long title … that goes~3f9c2a1b_#0.png`。
+
+同一个标题总是得到同一个名称，开头相同的两个长标题会得到不同的哈希。244 字节及以下的名称不会改动。只缩短文件名，不缩短 `imagesPath` 中的文件夹。在 Windows 上，这么长的路径可能超过 260 个字符，Git 只有在设置 `git config core.longpaths true` 后才能处理。
+
+在此之前，更长的名称只在 macOS 和 Windows 上、且标题含多字节字符时可用。已经以这种名称存在的基线会保留原名称，在 Linux 上仍会像以前一样失败；要得到短名称，请在那里删除它。使用该标题的新截图会得到短名称。
 
 ### 如何在图片文件名中包含浏览器名称（用于跨浏览器测试）？
 

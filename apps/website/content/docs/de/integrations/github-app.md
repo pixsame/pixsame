@@ -24,7 +24,7 @@ Ein Reviewer gibt frei, entweder mit einem Button an einem Check oder mit dem Ko
 ## Funktioniert mit
 
 - [Cypress-Plugin](/docs/integrations/cypress-plugin) und [Playwright-Plugin](/docs/integrations/playwright-reporter): beide schreiben das Manifest.
-- [Vitest](/docs/integrations/vitest): demnächst. Es wird dasselbe Manifest schreiben.
+- [Vitest-Plugin](/docs/integrations/vitest): schreibt dasselbe Manifest.
 - Jedes andere Tool, das das [Manifest](/docs/reference/manifest) schreibt.
 
 ## Installation

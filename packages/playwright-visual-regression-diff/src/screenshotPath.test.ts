@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { REMOTE_INFO_ENV_KEY } from './constants';
 import {
@@ -61,6 +63,32 @@ describe('ScreenshotNamer', () => {
     expect(namer.next('/a', 'home renders')).toBe('home renders_#1');
     expect(namer.next('/b', 'home renders')).toBe('home renders_#0');
     expect(namer.next('/a', 'a/b:c')).toBe('abc_#0');
+  });
+
+  it('shortens a title the file system would refuse, and counts long titles apart', () => {
+    const namer = new ScreenshotNamer();
+    const start = 'very long '.repeat(40);
+    const one = namer.next('/a', `${start}one`);
+    const two = namer.next('/a', `${start}two`);
+    expect(Buffer.byteLength(`${one}.actual.png`)).toBe(255);
+    expect(one).toMatch(/^very long .*~[0-9a-f]{8}_#0$/);
+    expect(two).toMatch(/~[0-9a-f]{8}_#0$/);
+    expect(two).not.toBe(one);
+    expect(namer.next('/a', `${start}one`)).toBe(one.replace(/_#0$/, '_#1'));
+  });
+});
+
+describe('ScreenshotNamer and baselines saved before names were shortened', () => {
+  it('keeps the old name of a baseline that exists, and shortens the others', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pixsame-names-'));
+    // 248 bytes: `<name>.png` fits in 255, `<name>.actual.png` does not
+    const title = 'a'.repeat(245);
+    fs.writeFileSync(path.join(dir, `${title}_#0.png`), '');
+    const namer = new ScreenshotNamer();
+    expect(namer.next(dir, title)).toBe(`${title}_#0`);
+    // no baseline under the old name for the second screenshot
+    expect(namer.next(dir, title)).toMatch(/^a+~[0-9a-f]{8}_#1$/);
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 });
 

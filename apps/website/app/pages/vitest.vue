@@ -1,3 +1,3 @@
 <template>
-  <ComingSoon page="vitest" product="vitest" />
+  <RunnerPage runner="vitest" />
 </template>

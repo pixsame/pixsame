@@ -1,5 +1,8 @@
-import { it, expect, describe, beforeEach } from 'vitest';
+import { it, expect, describe, beforeEach, afterEach } from 'vitest';
+import fs from 'fs';
+import os from 'os';
 import path from 'path';
+import { MAX_NAME_BYTES } from '@pixsame/analysis';
 import {
   expandPathVariables,
   generateScreenshotPath,
@@ -204,5 +207,139 @@ describe('resetScreenshotNameCache', () => {
     expect(shot('a', { retry: 1 })).toBe('a_#0.actual.png');
     expect(wasScreenshotUsed('images/a_#0.png')).toBe(true);
     expect(wasScreenshotUsed('images/nope_#0.png')).toBe(false);
+  });
+});
+
+describe('long titles', () => {
+  const stem = (file: string) => file.replace(/\.actual\.png$/, '');
+  const bytes = (text: string) => Buffer.byteLength(text);
+
+  it('keeps a name of exactly the limit', () => {
+    const title = 'a'.repeat(MAX_NAME_BYTES - 3);
+    expect(shot(title)).toBe(`${title}_#0.actual.png`);
+  });
+
+  it('shortens a longer name to the limit, with a hash of the title', () => {
+    const title = 'a'.repeat(MAX_NAME_BYTES - 2);
+    const file = shot(title);
+    expect(stem(file)).toMatch(/^a+~[0-9a-f]{8}_#0$/);
+    expect(bytes(stem(file))).toBe(MAX_NAME_BYTES);
+    expect(bytes(file)).toBe(255);
+  });
+
+  it('counts bytes, not characters, and never cuts a character in half', () => {
+    const title = '截图'.repeat(60); // 120 characters, 360 bytes
+    const file = shot(title);
+    expect(bytes(stem(file))).toBeLessThanOrEqual(MAX_NAME_BYTES);
+    expect(stem(file)).toMatch(/^(截图)*截?~[0-9a-f]{8}_#0$/);
+    // an emoji is 4 bytes and two UTF-16 units
+    expect(stem(shot('😀'.repeat(80)))).toMatch(/^(😀)+~[0-9a-f]{8}_#0$/);
+  });
+
+  it('gives the same title the same name, and numbers repeats', () => {
+    const title = 'b'.repeat(300);
+    const first = shot(title);
+    expect(shot(title)).toBe(first.replace('_#0', '_#1'));
+    resetScreenshotNameCache();
+    expect(shot(title)).toBe(first);
+  });
+
+  it('gives two long titles with the same start different names', () => {
+    const start = 'c'.repeat(300);
+    expect(shot(`${start} one`)).not.toBe(shot(`${start} two`));
+  });
+
+  it('reuses the names of the failed attempt on retry', () => {
+    const title = 'd'.repeat(300);
+    const first = shot(title);
+    shot(title);
+    expect(shot(title, { retry: 1 })).toBe(first);
+  });
+
+  it('knows which shortened names were used, for cleanup', () => {
+    const title = 'e'.repeat(300);
+    const first = `images/${stem(shot(title))}`;
+    const second = `images/${stem(shot(title))}`;
+    expect(wasScreenshotUsed(`${first}.png`)).toBe(true);
+    expect(wasScreenshotUsed(`${second}.actual.png`)).toBe(true);
+    expect(wasScreenshotUsed(first.replace('_#0', '_#2') + '.png')).toBe(false);
+    // the retry took one screenshot only
+    shot(title, { retry: 1 });
+    expect(wasScreenshotUsed(`${first}.png`)).toBe(true);
+    expect(wasScreenshotUsed(`${second}.png`)).toBe(false);
+  });
+
+  it('counts each long title on its own, also when they start the same', () => {
+    const start = 'f'.repeat(300);
+    expect(shot(`${start} one`)).toMatch(/_#0\.actual\.png$/);
+    expect(shot(`${start} two`)).toMatch(/_#0\.actual\.png$/);
+    expect(shot(`${start} one`)).toMatch(/_#1\.actual\.png$/);
+  });
+
+  describe('with a baseline saved before names were shortened', () => {
+    let projectRoot: string;
+    beforeEach(() => {
+      projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'pixsame-names-'));
+      fs.mkdirSync(path.join(projectRoot, 'images'));
+    });
+    afterEach(() => {
+      fs.rmSync(projectRoot, { recursive: true, force: true });
+    });
+    const call = (title: string, imagesPath = 'images') =>
+      path.basename(
+        generateScreenshotPath({
+          titleFromOptions: title,
+          imagesPath,
+          specPath: 'some/spec.ts',
+          pathVariables,
+          currentRetryNumber: 0,
+          testId: 'r1',
+          projectRoot,
+        }),
+      );
+
+    it('keeps the old name, and shortens the next screenshot', () => {
+      // `<title>_#0.actual.png` is 96 characters and 260 bytes: only a file
+      // system that counts characters could write it. The baseline itself is
+      // 253 bytes, so this test can create it anywhere.
+      const title = '图'.repeat(82);
+      fs.writeFileSync(path.join(projectRoot, 'images', `${title}_#0.png`), '');
+      expect(call(title)).toBe(`${title}_#0.actual.png`);
+      expect(wasScreenshotUsed(`images/${title}_#0.png`)).toBe(true);
+      // no baseline under the old name for the second screenshot
+      expect(call(title)).toMatch(/^图+~[0-9a-f]{8}_#1\.actual\.png$/);
+      expect(wasScreenshotUsed(`images/${title}_#1.png`)).toBe(false);
+    });
+
+    it('finds it under an absolute imagesPath too', () => {
+      const title = '图'.repeat(82);
+      const dir = path.join(projectRoot, 'elsewhere');
+      fs.mkdirSync(dir);
+      fs.writeFileSync(path.join(dir, `${title}_#0.png`), '');
+      expect(call(title, dir.split(path.sep).join('/'))).toBe(
+        `${title}_#0.actual.png`,
+      );
+    });
+
+    it('does not keep a name whose .actual.png no file system takes', () => {
+      const title = 'a'.repeat(246);
+      fs.writeFileSync(path.join(projectRoot, 'images', `${title}_#0.png`), '');
+      expect(call(title)).toMatch(/^a+~[0-9a-f]{8}_#0\.actual\.png$/);
+    });
+  });
+});
+
+describe('a title with nothing left after sanitizing', () => {
+  it('keeps its file next to the folder, as before', () => {
+    const file = generateScreenshotPath({
+      titleFromOptions: '???',
+      imagesPath: 'images',
+      specPath: 'some/spec.ts',
+      pathVariables,
+      currentRetryNumber: 0,
+      testId: 'r1',
+    });
+    expect(file).toBe(path.join(IMAGE_SNAPSHOT_PREFIX, 'images_#0.actual.png'));
+    expect(wasScreenshotUsed('images_#0.png')).toBe(true);
   });
 });

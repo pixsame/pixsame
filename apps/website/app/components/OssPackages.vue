@@ -4,7 +4,7 @@ const packages = [
   { key: 'cypress', to: '/products/cypress-plugin', available: true },
   { key: 'manifest', to: '/docs/reference/manifest', available: true },
   { key: 'playwright', to: '/products/playwright-plugin', available: true },
-  { key: 'vitest', to: '/vitest', available: false },
+  { key: 'vitest', to: '/vitest', available: true },
   { key: 'renderer', to: '/products', available: false },
   { key: 'githubApp', to: '/github-app', available: true },
 ];

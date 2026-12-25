@@ -66,6 +66,33 @@ jobs:
 
 每個 Playwright worker 都會把自己的清單寫到 `test-results/visual-regression-manifest.playwright.w<n>.json`，App 會把它們合併。基準，以及 `.actual.png` 和 `.diff.png` 檔案，預設都放在各個測試檔旁的 `__image_snapshots__` 中。如果你更改了 `imagesPath` 或測試資料夾，請一併修改 `path`。
 
+## Vitest
+
+```yaml
+name: visual
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-regression
+          path: |
+            test-results/visual-regression-manifest.*.json
+            src/**/__image_snapshots__/**
+```
+
+每個 Vitest 專案（瀏覽器實例）都會把自己的清單寫到 `test-results/visual-regression-manifest.vitest.<project>.json`，App 會把它們合併。基準，以及 `.actual.png` 和 `.diff.png` 檔案，預設都放在各個測試檔旁的 `__image_snapshots__` 中。如果你更改了 `imagesPath` 或測試資料夾，請一併修改 `path`。
+
 ## artifact 的規則
 
 - 如上所示，用一個 `upload-artifact` 步驟上傳所有路徑。影像與清單之間的相對位置會被保留。

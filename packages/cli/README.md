@@ -1,6 +1,6 @@
 # pixsame
 
-Command line for [pixsame](https://pixsame.com) visual regression testing. Run it in the directory with your `cypress.config.*` or `playwright.config.*`.
+Command line for [pixsame](https://pixsame.com) visual regression testing. Run it in the directory with your `cypress.config.*`, `playwright.config.*` or `vitest.config.*`.
 
 ```bash
 npx pixsame baselines
@@ -10,7 +10,7 @@ npx pixsame baselines
 
 Finds the baseline screenshots stored before the page layout was recorded in them. New and replaced baselines carry the layout of the page (a small chunk inside the PNG, versioned with `@pixsame/analysis`), which lets a failed comparison say "One element moved down by 40 px" instead of only listing changed areas.
 
-Old baselines keep working: they still compare, and are described from the pixels alone. They get the layout when your tests replace them. The Cypress and Playwright packages tell you once per run when they meet one (in Cypress also in the review carousel, in Playwright also in the HTML report) and point here.
+Old baselines keep working: they still compare, and are described from the pixels alone. They get the layout when your tests replace them. The Cypress, Playwright and Vitest packages tell you once per run when they meet one (in Cypress also in the review carousel, in Playwright also in the HTML report) and point here.
 
 ```text
 $ npx pixsame baselines
@@ -25,7 +25,7 @@ If that does not work, run the command yourself:
   npx cypress run --expose pluginVisualRegressionUpdateImages=true
 ```
 
-The proposed command is the one for your runner: `--expose` for Cypress 15.10 and later, `--env` before that, and `PIXSAME_UPDATE_IMAGES=true npx playwright test` for Playwright. Cypress takes the option on the command line for a single run; Playwright takes it from the `PIXSAME_UPDATE_IMAGES` environment variable (`true` or `failures-only`), which overrides `updateImages` in your config.
+The proposed command is the one for your runner: `--expose` for Cypress 15.10 and later, `--env` before that, `PIXSAME_UPDATE_IMAGES=true npx playwright test` for Playwright and `PIXSAME_UPDATE_IMAGES=true npx vitest run` for Vitest. Cypress takes the option on the command line for a single run; Playwright and Vitest take it from the `PIXSAME_UPDATE_IMAGES` environment variable (`true` or `failures-only`), which overrides `updateImages` in your config.
 
 ### `--update`
 
@@ -38,26 +38,28 @@ npx pixsame baselines --update
 It finds the runner from the config in the current directory, shows the command and asks before running it. It asks for what it can't find:
 
 - no config here: the path of the directory that has it
-- both configs here: which runner
+- more than one runner has a config here: which runner
 - Cypress not installed there: its version
 
 Then it runs the tests, and checks the baselines again. It replaces every baseline in that run, like `updateImages: true`; add `--failures-only` for only the failing ones. Review and commit the changed images.
 
-Without a terminal (CI, an agent) it can't ask, so it stops and names the flag that answers: `--dir <path>`, `--runner cypress|playwright`, `--cypress-version <x.y.z>`, `--yes`.
+A `vitest.config.*` or `vite.config.*` counts as the Vitest runner only when it names `@pixsame/vitest-visual-regression-diff`, because many Cypress and Playwright projects also have a Vitest config for unit tests. If the plugin is added in another file, pass `--runner vitest`.
+
+Without a terminal (CI, an agent) it can't ask, so it stops and names the flag that answers: `--dir <path>`, `--runner cypress|playwright|vitest`, `--cypress-version <x.y.z>`, `--yes`.
 
 | Option                  | What it does                                             |
 | ----------------------- | -------------------------------------------------------- |
 | `--update`              | Run your tests once so the runner replaces the baselines |
 | `--failures-only`       | With `--update`: replace only the failing baselines      |
 | `--yes`                 | With `--update`: don't ask before running                |
-| `--runner <name>`       | `cypress` or `playwright`                                |
+| `--runner <name>`       | `cypress`, `playwright` or `vitest`                      |
 | `--dir <path>`          | The directory with the runner config                     |
 | `--cypress-version <v>` | Cypress version, when it isn't installed there           |
 | `--json`                | Print the report as JSON, for scripts and agents         |
 
 ## `review [dir...]`
 
-Opens a page to look at the failed comparisons of the last run and replace baselines, for any run that left a manifest (`visual-regression-manifest*.json`): Playwright, Cypress or `visual-regression-compare`.
+Opens a page to look at the failed comparisons of the last run and replace baselines, for any run that left a manifest (`visual-regression-manifest*.json`): Playwright, Cypress, Vitest or `visual-regression-compare`.
 
 ```bash
 npx pixsame review
@@ -74,7 +76,7 @@ The page is reachable only from this machine, at an address with a random token 
 | `--port <n>`        | Serve on this port (default: a free one)                                               |
 | `--repo-root <dir>` | Apply the manifests' paths to this repository instead (default: next to each manifest) |
 
-`npx pixsame review --out report.html` writes the same page as one file with the images inside it: a report of the failed comparisons to keep or to upload from CI, for a Playwright or a Cypress run alike. It shows the pins and the lists, and has no **Replace baseline** button.
+`npx pixsame review --out report.html` writes the same page as one file with the images inside it: a report of the failed comparisons to keep or to upload from CI, for a Playwright, Cypress or Vitest run alike. It shows the pins and the lists, and has no **Replace baseline** button.
 
 The paths in a manifest are relative to the manifest file, so the page finds the images next to it. For a manifest downloaded from CI, pass `--repo-root` to apply its paths to your checkout.
 

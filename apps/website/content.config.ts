@@ -2,6 +2,7 @@ import { defineCollection, defineContentConfig, z } from '@nuxt/content';
 
 const plugin = '../../packages/cypress-plugin-visual-regression-diff';
 const playwright = '../../packages/playwright-visual-regression-diff';
+const vitest = '../../packages/vitest-visual-regression-diff';
 
 export default defineContentConfig({
   collections: {
@@ -42,6 +43,15 @@ export default defineContentConfig({
         cwd: playwright,
         include: 'README.md',
         prefix: '/readme-playwright',
+      },
+    }),
+    // The Vitest plugin page is the Vitest package README, sliced in nuxt.config.ts. English only for now.
+    readmeVitest: defineCollection({
+      type: 'page',
+      source: {
+        cwd: vitest,
+        include: 'README.md',
+        prefix: '/readme-vitest',
       },
     }),
     // The release notes live next to the package; render them as-is.

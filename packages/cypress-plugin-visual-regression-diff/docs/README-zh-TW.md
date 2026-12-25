@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 8b34f66a26df07ec
+source: 3fcfa118817c9261
 ---
 
 ## 快速開始
@@ -519,6 +519,14 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
   }),
 );
 ```
+
+### 測試標題很長時會怎樣？
+
+檔名是 `<title>_#<n>.png`，每次比對都會先在旁邊寫入 `<title>_#<n>.actual.png`。ext4 接受最長 255 位元組的檔名；NTFS 和 APFS 接受 255 個 UTF-16 單元，能容納的字元數不會更少。因此，超過 244 位元組（UTF-8 位元組，不是字元）的名稱在所有系統上都以相同方式縮短：標題中放得下的開頭部分，接著是 `~` 和整個標題的 SHA-256 的 8 位十六進位數字，最後是計數器，例如 `a very long title … that goes~3f9c2a1b_#0.png`。
+
+同一個標題一律得到同一個名稱，開頭相同的兩個長標題會得到不同的雜湊。244 位元組以下（含）的名稱不會變動。只縮短檔名，不縮短 `imagesPath` 中的資料夾。在 Windows 上，這麼長的路徑可能超過 260 個字元，Git 只有在設定 `git config core.longpaths true` 後才能處理。
+
+在此之前，較長的名稱只在 macOS 和 Windows 上、且標題含多位元組字元時可用。已經以這種名稱存在的基準影像會保留原名稱，在 Linux 上仍會像以前一樣失敗；要得到短名稱，請在那裡刪除它。使用該標題的新截圖會得到短名稱。
 
 ### 如何在影像檔名中加入瀏覽器名稱（用於跨瀏覽器測試）？
 

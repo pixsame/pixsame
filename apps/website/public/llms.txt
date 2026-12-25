@@ -9,9 +9,10 @@
 - [Configuration](https://pixsame.com/docs/reference/configuration): every option of the Cypress plugin
 - [Migrate from @frsource](https://pixsame.com/docs/getting-started/migrate-from-frsource): move to the @pixsame package
 - [Cypress plugin](https://pixsame.com/products/cypress-plugin): overview and changelog
+- [Vitest plugin](https://pixsame.com/vitest): install and options for Vitest browser mode
 - [Playwright plugin](https://pixsame.com/products/playwright-plugin): install, options, remote browser in Docker
 - [GitHub App](https://pixsame.com/github-app): check run and pull request comment with old, diff and new images, and baseline approval by button or comment; docs: https://pixsame.com/docs/integrations/github-app
-- [GitHub App: set up your workflow](https://pixsame.com/docs/integrations/github-app-workflow): upload the manifest and snapshot folders as an artifact (Cypress and Playwright)
+- [GitHub App: set up your workflow](https://pixsame.com/docs/integrations/github-app-workflow): upload the manifest and snapshot folders as an artifact (Cypress, Playwright and Vitest)
 - [GitHub App: configure](https://pixsame.com/docs/integrations/github-app-config): the `.github/pixsame.yml` file
 - [GitHub App: review and approve](https://pixsame.com/docs/integrations/github-app-review): buttons, `/pixsame approve`, what the App refuses
 - [GitHub App: security and permissions](https://pixsame.com/docs/integrations/github-app-security): permissions and the checks on every approval
@@ -35,9 +36,9 @@
 
 ## Status
 
-- Available: Cypress plugin (`@pixsame/cypress-plugin-visual-regression-diff`), Playwright plugin (`@pixsame/playwright-visual-regression-diff`), open run manifest format (`visual-regression-manifest`, https://visual-regression.dev)
+- Available: Cypress plugin (`@pixsame/cypress-plugin-visual-regression-diff`), Playwright plugin (`@pixsame/playwright-visual-regression-diff`), Vitest plugin (`@pixsame/vitest-visual-regression-diff`, Vitest browser mode), open run manifest format (`visual-regression-manifest`, https://visual-regression.dev)
 - Available: GitHub App (hosted at github.pixsame.com, free, or self-hosted)
-- Coming soon: Vitest plugin, hosted platform (server renderer, image and diff viewer, AI auto-evaluator)
+- Coming soon: hosted platform (server renderer, image and diff viewer, AI auto-evaluator)
 
 ## Contact
 

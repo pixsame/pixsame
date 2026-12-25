@@ -2,7 +2,7 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { Fixture } from './types.js';
 
-// Static, animation-free pages: both runners render exactly this markup, so a
+// Static, animation-free pages: every runner renders exactly this markup, so a
 // change in the output can only come from the adapter under test.
 const page = (accent: string, extra = '', top = '') => `<!doctype html>
 <html><head><style>
@@ -25,6 +25,9 @@ const FIXTURES: Record<Fixture, string> = {
   tall: page('#3b82f6', '<div class="filler"></div>'),
   banner: page('#3b82f6', '', '<div class="promo">Free shipping</div>'),
 };
+
+/** The markup of a fixture page, for a runner that renders it into its own page instead of loading it. */
+export const fixtureHtml = (name: Fixture) => FIXTURES[name];
 
 export const startFixtureServer = async () => {
   const server = http.createServer((req, res) => {

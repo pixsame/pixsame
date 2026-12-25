@@ -1,4 +1,6 @@
+import fs from 'fs';
 import path from 'path';
+import { fitFileName } from '@pixsame/analysis';
 import sanitize from 'sanitize-filename';
 import { PATH_VARIABLES, WINDOWS_LIKE_DRIVE_REGEX } from './constants';
 import { targetPlatformFor } from './manifest.utils';
@@ -81,9 +83,19 @@ export class ScreenshotNamer {
   private readonly counters = new Map<string, number>();
 
   next(dir: string, title: string) {
-    const stem = path.join(dir, sanitize(title));
+    // the same text as before for a name that fits; two long titles that only
+    // differ past the cut count apart
+    const stem = path.join(dir, fitFileName(sanitize(title), '', title));
     const n = (this.counters.get(stem) ?? -1) + 1;
     this.counters.set(stem, n);
-    return `${sanitize(title)}_#${n}`;
+    const before = `${sanitize(title)}_#${n}`;
+    // a name the file system could refuse is shortened, see `fitFileName`
+    const name = fitFileName(sanitize(title), `_#${n}`, title);
+    // Before names were shortened, some of them still worked: up to 251 bytes
+    // as long as the comparison passed, and more where the file system counts
+    // characters. A baseline saved under such a name keeps it.
+    return name !== before && fs.existsSync(path.join(dir, `${before}.png`))
+      ? before
+      : name;
   }
 }

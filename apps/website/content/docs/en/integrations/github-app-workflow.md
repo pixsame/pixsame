@@ -65,6 +65,33 @@ jobs:
 
 Every Playwright worker writes its own manifest to `test-results/visual-regression-manifest.playwright.w<n>.json`. The App merges them. Baselines and the `.actual.png` and `.diff.png` files are in `__image_snapshots__` next to each test file by default. If you changed `imagesPath` or the folder of your tests, change `path`.
 
+## Vitest
+
+```yaml
+name: visual
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-regression
+          path: |
+            test-results/visual-regression-manifest.*.json
+            src/**/__image_snapshots__/**
+```
+
+Each Vitest project (browser instance) writes its own manifest to `test-results/visual-regression-manifest.vitest.<project>.json`. The App merges them. Baselines and the `.actual.png` and `.diff.png` files are in `__image_snapshots__` next to each test file by default. If you changed `imagesPath` or the folder of your tests, change `path`.
+
 ## Rules for the artifact
 
 - Use one `upload-artifact` step with all paths, as above. The images keep their position relative to the manifest.

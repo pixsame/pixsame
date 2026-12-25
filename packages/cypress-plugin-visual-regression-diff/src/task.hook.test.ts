@@ -15,10 +15,11 @@ import {
   recordPendingDiffTask,
   getPendingDiffsTask,
   clearPendingDiffsTask,
+  initTaskHook,
 } from './task.hook';
 import { generateScreenshotPath } from './screenshotPath.utils';
 import { getPNGMetadata, isImageGeneratedByPlugin } from './image.utils';
-import { IMAGE_SNAPSHOT_PREFIX } from './constants';
+import { IMAGE_SNAPSHOT_PREFIX, TASK } from './constants';
 import {
   getManifestEntries,
   getManifestPath,
@@ -74,6 +75,30 @@ const writeTmpFixture = async (pathToWriteTo: string, fixtureName: string) => {
   );
   return pathToWriteTo;
 };
+
+describe('the getScreenshotPathInfo task', () => {
+  it('looks for a baseline under an old long name in the project root of the config', async () => {
+    const { path: projectRoot, cleanup } = await dir({ unsafeCleanup: true });
+    const title = '图'.repeat(82);
+    await fs.mkdir(path.join(projectRoot, 'images'));
+    await fs.writeFile(path.join(projectRoot, 'images', `${title}_#0.png`), '');
+    const task = initTaskHook({
+      projectRoot,
+    } as Cypress.PluginConfigOptions)[TASK.getScreenshotPathInfo];
+    const cfg = {
+      titleFromOptions: title,
+      imagesPath: 'images',
+      specPath: 'spec.ts',
+      currentRetryNumber: 0,
+      testId: 'long-name',
+      pathVariables: { os: 'linux', browser: 'electron' },
+      // what a page could send; the config wins
+      projectRoot: path.join(projectRoot, 'nowhere'),
+    };
+    expect(task(cfg).title).toBe(`${title}_#0.actual`);
+    await cleanup();
+  });
+});
 
 describe('getScreenshotPathInfoTask', () => {
   const specPath = 'some/nested/spec-path/spec.ts';
