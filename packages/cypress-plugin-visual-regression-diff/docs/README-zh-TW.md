@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 3f44022a8b98094f
+source: 3fcfa118817c9261
 ---
 
 ## 快速開始
@@ -526,7 +526,7 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
 
 同一個標題一律得到同一個名稱，開頭相同的兩個長標題會得到不同的雜湊。244 位元組以下（含）的名稱不會變動。只縮短檔名，不縮短 `imagesPath` 中的資料夾。在 Windows 上，這麼長的路徑可能超過 260 個字元，Git 只有在設定 `git config core.longpaths true` 後才能處理。
 
-在此之前，較長的名稱只在 macOS 和 Windows 上、且標題含多位元組字元時可用。已經以這種名稱存在的基準影像會保留原名稱。使用該標題的新截圖會得到短名稱。
+在此之前，較長的名稱只在 macOS 和 Windows 上、且標題含多位元組字元時可用。已經以這種名稱存在的基準影像會保留原名稱，在 Linux 上仍會像以前一樣失敗；要得到短名稱，請在那裡刪除它。使用該標題的新截圖會得到短名稱。
 
 ### 如何在影像檔名中加入瀏覽器名稱（用於跨瀏覽器測試）？
 

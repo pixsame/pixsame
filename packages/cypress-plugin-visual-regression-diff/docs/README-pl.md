@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 3f44022a8b98094f
+source: 3fcfa118817c9261
 ---
 
 ## Pierwsze kroki
@@ -526,7 +526,7 @@ Nazwa pliku to `<title>_#<n>.png`, a każde porównanie najpierw zapisuje obok `
 
 Ten sam tytuł zawsze daje tę samą nazwę, a dwa długie tytuły o tym samym początku dostają różne skróty. Nazwy o długości 244 bajtów lub krótsze nie są zmieniane. Skracana jest tylko nazwa pliku, nie foldery z `imagesPath`. W systemie Windows tak długa ścieżka może przekroczyć 260 znaków, a Git obsługuje to tylko z `git config core.longpaths true`.
 
-Wcześniej dłuższa nazwa działała tylko dla tytułów ze znakami wielobajtowymi w systemach macOS i Windows. Baseline, który istnieje pod taką nazwą, zachowuje ją. Nowy zrzut ekranu z takim tytułem dostaje krótką nazwę.
+Wcześniej dłuższa nazwa działała tylko dla tytułów ze znakami wielobajtowymi w systemach macOS i Windows. Baseline, który istnieje pod taką nazwą, zachowuje ją i w systemie Linux nadal kończy się błędem, tak jak wcześniej; żeby dostać krótką nazwę, należy go tam usunąć. Nowy zrzut ekranu z takim tytułem dostaje krótką nazwę.
 
 ### Jak dodać nazwę przeglądarki do nazw plików obrazów (testy cross-browser)?
 

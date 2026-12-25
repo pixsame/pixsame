@@ -597,7 +597,7 @@ The file name is `<title>_#<n>.png`, and every comparison first writes `<title>_
 
 The same title always gives the same name, and two long titles with the same start get different hashes. Names of 244 bytes or less are not touched. Only the file name is shortened, not the folders of `imagesPath`. On Windows a path this long can pass 260 characters, which Git only handles with `git config core.longpaths true`.
 
-Before this, a longer name worked only for titles with multi-byte characters on macOS and Windows. A baseline that exists under such a name keeps it. A new screenshot with that title gets the short name.
+Before this, a longer name worked only for titles with multi-byte characters on macOS and Windows. A baseline that exists under such a name keeps it, and it still fails on Linux as it did before; delete it there to get the short name. A new screenshot with that title gets the short name.
 
 </details>
 

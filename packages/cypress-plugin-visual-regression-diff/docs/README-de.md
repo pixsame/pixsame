@@ -1,6 +1,6 @@
 ---
 reviewed: false
-source: 3f44022a8b98094f
+source: 3fcfa118817c9261
 ---
 
 ## Erste Schritte
@@ -526,7 +526,7 @@ Der Dateiname ist `<title>_#<n>.png`, und jeder Vergleich schreibt zuerst `<titl
 
 Derselbe Titel ergibt immer denselben Namen, und zwei lange Titel mit demselben Anfang bekommen verschiedene Hashes. Namen mit 244 Bytes oder weniger bleiben unverändert. Gekürzt wird nur der Dateiname, nicht die Ordner aus `imagesPath`. Unter Windows kann ein so langer Pfad 260 Zeichen überschreiten; Git kommt damit nur mit `git config core.longpaths true` zurecht.
 
-Vorher funktionierte ein längerer Name nur für Titel mit Mehrbyte-Zeichen unter macOS und Windows. Eine Baseline, die unter einem solchen Namen existiert, behält ihn. Ein neuer Screenshot mit diesem Titel bekommt den kurzen Namen.
+Vorher funktionierte ein längerer Name nur für Titel mit Mehrbyte-Zeichen unter macOS und Windows. Eine Baseline, die unter einem solchen Namen existiert, behält ihn und schlägt unter Linux weiterhin fehl, wie zuvor; löschen Sie sie dort, um den kurzen Namen zu bekommen. Ein neuer Screenshot mit diesem Titel bekommt den kurzen Namen.
 
 ### Wie nehme ich den Browsernamen in die Bilddateinamen auf (für Cross-Browser-Tests)?
 

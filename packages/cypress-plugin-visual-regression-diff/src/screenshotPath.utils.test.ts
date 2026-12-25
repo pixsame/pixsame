@@ -1,4 +1,4 @@
-import { it, expect, describe, beforeEach } from 'vitest';
+import { it, expect, describe, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -269,17 +269,27 @@ describe('long titles', () => {
     expect(wasScreenshotUsed(`${second}.png`)).toBe(false);
   });
 
-  it('keeps the old name of a baseline that exists under it', () => {
-    const projectRoot = fs.mkdtempSync(
-      path.join(os.tmpdir(), 'pixsame-names-'),
-    );
-    // 86 characters: within 255 UTF-16 units with `.actual.png`, but 258 bytes
-    const title = '图'.repeat(82);
-    const call = () =>
+  it('counts each long title on its own, also when they start the same', () => {
+    const start = 'f'.repeat(300);
+    expect(shot(`${start} one`)).toMatch(/_#0\.actual\.png$/);
+    expect(shot(`${start} two`)).toMatch(/_#0\.actual\.png$/);
+    expect(shot(`${start} one`)).toMatch(/_#1\.actual\.png$/);
+  });
+
+  describe('with a baseline saved before names were shortened', () => {
+    let projectRoot: string;
+    beforeEach(() => {
+      projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'pixsame-names-'));
+      fs.mkdirSync(path.join(projectRoot, 'images'));
+    });
+    afterEach(() => {
+      fs.rmSync(projectRoot, { recursive: true, force: true });
+    });
+    const call = (title: string, imagesPath = 'images') =>
       path.basename(
         generateScreenshotPath({
           titleFromOptions: title,
-          imagesPath: 'images',
+          imagesPath,
           specPath: 'some/spec.ts',
           pathVariables,
           currentRetryNumber: 0,
@@ -287,21 +297,49 @@ describe('long titles', () => {
           projectRoot,
         }),
       );
-    fs.mkdirSync(path.join(projectRoot, 'images'));
-    const old = path.join(projectRoot, 'images', `${title}_#0.png`);
-    let canHoldOldName = true;
-    try {
-      fs.writeFileSync(old, '');
-    } catch {
-      canHoldOldName = false; // a file system that counts bytes never had it
-    }
-    const first = call();
-    if (canHoldOldName) {
-      expect(first).toBe(`${title}_#0.actual.png`);
+
+    it('keeps the old name, and shortens the next screenshot', () => {
+      // `<title>_#0.actual.png` is 96 characters and 260 bytes: only a file
+      // system that counts characters could write it. The baseline itself is
+      // 253 bytes, so this test can create it anywhere.
+      const title = '图'.repeat(82);
+      fs.writeFileSync(path.join(projectRoot, 'images', `${title}_#0.png`), '');
+      expect(call(title)).toBe(`${title}_#0.actual.png`);
       expect(wasScreenshotUsed(`images/${title}_#0.png`)).toBe(true);
-    }
-    // no baseline under the old name for the second screenshot
-    expect(call()).toMatch(/^图+~[0-9a-f]{8}_#1\.actual\.png$/);
-    fs.rmSync(projectRoot, { recursive: true, force: true });
+      // no baseline under the old name for the second screenshot
+      expect(call(title)).toMatch(/^图+~[0-9a-f]{8}_#1\.actual\.png$/);
+      expect(wasScreenshotUsed(`images/${title}_#1.png`)).toBe(false);
+    });
+
+    it('finds it under an absolute imagesPath too', () => {
+      const title = '图'.repeat(82);
+      const dir = path.join(projectRoot, 'elsewhere');
+      fs.mkdirSync(dir);
+      fs.writeFileSync(path.join(dir, `${title}_#0.png`), '');
+      expect(call(title, dir.split(path.sep).join('/'))).toBe(
+        `${title}_#0.actual.png`,
+      );
+    });
+
+    it('does not keep a name whose .actual.png no file system takes', () => {
+      const title = 'a'.repeat(246);
+      fs.writeFileSync(path.join(projectRoot, 'images', `${title}_#0.png`), '');
+      expect(call(title)).toMatch(/^a+~[0-9a-f]{8}_#0\.actual\.png$/);
+    });
+  });
+});
+
+describe('a title with nothing left after sanitizing', () => {
+  it('keeps its file next to the folder, as before', () => {
+    const file = generateScreenshotPath({
+      titleFromOptions: '???',
+      imagesPath: 'images',
+      specPath: 'some/spec.ts',
+      pathVariables,
+      currentRetryNumber: 0,
+      testId: 'r1',
+    });
+    expect(file).toBe(path.join(IMAGE_SNAPSHOT_PREFIX, 'images_#0.actual.png'));
+    expect(wasScreenshotUsed('images_#0.png')).toBe(true);
   });
 });
