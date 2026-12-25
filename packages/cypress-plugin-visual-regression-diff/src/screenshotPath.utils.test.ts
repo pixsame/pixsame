@@ -1,5 +1,8 @@
 import { it, expect, describe, beforeEach } from 'vitest';
+import fs from 'fs';
+import os from 'os';
 import path from 'path';
+import { MAX_NAME_BYTES } from '@pixsame/analysis';
 import {
   expandPathVariables,
   generateScreenshotPath,
@@ -204,5 +207,101 @@ describe('resetScreenshotNameCache', () => {
     expect(shot('a', { retry: 1 })).toBe('a_#0.actual.png');
     expect(wasScreenshotUsed('images/a_#0.png')).toBe(true);
     expect(wasScreenshotUsed('images/nope_#0.png')).toBe(false);
+  });
+});
+
+describe('long titles', () => {
+  const stem = (file: string) => file.replace(/\.actual\.png$/, '');
+  const bytes = (text: string) => Buffer.byteLength(text);
+
+  it('keeps a name of exactly the limit', () => {
+    const title = 'a'.repeat(MAX_NAME_BYTES - 3);
+    expect(shot(title)).toBe(`${title}_#0.actual.png`);
+  });
+
+  it('shortens a longer name to the limit, with a hash of the title', () => {
+    const title = 'a'.repeat(MAX_NAME_BYTES - 2);
+    const file = shot(title);
+    expect(stem(file)).toMatch(/^a+~[0-9a-f]{8}_#0$/);
+    expect(bytes(stem(file))).toBe(MAX_NAME_BYTES);
+    expect(bytes(file)).toBe(255);
+  });
+
+  it('counts bytes, not characters, and never cuts a character in half', () => {
+    const title = '截图'.repeat(60); // 120 characters, 360 bytes
+    const file = shot(title);
+    expect(bytes(stem(file))).toBeLessThanOrEqual(MAX_NAME_BYTES);
+    expect(stem(file)).toMatch(/^(截图)*截?~[0-9a-f]{8}_#0$/);
+    // an emoji is 4 bytes and two UTF-16 units
+    expect(stem(shot('😀'.repeat(80)))).toMatch(/^(😀)+~[0-9a-f]{8}_#0$/);
+  });
+
+  it('gives the same title the same name, and numbers repeats', () => {
+    const title = 'b'.repeat(300);
+    const first = shot(title);
+    expect(shot(title)).toBe(first.replace('_#0', '_#1'));
+    resetScreenshotNameCache();
+    expect(shot(title)).toBe(first);
+  });
+
+  it('gives two long titles with the same start different names', () => {
+    const start = 'c'.repeat(300);
+    expect(shot(`${start} one`)).not.toBe(shot(`${start} two`));
+  });
+
+  it('reuses the names of the failed attempt on retry', () => {
+    const title = 'd'.repeat(300);
+    const first = shot(title);
+    shot(title);
+    expect(shot(title, { retry: 1 })).toBe(first);
+  });
+
+  it('knows which shortened names were used, for cleanup', () => {
+    const title = 'e'.repeat(300);
+    const first = `images/${stem(shot(title))}`;
+    const second = `images/${stem(shot(title))}`;
+    expect(wasScreenshotUsed(`${first}.png`)).toBe(true);
+    expect(wasScreenshotUsed(`${second}.actual.png`)).toBe(true);
+    expect(wasScreenshotUsed(first.replace('_#0', '_#2') + '.png')).toBe(false);
+    // the retry took one screenshot only
+    shot(title, { retry: 1 });
+    expect(wasScreenshotUsed(`${first}.png`)).toBe(true);
+    expect(wasScreenshotUsed(`${second}.png`)).toBe(false);
+  });
+
+  it('keeps the old name of a baseline that exists under it', () => {
+    const projectRoot = fs.mkdtempSync(
+      path.join(os.tmpdir(), 'pixsame-names-'),
+    );
+    // 86 characters: within 255 UTF-16 units with `.actual.png`, but 258 bytes
+    const title = '图'.repeat(82);
+    const call = () =>
+      path.basename(
+        generateScreenshotPath({
+          titleFromOptions: title,
+          imagesPath: 'images',
+          specPath: 'some/spec.ts',
+          pathVariables,
+          currentRetryNumber: 0,
+          testId: 'r1',
+          projectRoot,
+        }),
+      );
+    fs.mkdirSync(path.join(projectRoot, 'images'));
+    const old = path.join(projectRoot, 'images', `${title}_#0.png`);
+    let canHoldOldName = true;
+    try {
+      fs.writeFileSync(old, '');
+    } catch {
+      canHoldOldName = false; // a file system that counts bytes never had it
+    }
+    const first = call();
+    if (canHoldOldName) {
+      expect(first).toBe(`${title}_#0.actual.png`);
+      expect(wasScreenshotUsed(`images/${title}_#0.png`)).toBe(true);
+    }
+    // no baseline under the old name for the second screenshot
+    expect(call()).toMatch(/^图+~[0-9a-f]{8}_#1\.actual\.png$/);
+    fs.rmSync(projectRoot, { recursive: true, force: true });
   });
 });

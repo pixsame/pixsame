@@ -1,4 +1,6 @@
+import fs from 'fs';
 import path from 'path';
+import { fitFileName } from '@pixsame/analysis';
 import {
   FILE_SUFFIX,
   IMAGE_SNAPSHOT_PREFIX,
@@ -7,6 +9,7 @@ import {
   type PathVariables,
 } from './constants';
 import sanitize from 'sanitize-filename';
+import { parseAbsolutePath } from './afterScreenshot.hook';
 
 // highest `_#n` index handed out per screenshot path during the current spec
 const nameCacheCounter: Record<string, number> = {};
@@ -15,6 +18,10 @@ const nameCacheCounter: Record<string, number> = {};
 // screenshots get the same names again
 const countersBeforeAttempt: Record<string, number> = {};
 let currentAttempt: { testId: string; retry: number } | undefined;
+// shortened names handed out during the current spec (`<path>_#n`), with the
+// counter each one came from: the counters are kept per whole title, which a
+// shortened file name no longer shows
+const shortenedNames = new Map<string, { counterKey: string; n: number }>();
 
 const resetMap = (map: Record<string, unknown>) => {
   // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
@@ -91,6 +98,7 @@ export const generateScreenshotPath = ({
   pathVariables,
   currentRetryNumber,
   testId,
+  projectRoot,
 }: {
   titleFromOptions: string;
   imagesPath: string;
@@ -100,13 +108,16 @@ export const generateScreenshotPath = ({
   currentRetryNumber: number;
   /** Stable id of the test being run; used to tell a retry from the next test. */
   testId: string;
+  /** Where relative paths start; needed to find a baseline saved under a long name. */
+  projectRoot?: string;
 }) => {
-  const screenshotPath = path.join(
+  const dir = path.join(
     ...imagesPath
       .split('/')
       .map(parsePathPartVariables.bind(void 0, specPath, pathVariables)),
-    sanitize(titleFromOptions),
   );
+  const readable = sanitize(titleFromOptions);
+  const screenshotPath = path.join(dir, readable);
 
   startAttempt(testId, currentRetryNumber);
 
@@ -117,9 +128,35 @@ export const generateScreenshotPath = ({
     countersBeforeAttempt[screenshotPath] = nameCacheCounter[screenshotPath];
   }
 
+  const n = ++nameCacheCounter[screenshotPath];
+  const counter = `_#${n}`;
+  const before = `${readable}${counter}`;
+  // a name the file system could refuse is shortened, see `fitFileName`
+  let name = fitFileName(readable, counter, titleFromOptions);
+  if (name !== before) {
+    // Before names were shortened, a longer multi-byte name still worked where
+    // the file system counts characters. A baseline saved under such a name
+    // keeps it.
+    const hasBaselineUnderOldName =
+      projectRoot !== undefined &&
+      fs.existsSync(
+        parseAbsolutePath({
+          screenshotPath: path.join(dir, `${before}.png`),
+          projectRoot,
+        }),
+      );
+    if (hasBaselineUnderOldName) name = before;
+    else
+      shortenedNames.set(path.join(dir, name), {
+        counterKey: screenshotPath,
+        n,
+      });
+  }
+
   return path.join(
     IMAGE_SNAPSHOT_PREFIX,
-    `${screenshotPath}_#${++nameCacheCounter[screenshotPath]}${FILE_SUFFIX.actual}.png`,
+    dir,
+    `${name}${FILE_SUFFIX.actual}.png`,
   );
 };
 
@@ -132,6 +169,8 @@ export const wasScreenshotUsed = (imagePath: string) => {
   const [, screenshotPath, numString] = matched;
   const num = parseInt(numString);
   /* c8 ignore next */ if (!screenshotPath || isNaN(num)) return false;
+  const shortened = shortenedNames.get(`${screenshotPath}_#${num}`);
+  if (shortened) return shortened.n <= nameCacheCounter[shortened.counterKey];
   return (
     screenshotPath in nameCacheCounter &&
     num <= nameCacheCounter[screenshotPath]
@@ -142,4 +181,5 @@ export const resetScreenshotNameCache = () => {
   currentAttempt = undefined;
   resetMap(nameCacheCounter);
   resetMap(countersBeforeAttempt);
+  shortenedNames.clear();
 };
