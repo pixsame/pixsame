@@ -1,7 +1,7 @@
 {
   "name": "@pixsame/vitest-visual-regression-diff",
   "description": "Pixsame for Vitest: visual regression testing for Vitest browser mode with the matchImage flow, baseline layout and run manifest of the pixsame Cypress and Playwright packages.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": "Jakub Freisler <jakub.freisler@frsource.org>",
   "homepage": "https://pixsame.com",
   "repository": {
