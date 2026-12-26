@@ -3,3 +3,4 @@ coverage
 dist
 e2e/test-results
 e2e/**/__image_snapshots__
+CHANGELOG.md
