@@ -95,6 +95,7 @@ export const getScreenshotPathInfoTask = (cfg: {
   pathVariables: PathVariables;
   currentRetryNumber: number;
   testId: string;
+  projectRoot?: string;
 }) => {
   const screenshotPath = generateScreenshotPath(cfg);
 
@@ -318,7 +319,11 @@ export const clearPendingDiffsTask = (): null => {
 
 /* c8 ignore start */
 export const initTaskHook = (config: Cypress.PluginConfigOptions) => ({
-  [TASK.getScreenshotPathInfo]: getScreenshotPathInfoTask,
+  [TASK.getScreenshotPathInfo]: (
+    cfg: Parameters<typeof getScreenshotPathInfoTask>[0],
+  ) =>
+    // the project root comes from the config, never from the browser
+    getScreenshotPathInfoTask({ ...cfg, projectRoot: config.projectRoot }),
   [TASK.cleanupImages]: cleanupImagesTask.bind(undefined, config),
   [TASK.doesFileExist]: doesFileExistTask,
   [TASK.approveImage]: approveImageTask.bind(undefined, config),

@@ -591,6 +591,16 @@ Cypress.Commands.overwrite('matchImage', (originalFn, subject, options = {}) =>
 
 </details>
 
+<details><summary>What happens to a very long test title?</summary>
+
+The file name is `<title>_#<n>.png`, and every comparison first writes `<title>_#<n>.actual.png` next to it. ext4 takes file names of up to 255 bytes; NTFS and APFS take 255 UTF-16 units, which is never fewer characters. So a name longer than 244 bytes (bytes of UTF-8, not characters) is shortened the same way on every system: the start of the title that fits, then `~` and 8 hex digits of the SHA-256 of the whole title, then the counter, for example `a very long title … that goes~3f9c2a1b_#0.png`.
+
+The same title always gives the same name, and two long titles with the same start get different hashes. Names of 244 bytes or less are not touched. Only the file name is shortened, not the folders of `imagesPath`. On Windows a path this long can pass 260 characters, which Git only handles with `git config core.longpaths true`.
+
+Before this, a longer name worked only for titles with multi-byte characters on macOS and Windows. A baseline that exists under such a name keeps it, and it still fails on Linux as it did before; delete it there to get the short name. A new screenshot with that title gets the short name.
+
+</details>
+
 <details><summary>How to include the browser name in image filenames (for cross-browser testing)?</summary>
 
 Use the `{browser}` token in `imagesPath`; it expands to the name of the browser that rendered the screenshot (`chrome`, `firefox`, `electron`, ...):
