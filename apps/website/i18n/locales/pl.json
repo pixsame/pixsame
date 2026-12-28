@@ -141,7 +141,7 @@
     },
     "oss": {
       "title": "Open source, darmowy na zawsze.",
-      "body": "Wszystko, co działa na Twoim komputerze i w Twoim CI, jest na licencji MIT. To pakiety, z których możesz korzystać już dziś albo wkrótce, bez żadnych opłat.",
+      "body": "Wszystko, co działa na Twoim komputerze i w Twoim CI, jest na licencji MIT. To paczki, z których możesz korzystać już dziś albo wkrótce, bez żadnych opłat.",
       "available": "Dostępne",
       "cypress": "Wtyczka do Cypressa",
       "cypressBody": "Regresja wizualna dla Cypressa: matchImage, podgląd różnic w runnerze i wzorce w Twoim repozytorium.",
