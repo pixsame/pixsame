@@ -54,7 +54,7 @@
     "@frsource/prettier-config": "^1.11.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "4.1.12",
-    "del-cli": "7.0.0",
+    "del-cli": "8.0.1",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "vitest": "4.1.12"
