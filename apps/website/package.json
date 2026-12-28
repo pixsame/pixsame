@@ -22,7 +22,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@nuxt/content": "3.17.0",
+    "@nuxt/content": "3.17.1",
     "@nuxtjs/i18n": "10.8.0",
     "@nuxtjs/seo": "5.3.16",
     "@pixsame/ui-layer": "workspace:*",
