@@ -285,7 +285,7 @@ Cypress 測試執行器的右下角會出現一個浮動操作按鈕（FAB）。
 
 ![批次審閱模式示範](https://raw.githubusercontent.com/pixsame/pixsame/main/assets/batch-review-mode.gif)
 
-> 注意：在 `@pixsame/cypress-plugin-visual-regression-diff` 第 2 版之前，批次審閱模式是選用功能。如果您是從 4.x 升級，請參閱[遷移指南](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#4x---5x)。
+> 注意：在 `@pixsame/cypress-plugin-visual-regression-diff` 第 2 版之前，批次審閱模式是選用功能。如果您是從 4.x 升級，請參閱[遷移指南](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#frsource-4x---pixsame-2x)。
 
 ### 如何停用
 

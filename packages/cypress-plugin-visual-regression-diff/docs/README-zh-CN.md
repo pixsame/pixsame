@@ -285,7 +285,7 @@ Cypress 测试运行器右下角会出现一个悬浮操作按钮（FAB）。测
 
 ![批量审查模式演示](https://raw.githubusercontent.com/pixsame/pixsame/main/assets/batch-review-mode.gif)
 
-> 注意：在 `@pixsame/cypress-plugin-visual-regression-diff` 第 2 版之前，批量审查模式是可选启用的。如果您从 4.x 升级，请参阅[迁移指南](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#4x---5x)。
+> 注意：在 `@pixsame/cypress-plugin-visual-regression-diff` 第 2 版之前，批量审查模式是可选启用的。如果您从 4.x 升级，请参阅[迁移指南](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#frsource-4x---pixsame-2x)。
 
 ### 如何禁用
 

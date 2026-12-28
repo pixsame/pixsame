@@ -285,7 +285,7 @@ W prawym dolnym rogu runnera Cypress pojawia się pływający przycisk akcji (FA
 
 ![Demo Trybu Batch Review](https://raw.githubusercontent.com/pixsame/pixsame/main/assets/batch-review-mode.gif)
 
-> Uwaga: przed wersją 2 pakietu `@pixsame/cypress-plugin-visual-regression-diff` tryb Batch Review był opt-in. Zobacz [przewodnik migracji](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#4x---5x), jeśli aktualizujesz z 4.x.
+> Uwaga: przed wersją 2 pakietu `@pixsame/cypress-plugin-visual-regression-diff` tryb Batch Review był opt-in. Zobacz [przewodnik migracji](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#frsource-4x---pixsame-2x), jeśli aktualizujesz z 4.x.
 
 ### Jak wyłączyć
 

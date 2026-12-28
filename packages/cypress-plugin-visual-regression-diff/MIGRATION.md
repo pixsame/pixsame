@@ -1,6 +1,6 @@
 # Migration Guide
 
-## 4.x -> 5.x
+## @frsource 4.x -> @pixsame 2.x
 
 ### Batch Review Mode is enabled by default
 
