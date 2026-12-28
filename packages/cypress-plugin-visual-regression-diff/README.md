@@ -20,7 +20,10 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/pixsame/pixsame/blob/main/assets/logo.svg" alt="Cypress Plugin Visual Regression Diff logo" height="120px"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-signet-dark.svg">
+    <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-signet-light.svg" alt="pixsame logo" height="64">
+  </picture>
 </p>
 
 <h1 align="center">Plugin for Cypress - Visual Regression Diff</h1>

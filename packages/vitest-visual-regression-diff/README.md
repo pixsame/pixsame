@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-signet-dark.svg">
+    <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-signet-light.svg" alt="pixsame logo" height="56">
+  </picture>
+</p>
+
 # pixsame for Vitest
 
 Published as `@pixsame/vitest-visual-regression-diff`. Visual regression testing for [Vitest browser mode](https://vitest.dev/guide/browser/): call `matchImage` in a test, and it compares the screenshot with a baseline kept in your repo, writes a diff when it changes and describes what changed in words. It uses the same comparison, baseline format and [run manifest](https://visual-regression.dev/manifest) as the [Cypress plugin](../cypress-plugin-visual-regression-diff/README.md) and the [Playwright package](../playwright-visual-regression-diff/README.md), so baselines and CI tooling work for all three runners.

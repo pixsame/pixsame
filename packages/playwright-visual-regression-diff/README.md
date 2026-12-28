@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-signet-dark.svg">
+    <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-signet-light.svg" alt="pixsame logo" height="56">
+  </picture>
+</p>
+
 # pixsame for Playwright
 
 Published as `@pixsame/playwright-visual-regression-diff`. Visual regression testing for [Playwright](https://playwright.dev): call `matchImage` in a test, and it compares the screenshot with a baseline kept in your repo, shows a diff when it changes and describes what changed in words. It uses the same comparison, baseline format and [run manifest](https://visual-regression.dev/manifest) as the [Cypress plugin](../cypress-plugin-visual-regression-diff/README.md), so baselines and CI tooling work for both runners.
