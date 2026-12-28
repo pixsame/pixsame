@@ -7,7 +7,7 @@ reviewed: false
 
 # Migracja z @frsource
 
-## Dlaczego pakiet się przeniósł
+## Dlaczego paczka się przeniosła
 
 Plugin zaczynał jako `@frsource/cypress-plugin-visual-regression-diff`. Teraz jest w organizacji [pixsame](https://github.com/pixsame), obok formatu manifestu i pozostałych narzędzi, i publikujemy go jako `@pixsame/cypress-plugin-visual-regression-diff`. Stara nazwa jest zamrożona. Nie pójdą tam już żadne wydania, więc poprawki trafią do ciebie dopiero, gdy się przesiądziesz.
 
@@ -30,7 +30,7 @@ Opisana niżej komenda migrate zmienia nazwy plików baseline i wypisuje resztę
 
 ## Użyj komendy migrate
 
-Ostatnie wydania `@frsource` zawierają komendę, która zrobi zmianę nazwy za ciebie. Przechodzi przez każdy `package.json` poniżej bieżącego katalogu i podmienia zależność, przepisuje importy i odwołania do typów w plikach konfiguracji i support, a potem instaluje ponownie tym menedżerem pakietów, który znajdzie:
+Ostatnie wydania `@frsource` zawierają komendę, która zrobi zmianę nazwy za ciebie. Przechodzi przez każdy `package.json` poniżej bieżącego katalogu i podmienia zależność, przepisuje importy i odwołania do typów w plikach konfiguracji i support, a potem instaluje ponownie tym menedżerem paczek, który znajdzie:
 
 ```bash
 npx @frsource/cypress-plugin-visual-regression-diff@latest migrate
@@ -54,11 +54,11 @@ W projekcie na 3.x lub starszej komenda robi dodatkowo trzy rzeczy:
 
 Po aktualizacji pierwszy udany przebieg testów zapisze każdy baseline ponownie w formacie 4.x, więc w gicie wszystkie pokażą się jako zmienione.
 
-Jeśli nazwę pakietu zmieniłeś już ręcznie, nadal możesz uruchomić komendę: zmieni nazwy plików baseline pozostawionych przez 3.x.
+Jeśli nazwę paczki zmieniłeś już ręcznie, nadal możesz uruchomić komendę: zmieni nazwy plików baseline pozostawionych przez 3.x.
 
 ## Wolisz zrobić to ręcznie?
 
-Dwa kroki. Podmień pakiet, a potem znajdź i zamień nazwę w importach:
+Dwa kroki. Podmień paczkę, a potem znajdź i zamień nazwę w importach:
 
 ```bash
 npm uninstall @frsource/cypress-plugin-visual-regression-diff
@@ -72,6 +72,6 @@ npm install --save-dev @pixsame/cypress-plugin-visual-regression-diff
 +import { initPlugin } from '@pixsame/cypress-plugin-visual-regression-diff/plugins';
 ```
 
-Miejsce, które łatwo przeoczyć: jeśli pakiet jest wpisany w `compilerOptions.types` w `tsconfig.json`, zmień nazwę również tam, bo inaczej `tsc` poskarży się na definicję typów, której nie może znaleźć.
+Miejsce, które łatwo przeoczyć: jeśli paczka jest wpisana w `compilerOptions.types` w `tsconfig.json`, zmień nazwę również tam, bo inaczej `tsc` poskarży się na definicję typów, której nie może znaleźć.
 
 Przechodząc z 3.x lub starszej, wprowadź ręcznie także cztery zmiany opisane wyżej.

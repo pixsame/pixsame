@@ -7,7 +7,7 @@ source: 3fcfa118817c9261
 
 ### Instalacja
 
-Plugin wymaga Node.js 20.9 lub nowszego. Bibliotekę zainstalujesz swoim ulubionym menedżerem pakietów:
+Plugin wymaga Node.js 20.9 lub nowszego. Bibliotekę zainstalujesz swoim ulubionym menedżerem paczek:
 
 ```bash
 # npm
@@ -92,7 +92,7 @@ npx cypress run --env "pluginVisualRegressionCleanupUnusedImages=true"
 
 Każde uruchomienie zapisuje manifest JSON z listą wszystkich porównań `matchImage`: z którego testu pochodzi porównanie, wynik, stosunek różnic oraz ścieżki plików baseline, `.actual.png` i `.diff.png`, a także informacje o tym, gdzie uruchomienie się odbyło (dostawca CI, repozytorium, commit, pull request). Czyta go narzędzia CI, takie jak komentarze w PR, panele przeglądu i boty zatwierdzające, po zakończeniu pracy Cypressa.
 
-Format jest otwartym standardem niezależnym od runnera, udokumentowanym na [visual-regression.dev/manifest](https://visual-regression.dev/manifest). Pakiet [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) zawiera JSON Schema, typy, reader, writer i merger, więc narzędzia warto budować na nim, a nie na tym pluginie.
+Format jest otwartym standardem niezależnym od runnera, udokumentowanym na [visual-regression.dev/manifest](https://visual-regression.dev/manifest). Paczka [`visual-regression-manifest`](https://www.npmjs.com/package/visual-regression-manifest) zawiera JSON Schema, typy, reader, writer i merger, więc narzędzia warto budować na nim, a nie na tym pluginie.
 
 Domyślnie plik ląduje obok pozostałych artefaktów Cypressa, w `<screenshotsFolder>/visual-regression-manifest.<testingType>.json`. Warto wgrać go razem z katalogiem snapshotów jako artefakt CI. Aby zapisać go gdzie indziej albo go wyłączyć, służy opcja `pluginVisualRegressionManifestPath` (`false` wyłącza):
 
@@ -285,7 +285,7 @@ W prawym dolnym rogu runnera Cypress pojawia się pływający przycisk akcji (FA
 
 ![Demo Trybu Batch Review](https://raw.githubusercontent.com/pixsame/pixsame/main/assets/batch-review-mode.gif)
 
-> Uwaga: przed wersją 2 pakietu `@pixsame/cypress-plugin-visual-regression-diff` tryb Batch Review był opt-in. Zobacz [przewodnik migracji](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#frsource-4x---pixsame-2x), jeśli aktualizujesz z 4.x.
+> Uwaga: przed wersją 2 paczki `@pixsame/cypress-plugin-visual-regression-diff` tryb Batch Review był opt-in. Zobacz [przewodnik migracji](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#frsource-4x---pixsame-2x), jeśli aktualizujesz z 4.x.
 
 ### Jak wyłączyć
 
