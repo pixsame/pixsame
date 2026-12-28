@@ -22,7 +22,7 @@
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@vitest/browser-playwright": "5.1.2",
-    "cypress": "16.6.0",
+    "cypress": "16.7.0",
     "meta-png": "1.0.6",
     "prettier": "3.10.3",
     "sharp": "0.35.6",
