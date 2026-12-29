@@ -24,11 +24,13 @@
     },
     "packages/analysis": {
       "path": "packages/analysis",
-      "component": "@pixsame/analysis"
+      "component": "@pixsame/analysis",
+      "release-as": "1.0.0"
     },
     "packages/cli": {
       "path": "packages/cli",
-      "component": "pixsame"
+      "component": "pixsame",
+      "release-as": "1.0.0"
     }
   }
 }
