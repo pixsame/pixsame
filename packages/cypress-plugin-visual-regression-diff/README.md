@@ -1,62 +1,41 @@
 <p align="center">
-  <a href="https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff">
-    <img src="https://img.shields.io/npm/v/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="NPM version badge">
+  <a href="https://pixsame.com">
+    <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-lockup-adaptive.svg" alt="pixsame logo" height="84">
   </a>
-  <a href="https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff">
-    <img src="https://img.shields.io/npm/dt/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="NPM total downloads badge">
-  </a>
-  <a href="https://qlty.sh/gh/FRSOURCE/projects/cypress-plugin-visual-regression-diff">
-    <img src="https://qlty.sh/gh/FRSOURCE/projects/cypress-plugin-visual-regression-diff/maintainability.svg" alt="Qlty maintainability badge">
-  </a>
- <a href="https://qlty.sh/gh/FRSOURCE/projects/cypress-plugin-visual-regression-diff">
-    <img src="https://qlty.sh/gh/FRSOURCE/projects/cypress-plugin-visual-regression-diff/coverage.svg" alt="Qlty Code Coverage badge">
-  </a>
-  <a href="https://github.com/semantic-release/semantic-release">
-    <img src="https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg" alt="semantic-relase badge">
-  </a>
-  <a href="https://github.com/pixsame/pixsame/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/pixsame/pixsame.svg" alt="license MIT badge">
-  </a>
+</p>
+
+<h1 align="center">pixsame for Cypress</h1>
+
+<p align="center">Visual regression tests for Cypress, with a review screen that says what changed, in words.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff"><img src="https://img.shields.io/npm/v/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff"><img src="https://img.shields.io/npm/dm/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="npm downloads"></a>
+  <a href="https://github.com/pixsame/pixsame/actions/workflows/ci.yml"><img src="https://github.com/pixsame/pixsame/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/pixsame/pixsame/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@pixsame/cypress-plugin-visual-regression-diff.svg" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <img src="https://github.com/pixsame/pixsame/blob/main/assets/logo.svg" alt="Cypress Plugin Visual Regression Diff logo" height="120px"/>
-</p>
-
-<h1 align="center">Plugin for Cypress - Visual Regression Diff</h1>
-<p align="center">Perform visual regression test with a nice GUI as help. 💅 <i>Only&nbsp;for&nbsp;Cypress!</i> Both e2e and component-testing compatible 💪</p>
-
-> 📣 **We've just become pixsame, and our ecosystem is growing!** Read the [official announcement](https://github.com/pixsame/pixsame/issues/437) for more details.
-
-<p align="center">
-  <a href="#getting-started">Getting Started</a>
-  ·
-  <a href="#usage">Usage</a>
-  ·
-  <a href="#faq">FAQ</a>
-  ·
-  <a href="#migrating-from-frsourcecypress-plugin-visual-regression-diff">Migrating from @frsource</a>
-  ·
-  <a href="https://github.com/pixsame/pixsame/issues">File an Issue</a>
-  ·
-  <a href="https://github.com/pixsame/pixsame/discussions">Have a question or an idea?</a>
-  <br>
+  <a href="https://pixsame.com/docs/integrations/cypress-plugin">Docs</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="https://pixsame.com/docs/getting-started/migrate-from-frsource">Migrating from @frsource</a> ·
+  <a href="https://github.com/pixsame/pixsame/issues">Issues</a> ·
+  <a href="https://github.com/pixsame/pixsame/discussions">Discussions</a>
 </p>
 
 <p align="center">
-  <br>
-  <i>Plugin for visual regression testing that provides smooth experience:
-    <br>Specify threshold below which the test will fail.
-    <br>Quickly preview old &amp; new screenshot directly in the Cypress UI.
-    <br>Find visual changes using images diff.
-    <br>Published as treeshakeable bundles, separate for JS ES5 or modern bundlers thanks to <a href="https://www.npmjs.com/package/microbundle">microbundle</a>.
-    <br>Working with every bundler (tested on webpack, vite, rollup),
-    <br>Provides proper typings as is written completely in <a href="https://www.typescriptlang.org">typescript</a>.</i>
-  <br>
-  <br>
+  <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/packages/cypress-plugin-visual-regression-diff/docs/hero.gif" alt="Batch Review Mode in the Cypress runner: a style change fails two comparisons, the review carousel replaces both baselines and the rerun passes" width="800">
 </p>
 
-![frsource-visual-testing-example](https://user-images.githubusercontent.com/10456649/191988386-2be2ea14-7b7a-4048-a14e-0cad8d21e214.gif)
+> **Note**: this package was `@frsource/cypress-plugin-visual-regression-diff`. From 4.x it is a rename. See [Migrating from @frsource](https://pixsame.com/docs/getting-started/migrate-from-frsource).
+
+## Why pixsame for Cypress
+
+- **What changed, in words.** A failed comparison says "One element moved down by 40 px. Changed: added div.promo "Free shipping"." in the error, in the review screen and in the run manifest.
+- **A review screen in the Cypress runner.** Press **See comparison** on a failed test to flip between old, new and the diff. In headed mode, Batch Review Mode lets you approve many failures at once.
+- **Works with e2e and component tests**, with every bundler (tested on webpack, Vite and Rollup), and ships its own types.
+- **One run manifest.** Every comparison is recorded in an open JSON format, so `npx pixsame review` and the GitHub App read Cypress runs like Playwright and Vitest runs.
 
 ## Getting started
 
@@ -632,79 +611,27 @@ For CI or sharable HTML reports, integrate with a reporter such as [`cypress-moc
 
 ## Migrating from `@frsource/cypress-plugin-visual-regression-diff`
 
-This plugin used to be published as `@frsource/cypress-plugin-visual-regression-diff`. It now lives in the [pixsame](https://github.com/pixsame) organization and is published as `@pixsame/cypress-plugin-visual-regression-diff`. New installs can skip this section and go to [Getting started](#getting-started).
+The package was renamed. Follow the [migration guide](./MIGRATION.md) to switch from `@frsource/cypress-plugin-visual-regression-diff`.
 
-From 4.x, only the name changes. `@pixsame` 1.0.0 is the code of `@frsource` 4.3.0, so your baseline images, configuration and `cy.*` commands keep working as they are. From 3.x or older, the move also includes the upgrade to 4.x, covered in [From 3.x or older](#from-3x-or-older).
+## Part of pixsame
 
-The `@frsource` package ships a command that does the migration. It renames the dependency in every `package.json` below the current directory, updates imports and type references in your config and support files, and reinstalls with the package manager it finds:
+| Package                                                                                                                          | For                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`@pixsame/cypress-plugin-visual-regression-diff`](https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff) | Cypress                                                     |
+| [`@pixsame/playwright-visual-regression-diff`](https://www.npmjs.com/package/@pixsame/playwright-visual-regression-diff)         | Playwright                                                  |
+| [`@pixsame/vitest-visual-regression-diff`](https://www.npmjs.com/package/@pixsame/vitest-visual-regression-diff)                 | Vitest browser mode                                         |
+| [`@pixsame/analysis`](https://www.npmjs.com/package/@pixsame/analysis)                                                           | The "what changed, in words" engine the three above share   |
+| [`pixsame`](https://www.npmjs.com/package/pixsame)                                                                               | Command line: review runs, refresh baselines, check an edit |
+| [GitHub App](https://github.com/pixsame/github-app)                                                                              | Review and approve in a pull request                        |
 
-```bash
-npx @frsource/cypress-plugin-visual-regression-diff@latest migrate
-```
+## Support
 
-Keep the `@latest`. Without it `npx` runs the copy installed in your project, and versions before 4.3 have no `migrate` command.
+Questions and ideas go to [Discussions](https://github.com/pixsame/pixsame/discussions). For help beyond the issue tracker, see [pixsame.com/contact](https://pixsame.com/contact/).
 
-It lists the files it would change and asks before writing anything. Pass `--dry-run` to only see the list, `--yes` to skip the question (required in CI) and `--no-install` to skip the install step.
+## Contributing
 
-### From 3.x or older
-
-Moving from 3.x also means taking the 4.x upgrade, which changed four things:
-
-- 4.0 names baseline files `name_#0.png`, where 3.x wrote `name #0.png`. The command renames every image that 3.x wrote under the old name, wherever it is in the project, along with the `.actual` and `.diff` files next to it. It does not touch images the plugin did not write. If the new name is already taken, it leaves the file alone and lists it.
-- 4.0 removed `imagesDir`. The command lists the places that use it, and you edit those yourself: `imagesDir: 'snaps'` becomes `imagesPath: '{spec_path}/snaps'` (as a plugin option: `pluginVisualRegressionImagesPath`).
-- 4.0 needs Cypress 13 or newer. If the Cypress you have installed, or the range in your `package.json`, is older, the command stops before writing anything.
-- On Cypress 15.10 or newer, 4.1 reads plugin options from `expose`, no longer from `env`. If you upgrade Cypress that far, move every `pluginVisualRegression*` key from `env`, `cypress.env.json` and `--env` to `expose`, or the plugin ignores them. The command lists the lines that set such keys. The [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#40x---41x) has the details.
-
-Run it with `--dry-run` first to see the renames. After the upgrade, the first passing run writes every baseline again in the 4.x format, so expect all of them to show as modified in git.
-
-If you already renamed the package by hand, you can still run the command: it renames the baselines that 3.x left behind.
-
-### By hand
-
-Swap the package and replace the name in your imports:
-
-```bash
-npm uninstall @frsource/cypress-plugin-visual-regression-diff
-npm install --save-dev @pixsame/cypress-plugin-visual-regression-diff
-```
-
-```diff
--import '@frsource/cypress-plugin-visual-regression-diff';
-+import '@pixsame/cypress-plugin-visual-regression-diff';
--import { initPlugin } from '@frsource/cypress-plugin-visual-regression-diff/plugins';
-+import { initPlugin } from '@pixsame/cypress-plugin-visual-regression-diff/plugins';
-```
-
-If you list the package in `compilerOptions.types` of a `tsconfig.json`, rename it there too. From 3.x or older, make the four changes above by hand as well.
-
-## Commercial support
-
-The plugin is free and MIT-licensed, and it stays that way. It's also maintained by one person in his spare time, so if your team needs more than best-effort answers on the issue tracker, here's what I offer:
-
-- **Setup and migration, fixed price.** I get the plugin (or its GitHub App) running in your CI, sort out the "works on my Mac, fails on Linux" baselines, and hand over a short write-up. Usually one to two days.
-- **Priority support, monthly.** A private channel, a response within one business day, and your issues at the top of the pile. Covers the plugin, the manifest tooling and the GitHub App.
-- **Feature work and consulting, hourly.** A missing option, an adapter for your runner, or just an hour to look at why your screenshots drift.
-
-Write to [pixsame@frsource.org](mailto:pixsame@frsource.org) with a sentence about your setup and I'll reply with a quote. If you only want to say thanks, the Sponsor button at the top of this repository does that (GitHub Sponsors, Patreon or Buy Me a Coffee), and every sponsor is listed in the release notes.
-
-Security problems have their own path: see [SECURITY.md](https://github.com/pixsame/pixsame/blob/main/SECURITY.md).
-
-## Questions
-
-Don’t hesitate to ask a question directly on the [discussions board](https://github.com/pixsame/pixsame/discussions)!
-
-## Changelog
-
-Changes for every release are documented in the [release notes](https://github.com/pixsame/pixsame/releases) and [CHANGELOG files of every package](https://github.com/pixsame/pixsame/tree/main/packages).
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](https://github.com/pixsame/pixsame/blob/main/CONTRIBUTING.md). For a security problem, see [SECURITY.md](https://github.com/pixsame/pixsame/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](https://opensource.org/licenses/MIT)
-
-Copyright (c) 2021-present, Jakub FRS Freisler, [FRSOURCE](https://www.frsource.org/)
-
-<p align="center">
-<a href="https://www.frsource.org/" title="Click to visit FRSOURCE page!">
-<img src="https://www.frsource.org/logo.jpg" alt="FRSOURCE logo" height="60px"/>
-</a>
-</p>
+[MIT](https://github.com/pixsame/pixsame/blob/main/LICENSE) © [pixsame](https://pixsame.com)
