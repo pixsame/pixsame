@@ -21,7 +21,7 @@ then re-run `pnpm --filter @pixsame/website translations:lint`.
 
 - No direct address: avoid _ty_, _twój_, _możesz_, _musisz_, _masz_. Prefer impersonal and nominal forms:
   "Plugin można zainstalować...", "Należy dodać...", "Wymagany jest...", headings as nouns ("Instalacja",
-  "Dodawanie pakietu") rather than imperatives.
+  "Dodawanie paczki") rather than imperatives.
 - "baseline" and "diff" are widely used Polish developer loanwords; the glossary accepts _wzorzec_ and _różnice_
   too, but pick one per page and stay with it.
 - Cypress/Playwright in running text are not inflected with apostrophes; keep the product name intact.

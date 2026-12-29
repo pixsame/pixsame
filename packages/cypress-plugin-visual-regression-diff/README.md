@@ -340,7 +340,7 @@ A floating action button (FAB) appears in the bottom-right corner of the Cypress
 
 ![Batch Review Mode demo](https://raw.githubusercontent.com/pixsame/pixsame/main/assets/batch-review-mode.gif)
 
-> Note: Before version 2 of `@pixsame/cypress-plugin-visual-regression-diff` Batch Review Mode was opt-in. See the [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#4x---5x) if you upgrade from 4.x.
+> Note: Before version 2 of `@pixsame/cypress-plugin-visual-regression-diff` Batch Review Mode was opt-in. See the [migration guide](https://github.com/pixsame/pixsame/blob/main/packages/cypress-plugin-visual-regression-diff/MIGRATION.md#frsource-4x---pixsame-2x) if you upgrade from 4.x.
 
 ### How to disable
 
