@@ -154,7 +154,11 @@
       "githubApp": "GitHub App",
       "githubAppBody": "以检查形式展示差异，并直接在 Pull Request 中批准新基线。",
       "vitest": "Vitest runner",
-      "vitestBody": "与之相同的比较引擎和清单，用于 Vitest 项目。"
+      "vitestBody": "与之相同的比较引擎和清单，用于 Vitest 项目。",
+      "cli": "pixsame 命令行",
+      "cliBody": "查看失败的比较、替换基线，并检查一次修改让页面发生了什么变化。",
+      "analysis": "analysis 包",
+      "analysisBody": "用文字说明失败的比较中发生了什么变化。没有模型，没有网络。"
     }
   },
   "product": {
@@ -221,6 +225,14 @@
       "vitest": {
         "name": "Vitest runner",
         "body": "相同的比较引擎和清单，用于 Vitest 浏览器模式。基线保留在你的仓库中。现已可用。"
+      },
+      "cli": {
+        "name": "pixsame 命令行",
+        "body": "打开一次运行中失败的比较供审查，刷新旧基线，并显示一次修改让页面发生了什么变化。现已可用。"
+      },
+      "analysis": {
+        "name": "analysis 包",
+        "body": "把失败的比较变成变化区域、布局位移和一句话。所有运行器都在使用。现已可用。"
       }
     },
     "available": "已提供"
@@ -289,6 +301,8 @@
     "terms": "条款",
     "brand": "Brand",
     "vitest": "Vitest",
+    "cli": "CLI",
+    "analysis": "Analysis",
     "contact": "联系我们",
     "by": "由"
   },
@@ -318,6 +332,18 @@
     "eyebrow": "开源 · MIT · Vitest",
     "title": "面向 Vitest 的视觉回归。",
     "body": "在浏览器模式的测试中调用 matchImage。它会截图并与上次的基线比较，出现差异时说明发生了什么变化。它写出的清单与 Cypress 和 Playwright 插件相同。"
+  },
+  "cli": {
+    "crumb": "pixsame 命令行",
+    "eyebrow": "开源 · MIT · CLI",
+    "title": "pixsame 的命令行工具。",
+    "body": "查看上次运行中失败的比较并替换基线，刷新旧基线，或捕获页面并查看一次修改带来了什么变化。它读取 Cypress、Playwright 和 Vitest 包写出的运行清单，任何内容都不会离开你的电脑。"
+  },
+  "analysis": {
+    "crumb": "analysis 包",
+    "eyebrow": "开源 · MIT · Analysis",
+    "title": "用文字说明发生了什么变化。",
+    "body": "失败的比较只给出一个像素数。这个包把它变成变化区域、布局位移、是否为渲染噪声的判断和一句话，并给出一个键，让同一处变化在多张截图中归为一组。没有模型，没有网络，没有依赖。"
   },
   "changelogs": {
     "title": "更新日志",

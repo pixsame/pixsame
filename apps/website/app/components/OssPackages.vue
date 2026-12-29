@@ -5,6 +5,8 @@ const packages = [
   { key: 'manifest', to: '/docs/reference/manifest', available: true },
   { key: 'playwright', to: '/products/playwright-plugin', available: true },
   { key: 'vitest', to: '/vitest', available: true },
+  { key: 'cli', to: '/products/cli', available: true },
+  { key: 'analysis', to: '/products/analysis', available: true },
   { key: 'renderer', to: '/products', available: false },
   { key: 'githubApp', to: '/github-app', available: true },
 ];

@@ -154,7 +154,11 @@
       "githubApp": "GitHub App",
       "githubAppBody": "將差異以檢查項目呈現，並直接在 Pull Request 中核准新的基準。",
       "vitest": "Vitest runner",
-      "vitestBody": "同一套比對引擎與清單，適用於 Vitest 專案。"
+      "vitestBody": "同一套比對引擎與清單，適用於 Vitest 專案。",
+      "cli": "pixsame 命令列",
+      "cliBody": "檢視失敗的比對、取代基準，並檢查一次修改讓頁面發生了什麼改變。",
+      "analysis": "analysis 套件",
+      "analysisBody": "以文字說明失敗的比對中有什麼改變。沒有模型，沒有網路。"
     }
   },
   "product": {
@@ -221,6 +225,14 @@
       "vitest": {
         "name": "Vitest runner",
         "body": "同一套比對引擎與清單，適用於 Vitest 瀏覽器模式。基準保留在你的儲存庫中。現已可用。"
+      },
+      "cli": {
+        "name": "pixsame 命令列",
+        "body": "打開一次執行中失敗的比對供檢視，更新舊的基準，並顯示一次修改讓頁面發生了什麼改變。現已可用。"
+      },
+      "analysis": {
+        "name": "analysis 套件",
+        "body": "把失敗的比對變成變更區域、版面位移和一句話。所有執行器都在使用。現已可用。"
       }
     },
     "available": "已提供"
@@ -289,6 +301,8 @@
     "terms": "條款",
     "brand": "Brand",
     "vitest": "Vitest",
+    "cli": "CLI",
+    "analysis": "Analysis",
     "contact": "聯絡我們",
     "by": "由"
   },
@@ -318,6 +332,18 @@
     "eyebrow": "開源 · MIT · Vitest",
     "title": "為 Vitest 打造的視覺迴歸測試。",
     "body": "在瀏覽器模式的測試中呼叫 matchImage。它會截圖並與上次的基準比對，出現差異時說明有什麼改變。它寫出的清單與 Cypress 和 Playwright 外掛相同。"
+  },
+  "cli": {
+    "crumb": "pixsame 命令列",
+    "eyebrow": "開源 · MIT · CLI",
+    "title": "pixsame 的命令列工具。",
+    "body": "檢視上次執行中失敗的比對並取代基準，更新舊的基準，或擷取頁面並查看一次修改帶來了什麼改變。它讀取 Cypress、Playwright 和 Vitest 套件寫出的執行清單，任何內容都不會離開你的電腦。"
+  },
+  "analysis": {
+    "crumb": "analysis 套件",
+    "eyebrow": "開源 · MIT · Analysis",
+    "title": "以文字說明有什麼改變。",
+    "body": "失敗的比對只會給出一個像素數。這個套件把它變成變更區域、版面位移、是否為算繪雜訊的判斷和一句話，並提供一個鍵，讓同一處變更在多張截圖中歸為一組。沒有模型，沒有網路，沒有相依套件。"
   },
   "changelogs": {
     "title": "更新日誌",

@@ -20,6 +20,7 @@ const columns: { key: string; parts: Part[] }[] = [
     key: 'standard',
     parts: [
       { key: 'manifest', to: '/docs/reference/manifest', available: true },
+      { key: 'analysis', to: '/products/analysis', available: true },
       { key: 'renderer', to: '/platform' },
     ],
   },
@@ -28,6 +29,7 @@ const columns: { key: string; parts: Part[] }[] = [
     parts: [
       { key: 'platform', to: '/platform' },
       { key: 'evaluator', to: '/platform' },
+      { key: 'cli', to: '/products/cli', available: true },
       { key: 'githubApp', to: '/github-app', available: true },
     ],
   },

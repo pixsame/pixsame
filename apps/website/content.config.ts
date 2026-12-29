@@ -3,6 +3,8 @@ import { defineCollection, defineContentConfig, z } from '@nuxt/content';
 const plugin = '../../packages/cypress-plugin-visual-regression-diff';
 const playwright = '../../packages/playwright-visual-regression-diff';
 const vitest = '../../packages/vitest-visual-regression-diff';
+const cli = '../../packages/cli';
+const analysis = '../../packages/analysis';
 
 export default defineContentConfig({
   collections: {
@@ -52,6 +54,20 @@ export default defineContentConfig({
         cwd: vitest,
         include: 'README.md',
         prefix: '/readme-vitest',
+      },
+    }),
+    // The CLI page is the CLI package README, sliced in nuxt.config.ts. English only for now.
+    readmeCli: defineCollection({
+      type: 'page',
+      source: { cwd: cli, include: 'README.md', prefix: '/readme-cli' },
+    }),
+    // The analysis page is the analysis package README, sliced in nuxt.config.ts. English only for now.
+    readmeAnalysis: defineCollection({
+      type: 'page',
+      source: {
+        cwd: analysis,
+        include: 'README.md',
+        prefix: '/readme-analysis',
       },
     }),
     // The release notes live next to the package; render them as-is.

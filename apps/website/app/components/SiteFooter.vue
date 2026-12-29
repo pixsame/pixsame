@@ -11,6 +11,8 @@ const groups = [
       ['/github-app', 'footer.githubApp'],
       ['/products/playwright-plugin', 'footer.playwright'],
       ['/vitest', 'footer.vitest'],
+      ['/products/cli', 'footer.cli'],
+      ['/products/analysis', 'footer.analysis'],
       ['/platform', 'footer.platform'],
     ],
   },

@@ -154,7 +154,11 @@
       "githubApp": "GitHub App",
       "githubAppBody": "Różnice jako check oraz akceptacja nowych wzorców prosto z pull requesta.",
       "vitest": "Vitest runner",
-      "vitestBody": "Ten sam silnik porównań i manifest dla projektów Vitest."
+      "vitestBody": "Ten sam silnik porównań i manifest dla projektów Vitest.",
+      "cli": "CLI pixsame",
+      "cliBody": "Przegląd nieudanych porównań, zastępowanie wzorców i sprawdzanie, co zmieniła edycja strony.",
+      "analysis": "Paczka analysis",
+      "analysisBody": "Opisuje słowami, co zmieniło się w nieudanym porównaniu. Bez modelu i bez sieci."
     }
   },
   "product": {
@@ -221,6 +225,14 @@
       "vitest": {
         "name": "Vitest runner",
         "body": "Ten sam silnik porównań i manifest, dla trybu przeglądarkowego Vitest. Wzorce zostają w Twoim repozytorium. Dostępne już dziś."
+      },
+      "cli": {
+        "name": "CLI pixsame",
+        "body": "Otwiera nieudane porównania uruchomienia do przeglądu, odświeża stare wzorce i pokazuje, co zmieniła edycja strony. Dostępne już dziś."
+      },
+      "analysis": {
+        "name": "Paczka analysis",
+        "body": "Zamienia nieudane porównanie w zmienione obszary, przesunięcia układu i jedno zdanie. Używana przez każdy runner. Dostępna już dziś."
       }
     },
     "available": "Dostępne"
@@ -289,6 +301,8 @@
     "terms": "Regulamin",
     "brand": "Brand",
     "vitest": "Vitest",
+    "cli": "CLI",
+    "analysis": "Analysis",
     "contact": "Kontakt",
     "by": "od"
   },
@@ -318,6 +332,18 @@
     "eyebrow": "Open source · MIT · Vitest",
     "title": "Regresja wizualna dla Vitest.",
     "body": "Funkcję matchImage wywołuje się w teście w trybie przeglądarkowym. Robi ona zrzut ekranu i porównuje go ze wzorcem z poprzedniego uruchomienia, a gdy się różnią, mówi, co się zmieniło. Zapisuje ten sam manifest co wtyczki do Cypressa i Playwrighta."
+  },
+  "cli": {
+    "crumb": "CLI pixsame",
+    "eyebrow": "Open source · MIT · CLI",
+    "title": "Wiersz poleceń dla pixsame.",
+    "body": "Pozwala przejrzeć nieudane porównania ostatniego uruchomienia i zastąpić wzorce, odświeżyć stare wzorce albo zrobić zrzut strony i zobaczyć, co zmieniła edycja. Czyta manifest zapisywany przez paczki dla Cypressa, Playwrighta i Vitest, a nic nie opuszcza komputera."
+  },
+  "analysis": {
+    "crumb": "Paczka analysis",
+    "eyebrow": "Open source · MIT · Analysis",
+    "title": "Opis zmian słowami.",
+    "body": "Nieudane porównanie daje liczbę pikseli. Ta paczka zamienia ją w zmienione obszary, przesunięcia układu, ocenę, czy to szum renderowania, i jedno zdanie, a także klucz grupujący tę samą zmianę w wielu zrzutach. Bez modelu, bez sieci, bez zależności."
   },
   "changelogs": {
     "title": "Listy zmian",

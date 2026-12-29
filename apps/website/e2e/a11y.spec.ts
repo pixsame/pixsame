@@ -12,6 +12,8 @@ const routes = [
   '/changelog/',
   '/products/cypress-plugin/changelog/',
   '/vitest/',
+  '/products/cli/',
+  '/products/analysis/',
   '/docs/getting-started/migrate-from-frsource/',
   '/docs/reference/configuration/',
   '/github-app/',
