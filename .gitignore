@@ -137,3 +137,11 @@ benchmark/results*/*/*/
 benchmark/diffspot/cases*
 benchmark/diffspot/results*/*/*/
 benchmark/diffspot/results-dev*
+
+# generated while recording the README GIFs (scripts/record-gifs)
+packages/playwright-visual-regression-diff/demo/__image_snapshots__/
+packages/playwright-visual-regression-diff/demo/report/
+packages/playwright-visual-regression-diff/demo/test-results/
+packages/vitest-visual-regression-diff/demo/__image_snapshots__/
+packages/vitest-visual-regression-diff/demo/test-results/
+packages/vitest-visual-regression-diff/demo/node_modules/

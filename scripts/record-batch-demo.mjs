@@ -1,27 +1,25 @@
 #!/usr/bin/env node
 /**
- * Records a GIF demonstrating Batch Review Mode.
+ * Records the hero GIF of the Cypress plugin: Batch Review Mode, with captions.
  *
- * The GIF is composed of two panes stacked vertically, mimicking a real screen
- * recording (Cypress runner on top, code editor below) with a visible,
- * animated mouse cursor so the viewer can follow what is being clicked:
+ * The GIF stacks two panes like a screen recording (Cypress runner on top, a code editor below)
+ * and draws a visible mouse cursor so the viewer can follow what is clicked:
  *
  *   1. Creates baseline snapshots for the current component state (headless)
- *   2. Opens Cypress in Chrome, runs the spec once (all green)
+ *   2. Starts `cypress run --headed --no-exit` (the runner stays open and has a rerun button)
  *   3. Opens a Monaco-based editor pane (headless Chrome) showing the component
- *   4. Records: types a style change in the editor → reruns the spec →
- *      2 diffs are deferred (badge) → opens the review carousel → hovers the
- *      diffs → replaces both baselines → reruns → all green
- *   5. Stacks the two panes with ffmpeg and encodes a GIF
+ *   4. Records: types a style change in the editor, reruns the spec, 2 diffs are deferred
+ *      (badge), opens the review carousel, compares old and new, replaces both baselines, reruns
+ *   5. Stacks the panes with ffmpeg and writes the GIF (800 px wide, 5 fps, 48 colours)
  *   6. Restores the component and the original snapshots
  *
  * Usage (from the repository root):
  *   pnpm record-demo
  *
- * Requires: pnpm install && pnpm build (cypress, playwright + ffmpeg-static must be in the root devDependencies).
- * Playwright drives the Chrome that Cypress launches (via CDP) and launches the
- * installed Google Chrome headlessly for the editor pane, so no browser download
- * is needed.
+ * Requires: pnpm install && pnpm build, and Google Chrome. Playwright drives the Chrome that Cypress
+ * launches (via CDP) and the installed Chrome for the editor pane, so no browser download is needed.
+ * It uses the Cypress of the repository root, not the one pinned in examples/next, which stops with
+ * "* is not a valid URL" on current Chrome versions.
  */
 
 import { chromium } from 'playwright';
@@ -44,8 +42,8 @@ const SNAPSHOTS_BAK_DIR = path.join(EXAMPLE_DIR, 'cypress', 'e2e', '__image_snap
 
 const CYPRESS_PORT = 12345;
 const CAPTURE_INTERVAL_MS = 110;
-const OUTPUT_GIF = path.join(ASSETS_DIR, 'batch-review-mode.gif');
-const GIF_WIDTH = 1200;
+const OUTPUT_GIF = path.join(ROOT_DIR, 'packages', 'cypress-plugin-visual-regression-diff', 'docs', 'hero.gif');
+const GIF_WIDTH = 800; // with 5 fps and 48 colours this keeps the GIF under 500 kB
 
 const RUNNER_VIEWPORT = { width: 1440, height: 800 };
 const EDITOR_VIEWPORT = { width: 1440, height: 440 };
@@ -53,7 +51,8 @@ const EDITOR_VIEWPORT = { width: 1440, height: 440 };
 const FAB_SEL = '.cp-visual-regression-diff-fab';
 const FAB_BADGE_SEL = '.cp-visual-regression-diff-fab-badge';
 const CAROUSEL_SEL = '.cp-visual-regression-diff-carousel';
-const RERUN_SEL = 'button[aria-label="Rerun all tests"], button.restart';
+const RERUN_SEL = 'button[aria-label="Rerun all tests"]';
+const reporterOf = page => page.frame({ name: 'Cypress Reporter' });
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -106,7 +105,7 @@ async function findChromeCdpPort(timeoutMs = 30_000) {
   while (Date.now() - start < timeoutMs) {
     try {
       const out = execSync(
-        "ps aux | grep 'Google Chrome' | grep -- '--remote-debugging-port=' | grep -v grep",
+        "ps aux | grep 'Google Chrome' | grep -i cypress | grep -- '--remote-debugging-port=' | grep -v grep",
         { encoding: 'utf8' },
       );
       const match = out.match(/--remote-debugging-port=(\d+)/);
@@ -364,7 +363,7 @@ const editorHtml = source => `<!doctype html>
 
 // ─── Cypress runner helpers ──────────────────────────────────────────────────
 
-const REPORTER_FINISHED_SEL = '.reporter .test.runnable-passed, .reporter .test.runnable-failed';
+const REPORTER_FINISHED_SEL = '.test.runnable-passed, .test.runnable-failed';
 
 async function getBadgeText(page) {
   return page.evaluate(sel => {
@@ -384,7 +383,8 @@ async function waitForRunFinished(page, { expectedTests, expectedBadge = null, t
     ({ FAB_SEL, FAB_BADGE_SEL, REPORTER_FINISHED_SEL, expectedTests, expectedBadge }) => {
       const fab = document.querySelector(FAB_SEL);
       if (!fab || fab.hasAttribute('data-running')) return false;
-      if (document.querySelectorAll(REPORTER_FINISHED_SEL).length < expectedTests) return false;
+      const rdoc = document.querySelector('iframe#reporter-frame')?.contentDocument;
+      if (!rdoc || rdoc.querySelectorAll(REPORTER_FINISHED_SEL).length < expectedTests) return false;
       if (expectedBadge === null) return true;
       const badge = document.querySelector(FAB_BADGE_SEL);
       const badgeText = badge && badge.style.display !== 'none' ? badge.textContent.trim() : '';
@@ -402,11 +402,27 @@ async function waitForRunStarted(page, { expectedTests, timeout = 30_000 }) {
     ({ FAB_SEL, REPORTER_FINISHED_SEL, expectedTests }) => {
       const fab = document.querySelector(FAB_SEL);
       if (fab && fab.hasAttribute('data-running')) return true;
-      return document.querySelectorAll(REPORTER_FINISHED_SEL).length < expectedTests;
+      const rdoc = document.querySelector('iframe#reporter-frame')?.contentDocument;
+      return !rdoc || rdoc.querySelectorAll(REPORTER_FINISHED_SEL).length < expectedTests;
     },
     { FAB_SEL, REPORTER_FINISHED_SEL, expectedTests },
     { timeout },
   );
+}
+
+
+let captionPage = null;
+async function setCaption(text) {
+  await captionPage.evaluate((t) => {
+    let el = document.getElementById('__cap');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = '__cap';
+      el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:46px;background:#0b0f13;color:#fff;font:600 21px/46px system-ui,sans-serif;text-align:center;z-index:2147483647';
+      document.documentElement.appendChild(el);
+    }
+    el.textContent = t;
+  }, text);
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
@@ -456,7 +472,7 @@ async function main() {
   log('Creating baseline snapshots (this runs tests headlessly)…');
   execSync(
     [
-      './node_modules/.bin/cypress run',
+      '../../node_modules/.bin/cypress run',
       '--headless',
       '--browser chrome',
       `--config-file ${DEMO_CONFIG}`,
@@ -469,8 +485,8 @@ async function main() {
   // ── 3. Open Cypress in Chrome ────────────────────────────────────────────
   log(`Starting Cypress with batch review mode (Cypress port ${CYPRESS_PORT})…`);
   processes.push(spawnProc(
-    './node_modules/.bin/cypress',
-    ['open', '--browser', 'chrome', '--port', String(CYPRESS_PORT), '--config-file', DEMO_CONFIG, '--e2e'],
+    '../../node_modules/.bin/cypress',
+    ['run', '--headed', '--no-exit', '--browser', 'chrome', '--port', String(CYPRESS_PORT), '--spec', 'cypress/e2e/app.cy.ts', '--config-file', DEMO_CONFIG],
     { cwd: EXAMPLE_DIR },
   ));
   await waitForUrl(`http://localhost:${CYPRESS_PORT}`, 60_000);
@@ -495,25 +511,8 @@ async function main() {
   await runnerPage.setViewportSize(RUNNER_VIEWPORT);
 
   // ── 4. First (green) run, not recorded ───────────────────────────────────
-  log('Opening spec list…');
-  await runnerPage.goto(`http://localhost:${CYPRESS_PORT}/__/#/specs`);
-  await runnerPage.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
-  await sleep(1500);
-  try {
-    const e2eBtn = runnerPage.getByText('E2E Testing').first();
-    if (await e2eBtn.isVisible({ timeout: 2000 })) {
-      log('Launchpad detected — clicking E2E Testing…');
-      await e2eBtn.click();
-      await sleep(2000);
-    }
-  } catch {}
-
-  log('Running app.cy.ts once so the recording starts from a green run…');
-  try {
-    await runnerPage.getByText('app.cy.ts').first().click({ timeout: 15_000 });
-  } catch {
-    await runnerPage.goto(`http://localhost:${CYPRESS_PORT}/__/#/specs/runner?file=cypress/e2e/app.cy.ts`);
-  }
+  await runnerPage.waitForSelector(FAB_SEL, { timeout: 60_000 });
+  log('Cypress run-mode runner is up.');
   let initialBadge = await waitForRunFinished(runnerPage, { expectedTests: 2 });
   if (initialBadge) {
     // Screenshots taken by the headed browser can differ slightly from the
@@ -530,7 +529,7 @@ async function main() {
     }
     await runnerPage.waitForSelector(CAROUSEL_SEL, { state: 'hidden', timeout: 15_000 }).catch(() => {});
     await sleep(1000);
-    await runnerPage.locator(RERUN_SEL).first().click();
+    await reporterOf(runnerPage).locator(RERUN_SEL).first().click();
     await waitForRunStarted(runnerPage, { expectedTests: 2 });
     initialBadge = await waitForRunFinished(runnerPage, { expectedTests: 2, expectedBadge: '' });
   }
@@ -547,6 +546,7 @@ async function main() {
   await sleep(1500); // let Monaco finish tokenizing/colorizing
   log('Editor ready.');
 
+  captionPage = editorPage;
   const runner = { name: 'runner', page: runnerPage };
   const editor = { name: 'editor', page: editorPage };
   const cursor = new Cursor();
@@ -582,6 +582,7 @@ async function main() {
   await cursor.place(runner, 720, 520);
   const capturePromise = captureFrames();
   log('Recording started.');
+  await setCaption('1 · A Cypress test with visual snapshots passes');
 
   // ── 7. Demo flow ─────────────────────────────────────────────────────────
 
@@ -589,6 +590,7 @@ async function main() {
   await sleep(1800);
 
   // 7b. Edit the component in the editor pane: click right after "<h1", type a style attribute
+  await setCaption('2 · Change the component');
   log('Typing the style change in the editor…');
   const target = await editorPage.evaluate(
     ([l, c]) => window.__demo.positionToPixels(l, c),
@@ -617,8 +619,9 @@ async function main() {
   await sleep(3500);
 
   // 7d. Rerun the spec in Cypress
+  await setCaption('3 · Rerun the spec');
   log('Rerunning the spec…');
-  const rerunBtn = runnerPage.locator(RERUN_SEL).first();
+  const rerunBtn = reporterOf(runnerPage).locator(RERUN_SEL).first();
   await cursor.moveToElement(runner, rerunBtn, 1000);
   await sleep(250);
   await cursor.click();
@@ -631,11 +634,13 @@ async function main() {
   await waitForRunFinished(runnerPage, { expectedTests: 2, expectedBadge: '2' });
   await sleep(1600); // let the after-all error render and the FAB pulse
   log('Badge shows 2 deferred failures.');
+  await setCaption('Both changes are collected and counted on the button');
 
   // 7e. Open the review carousel
   await cursor.show();
   await cursor.moveToElement(runner, runnerPage.locator(FAB_SEL), 1100);
   await sleep(900);
+  await setCaption('4 · Open the review carousel');
   log('Opening the batch review carousel…');
   await cursor.click();
   await runnerPage.waitForSelector(CAROUSEL_SEL, { timeout: 15_000 });
@@ -645,6 +650,7 @@ async function main() {
   const replaceBtn = runnerPage.locator(`${CAROUSEL_SEL} [data-type="replace"]`);
 
   // 7f. First diff: hover to compare old vs. new, then replace
+  await setCaption('Hover to compare the old and the new screenshot');
   log('Reviewing first image…');
   await cursor.moveToElement(runner, hoverTarget, 900, { x: 0.5, y: 0.45 });
   await sleep(1500);
@@ -658,6 +664,7 @@ async function main() {
   await sleep(1200);
 
   // 7g. Second diff: same, slightly quicker
+  await setCaption('Replace the baseline if the change is intended');
   log('Reviewing second image…');
   await cursor.moveToElement(runner, hoverTarget, 800, { x: 0.5, y: 0.45 });
   await sleep(1300);
@@ -670,10 +677,12 @@ async function main() {
   // 7h. Carousel closes after the last image; FAB shows the success check
   await runnerPage.waitForSelector(CAROUSEL_SEL, { state: 'hidden', timeout: 15_000 }).catch(() => {});
   log('Carousel closed.');
+  await setCaption('All reviewed: the button shows a check');
   await cursor.moveTo(runner, 1180, 560, 500);
   await sleep(1800);
 
   // 7i. Rerun: everything passes now
+  await setCaption('5 · Rerun the spec: green');
   log('Rerunning the spec to show it passes…');
   await cursor.moveToElement(runner, rerunBtn, 1000);
   await sleep(250);
@@ -708,12 +717,12 @@ async function main() {
     '-framerate', framerate, '-i', path.join(FRAMES_DIR, 'runner_%05d.jpg'),
     '-framerate', framerate, '-i', path.join(FRAMES_DIR, 'editor_%05d.jpg'),
   ];
-  const compose = `[0:v][1:v]vstack=inputs=2:shortest=1,scale=${GIF_WIDTH}:-1:flags=lanczos`;
+  const compose = `[0:v][1:v]vstack=inputs=2:shortest=1,fps=5,scale=${GIF_WIDTH}:-1:flags=lanczos`;
 
   log('Generating colour palette…');
   execFileSync(ffmpegStatic, [
     '-y', ...inputs,
-    '-filter_complex', `${compose},palettegen=max_colors=200:stats_mode=diff`,
+    '-filter_complex', `${compose},palettegen=max_colors=48:stats_mode=diff`,
     PALETTE_PATH,
   ], { stdio: 'inherit' });
 
