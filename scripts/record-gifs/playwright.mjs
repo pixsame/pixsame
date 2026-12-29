@@ -4,7 +4,7 @@ import path from 'path';
 import { Recorder, run, assertClean } from './kit.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const demo = path.join(root, 'packages/playwright-visual-regression-diff/demo');
+const demo = path.join(root, 'examples/playwright');
 const out = process.argv[2] ?? path.join(root, 'packages/playwright-visual-regression-diff/docs/hero.gif');
 
 run('rm', ['-rf', '__image_snapshots__', 'report', 'test-results'], { cwd: demo });
@@ -17,7 +17,7 @@ const keep = [];
 let skipping = false;
 for (const line of lines) {
   const plain = line.replace(/\x1b\[[0-9;]*m/g, '');
-  if (/^\s+at \.\.\/src\//.test(plain)) { skipping = true; }
+  if (/^\s+at /.test(plain)) { skipping = true; }
   if (/attachment #6/.test(plain)) { skipping = false; }
   if (/Error Context/.test(plain)) { continue; }
   if (!skipping) { keep.push(line); }

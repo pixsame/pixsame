@@ -13,7 +13,7 @@ Each script writes to `packages/<package>/docs/hero.gif`. Pass a path as the fir
 
 ## What the scripts do
 
-`kit.mjs` renders terminal text and browser pages into frames and encodes them with `ffmpeg` (it must be on the `PATH`). It also draws the caption bar and a visible mouse pointer. The Playwright and Vitest scripts run a small demo test twice (a cart page that gains a promo banner and a button with a different corner radius), so the first run creates the baseline and the second fails. The demo tests are in `packages/playwright-visual-regression-diff/demo` and `packages/vitest-visual-regression-diff/demo`. Then the scripts record, in order: the failing run, `npx pixsame review` with the review page, and the passing run after the baseline is replaced.
+`kit.mjs` renders terminal text and browser pages into frames and encodes them with `ffmpeg` (it must be on the `PATH`). It also draws the caption bar and a visible mouse pointer. The Playwright and Vitest scripts run a small demo test twice (a cart page that gains a promo banner and a button with a different corner radius), so the first run creates the baseline and the second fails. The demo tests are in `examples/playwright` and `examples/vitest`. Then the scripts record, in order: the failing run, `npx pixsame review` with the review page, and the passing run after the baseline is replaced.
 
 ## Keep it clean and small
 

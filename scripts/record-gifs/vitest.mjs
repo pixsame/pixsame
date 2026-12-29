@@ -4,7 +4,7 @@ import path from 'path';
 import { Recorder, run, assertClean } from './kit.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const demo = path.join(root, 'packages/vitest-visual-regression-diff/demo');
+const demo = path.join(root, 'examples/vitest');
 const cli = path.join(root, 'packages/cli/dist/bin.js');
 const vitest = path.join(root, 'packages/vitest-visual-regression-diff/node_modules/.bin/vitest');
 const out = process.argv[2] ?? path.join(root, 'packages/vitest-visual-regression-diff/docs/hero.gif');

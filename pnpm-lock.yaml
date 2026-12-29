@@ -323,6 +323,42 @@ importers:
         specifier: 4.7.4
         version: 4.7.4
 
+  examples/playwright:
+    devDependencies:
+      '@pixsame/playwright-visual-regression-diff':
+        specifier: workspace:*
+        version: link:../../packages/playwright-visual-regression-diff
+      '@playwright/test':
+        specifier: 1.66.1
+        version: 1.66.1
+      pixsame:
+        specifier: workspace:*
+        version: link:../../packages/cli
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
+  examples/vitest:
+    devDependencies:
+      '@pixsame/vitest-visual-regression-diff':
+        specifier: workspace:*
+        version: link:../../packages/vitest-visual-regression-diff
+      '@vitest/browser-playwright':
+        specifier: 5.1.2
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vitest@5.1.2)
+      pixsame:
+        specifier: workspace:*
+        version: link:../../packages/cli
+      playwright:
+        specifier: 1.66.1
+        version: 1.66.1
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+
   examples/webpack:
     dependencies:
       vue:

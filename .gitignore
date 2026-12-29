@@ -139,9 +139,9 @@ benchmark/diffspot/results*/*/*/
 benchmark/diffspot/results-dev*
 
 # generated while recording the README GIFs (scripts/record-gifs)
-packages/playwright-visual-regression-diff/demo/__image_snapshots__/
-packages/playwright-visual-regression-diff/demo/report/
-packages/playwright-visual-regression-diff/demo/test-results/
-packages/vitest-visual-regression-diff/demo/__image_snapshots__/
-packages/vitest-visual-regression-diff/demo/test-results/
-packages/vitest-visual-regression-diff/demo/node_modules/
+examples/playwright/__image_snapshots__/
+examples/playwright/report/
+examples/playwright/test-results/
+examples/vitest/__image_snapshots__/
+examples/vitest/test-results/
+examples/vitest/node_modules/
