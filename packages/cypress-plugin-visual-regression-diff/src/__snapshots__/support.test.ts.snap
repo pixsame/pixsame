@@ -4,7 +4,7 @@ exports[`generateOverlayTemplate > generates proper template 1`] = `
 "<div class="cp-visual-regression-diff-overlay" style="position:fixed;z-index:100000;top:0;bottom:0;left:0;right:0;display:flex;flex-flow:column;background:#1a202c;font-family:sans-serif">
   <header style="background:#2d3748;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0">
     <div style="display:flex;align-items:center;gap:12px">
-      <div style="width:28px;height:28px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 72 72"><circle cx="35.5" cy="36.5" r="27.5" fill="#4A4A4D" stroke="#FFF"/><g fill="#FFF" transform="matrix(.075 0 0 .075 16 17)"><circle cx="259.8" cy="259.9" r="80"/><path d="M511.7 237.7C450.2 163.4 357 92 259.8 92 162.5 91.9 69.4 163.4 8 237.7A34.8 34.8 0 0 0 8 282a520.8 520.8 0 0 0 91 86.2c109 79.3 212.4 79.5 321.6 0a520.8 520.8 0 0 0 91-86.2 34.8 34.8 0 0 0 0-44.3zM259.8 148a112.1 112.1 0 0 1 0 224 112.1 112.1 0 0 1 0-224z"/></g></svg></div>
+      <div style="width:28px;height:28px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect fill="#E0291F" x="24" y="24" width="16" height="16"/><g fill="none" stroke="#ECEFF1" stroke-width="5" stroke-linejoin="miter"><rect x="6" y="6" width="34" height="34" rx="2"/><rect x="24" y="24" width="34" height="34" rx="2"/></g></svg></div>
       <span style="font-weight:600;color:#fff;font-size:.95em">some title – screenshot diff</span>
     </div>
     <button type="button" data-type="close" style="background:transparent;border:1px solid #4a5568;color:#a0aec0;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:.85em">✕ Close</button>
@@ -61,7 +61,7 @@ exports[`generateOverlayTemplate > generates proper template 2`] = `
 "<div class="cp-visual-regression-diff-overlay" style="position:fixed;z-index:100000;top:0;bottom:0;left:0;right:0;display:flex;flex-flow:column;background:#1a202c;font-family:sans-serif">
   <header style="background:#2d3748;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0">
     <div style="display:flex;align-items:center;gap:12px">
-      <div style="width:28px;height:28px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 72 72"><circle cx="35.5" cy="36.5" r="27.5" fill="#4A4A4D" stroke="#FFF"/><g fill="#FFF" transform="matrix(.075 0 0 .075 16 17)"><circle cx="259.8" cy="259.9" r="80"/><path d="M511.7 237.7C450.2 163.4 357 92 259.8 92 162.5 91.9 69.4 163.4 8 237.7A34.8 34.8 0 0 0 8 282a520.8 520.8 0 0 0 91 86.2c109 79.3 212.4 79.5 321.6 0a520.8 520.8 0 0 0 91-86.2 34.8 34.8 0 0 0 0-44.3zM259.8 148a112.1 112.1 0 0 1 0 224 112.1 112.1 0 0 1 0-224z"/></g></svg></div>
+      <div style="width:28px;height:28px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect fill="#E0291F" x="24" y="24" width="16" height="16"/><g fill="none" stroke="#ECEFF1" stroke-width="5" stroke-linejoin="miter"><rect x="6" y="6" width="34" height="34" rx="2"/><rect x="24" y="24" width="34" height="34" rx="2"/></g></svg></div>
       <span style="font-weight:600;color:#fff;font-size:.95em">some title – screenshot diff</span>
     </div>
     <button type="button" data-type="close" style="background:transparent;border:1px solid #4a5568;color:#a0aec0;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:.85em">✕ Close</button>
@@ -118,7 +118,7 @@ exports[`generateOverlayTemplate > generates proper template 3`] = `
 "<div class="cp-visual-regression-diff-overlay" style="position:fixed;z-index:100000;top:0;bottom:0;left:0;right:0;display:flex;flex-flow:column;background:#1a202c;font-family:sans-serif">
   <header style="background:#2d3748;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0">
     <div style="display:flex;align-items:center;gap:12px">
-      <div style="width:28px;height:28px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 72 72"><circle cx="35.5" cy="36.5" r="27.5" fill="#4A4A4D" stroke="#FFF"/><g fill="#FFF" transform="matrix(.075 0 0 .075 16 17)"><circle cx="259.8" cy="259.9" r="80"/><path d="M511.7 237.7C450.2 163.4 357 92 259.8 92 162.5 91.9 69.4 163.4 8 237.7A34.8 34.8 0 0 0 8 282a520.8 520.8 0 0 0 91 86.2c109 79.3 212.4 79.5 321.6 0a520.8 520.8 0 0 0 91-86.2 34.8 34.8 0 0 0 0-44.3zM259.8 148a112.1 112.1 0 0 1 0 224 112.1 112.1 0 0 1 0-224z"/></g></svg></div>
+      <div style="width:28px;height:28px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect fill="#E0291F" x="24" y="24" width="16" height="16"/><g fill="none" stroke="#ECEFF1" stroke-width="5" stroke-linejoin="miter"><rect x="6" y="6" width="34" height="34" rx="2"/><rect x="24" y="24" width="34" height="34" rx="2"/></g></svg></div>
       <span style="font-weight:600;color:#fff;font-size:.95em">some title – screenshot diff</span>
     </div>
     <button type="button" data-type="close" style="background:transparent;border:1px solid #4a5568;color:#a0aec0;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:.85em">✕ Close</button>

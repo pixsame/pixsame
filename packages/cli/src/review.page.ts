@@ -20,6 +20,8 @@ export const reviewPage = (
   body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, sans-serif; }
   header { display:flex; align-items:baseline; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
   header h1 { font-size:15px; margin:0; } header span { color:var(--mute); }
+  header svg { flex:none; align-self:center; display:block; }
+  header .stroke { stroke:var(--ink); }
   .layout { display:grid; grid-template-columns:300px 1fr; min-height:calc(100vh - 47px); }
   nav { border-right:1px solid var(--line); background:var(--panel); overflow:auto; }
   nav button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); background:none; color:inherit; padding:10px 14px; cursor:pointer; font:inherit; }
@@ -58,7 +60,7 @@ export const reviewPage = (
   .other { margin:0 0 12px; } .other summary { cursor:pointer; color:var(--mute); } .other ul { margin:6px 0 0; padding-left:20px; }
 </style></head>
 <body>
-<header><h1>${embedded ? 'pixsame report' : 'pixsame review'}</h1><span id="count"></span></header>
+<header><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect fill="#E0291F" x="24" y="24" width="16" height="16"/><g fill="none" class="stroke" stroke-width="5"><rect x="6" y="6" width="34" height="34" rx="2"/><rect x="24" y="24" width="34" height="34" rx="2"/></g></svg><h1>${embedded ? 'pixsame report' : 'pixsame review'}</h1><span id="count"></span></header>
 <div class="layout"><nav id="list" aria-label="Comparisons"></nav><main id="detail"></main></div>
 <script>
 (() => {
