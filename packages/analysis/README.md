@@ -27,13 +27,7 @@
 One element moved down by 40 px. Changed: added div.promo "Free shipping".
 ```
 
-A pixel diff gives you one number. This package turns the same comparison into something a person or an agent can act on:
-
-- **The changed areas**, each with its box and pixel count.
-- **Whether content moved**, and by how much: "Content moved down by 12 px." from the pixels alone, or the sentence above when it has a snapshot of the page's layout.
-- **Whether it looks like rendering noise.**
-- **One sentence** that describes it.
-- **A key** that is equal for screenshots that changed in the same way, so one change in 14 screenshots is one thing to decide.
+A pixel diff gives you one number. This package turns the same comparison into something a person or an agent can act on. It lists the changed areas, each with its box and pixel count, and says whether content moved and by how much: "Content moved down by 12 px." from the pixels alone, or a sentence that names the element when it has a snapshot of the page's layout. It also says whether the difference looks like rendering noise, describes it in one sentence, and gives a key that is equal for screenshots that changed in the same way, so one change in 14 screenshots is one thing to decide.
 
 It never decides whether a comparison passes. The [Cypress](https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff), [Playwright](https://www.npmjs.com/package/@pixsame/playwright-visual-regression-diff) and [Vitest](https://www.npmjs.com/package/@pixsame/vitest-visual-regression-diff) packages use it out of the box and record the result in the run manifest under `extra.pixsame.analysis`. This package is for building your own adapter or tooling.
 

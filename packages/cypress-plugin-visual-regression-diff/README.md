@@ -32,10 +32,11 @@
 
 ## Why pixsame for Cypress
 
-- **What changed, in words.** A failed comparison says "One element moved down by 40 px. Changed: added div.promo "Free shipping"." in the error, in the review screen and in the run manifest.
-- **A review screen in the Cypress runner.** Press **See comparison** on a failed test to flip between old, new and the diff. In headed mode, Batch Review Mode lets you approve many failures at once.
-- **Works with e2e and component tests**, with every bundler (tested on webpack, Vite and Rollup), and ships its own types.
-- **One run manifest.** Every comparison is recorded in an open JSON format, so `npx pixsame review` and the GitHub App read Cypress runs like Playwright and Vitest runs.
+A failed comparison says what changed, in words, for example "One element moved down by 40 px. Changed: added div.promo "Free shipping"." The sentence is in the error, in the review screen and in the run manifest.
+
+In the Cypress runner, press **See comparison** on a failed test to flip between old, new and the diff. In headed mode, Batch Review Mode lets you approve many failures at once. The plugin works with e2e and component tests and with every bundler (tested on webpack, Vite and Rollup), and ships its own types.
+
+Every comparison is recorded in an open JSON run manifest, so `npx pixsame review` and the GitHub App read Cypress runs like Playwright and Vitest runs.
 
 ## Getting started
 

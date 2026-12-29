@@ -33,8 +33,8 @@
 
 Vitest has its own [`toMatchScreenshot()`](https://vitest.dev/guide/browser/visual-regression-testing), and you can keep using it next to this package. `matchImage` is a separate assertion with its own baselines, and it adds:
 
-- **What changed, in words.** "One element moved down by 40 px", with each change listed by element and style.
-- **One review flow.** Every comparison lands in the shared run manifest, so `npx pixsame review` and the GitHub App read Vitest, Playwright and Cypress runs alike.
+- A sentence that says what changed ("One element moved down by 40 px"), with each change listed by element and style.
+- One review flow: every comparison lands in the shared run manifest, so `npx pixsame review` and the GitHub App read Vitest, Playwright and Cypress runs alike.
 
 `toMatchScreenshot()` retries until two screenshots in a row are equal. `matchImage` takes one screenshot.
 

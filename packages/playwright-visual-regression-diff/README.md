@@ -33,9 +33,9 @@
 
 Playwright ships `toHaveScreenshot()`, and it is good. This package adds three things:
 
-- **What changed, in words.** "One element moved down by 40 px", with each change listed by element and style, instead of only a pixel count.
-- **The same pixels everywhere.** `remoteBrowser()` runs the browser in the official Playwright image while your runner, app and editor stay native, so local and CI screenshots come from one browser build, one set of fonts and one rasteriser.
-- **One review flow.** Every comparison lands in the shared run manifest, so `npx pixsame review` and the GitHub App read Playwright, Cypress and Vitest runs alike.
+- A sentence that says what changed ("One element moved down by 40 px"), with each change listed by element and style, instead of only a pixel count.
+- `remoteBrowser()`, which runs the browser in the official Playwright image while your runner, app and editor stay native, so local and CI screenshots come from one browser build, one set of fonts and one rasteriser.
+- One review flow: every comparison lands in the shared run manifest, so `npx pixsame review` and the GitHub App read Playwright, Cypress and Vitest runs alike.
 
 ## Why not `toHaveScreenshot()`
 

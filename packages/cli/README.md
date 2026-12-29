@@ -30,9 +30,7 @@
 
 ## Why pixsame
 
-- **Works with every pixsame runner.** `review` reads the run manifest that the Cypress, Playwright and Vitest packages write, and `baselines` finds the right command for each.
-- **No test needed to see a change.** `snap` says what changed on a page since you started editing. It is made for coding agents and for a quick check by hand.
-- **Local.** The review page is served on `127.0.0.1` behind a random token and goes away with Ctrl-C. Nothing is uploaded.
+`review` reads the run manifest that the Cypress, Playwright and Vitest packages write, so it works with every pixsame runner, and `baselines` finds the right command for each. `snap` needs no test: it says what changed on a page since you started editing, and it is made for coding agents and for a quick check by hand. Everything runs locally. The review page is served on `127.0.0.1` behind a random token and goes away with Ctrl-C, and nothing is uploaded.
 
 ## Install
 

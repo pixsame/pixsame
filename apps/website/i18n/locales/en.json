@@ -158,7 +158,7 @@
       "cli": "pixsame CLI",
       "cliBody": "Review failed comparisons, replace baselines and check what an edit changed on a page.",
       "analysis": "Analysis package",
-      "analysisBody": "Says what changed in a failed comparison, in plain words. No model, no network."
+      "analysisBody": "Says what changed in a failed comparison, in plain words, using no model and no network."
     }
   },
   "product": {
@@ -337,13 +337,13 @@
     "crumb": "pixsame CLI",
     "eyebrow": "Open source · MIT · CLI",
     "title": "The command line for pixsame.",
-    "body": "Review the failed comparisons of your last run and replace baselines. Refresh old baselines. Capture a page and see what an edit changed. It reads the run manifest that the Cypress, Playwright and Vitest packages write, and it runs on your machine."
+    "body": "Review the failed comparisons of your last run and replace baselines, refresh old baselines, or capture a page to see what an edit changed. It reads the run manifest that the Cypress, Playwright and Vitest packages write and runs on your machine."
   },
   "analysis": {
     "crumb": "Analysis package",
     "eyebrow": "Open source · MIT · Analysis",
     "title": "Say what changed, in words.",
-    "body": "A failed comparison gives you a pixel count. This package turns it into the changed areas, layout shifts, a rendering noise check and one sentence. A key groups the same change across screenshots. It uses no model, no network and no dependencies."
+    "body": "A failed comparison gives you a pixel count. This package turns it into the changed areas, layout shifts, a rendering noise check and one sentence, and gives the same change across screenshots one key. It uses no model, no network and no dependencies."
   },
   "changelogs": {
     "title": "Changelogs",
