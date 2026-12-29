@@ -131,6 +131,38 @@ describe('facts', () => {
     ]);
   });
 
+  it.each([
+    ['Free shipping', 'Free shipping'],
+    ['Free shipping on orders over 50', 'Free shipping on orders…'],
+    ['Free shipping on orders!!! over 50', 'Free shipping on…'],
+    ['Free shipping on orders!', 'Free shipping on orders!'],
+    ['Free shipping on orders! 50', 'Free shipping on orders!…'],
+    ['Supercalifragilisticexpialidocious', 'Supercalifragilisticexpi…'],
+  ])('names an added element with the text %j as %j', (text, shown) => {
+    const baseline = cardAt(40);
+    const actual = paint(
+      cardAt(70),
+      { x: 20, y: 10, width: 100, height: 20 },
+      [240, 200, 0],
+    );
+    const promo = node('div', [20, 10, 100, 20], {
+      cls: 'promo',
+      box: true,
+      paint: 'promo',
+      text,
+    });
+    const found = facts({
+      baseline,
+      actual,
+      mask: maskOf(baseline, actual),
+      layout: {
+        baseline: layout([card(40)]),
+        actual: layout([promo, card(70)]),
+      },
+    });
+    expect(found[0].text).toBe(`added div.promo "${shown}"`);
+  });
+
   it('reports pixels the layout cannot explain as an area', () => {
     const baseline = cardAt(40);
     const actual = paint(

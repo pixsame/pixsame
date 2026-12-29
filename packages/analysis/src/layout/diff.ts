@@ -250,6 +250,24 @@ const diffNew = (before: Layout, after: Layout): LayoutDiff => {
   };
 };
 
+/** The most characters of an element's text kept in its name. */
+export const NAME_TEXT_LIMIT = 24;
+
+/**
+ * Cuts text to `NAME_TEXT_LIMIT` characters at a word boundary and marks the
+ * cut with an ellipsis; text that fits is returned as is. A single word longer
+ * than the limit is cut inside the word.
+ */
+export const shortText = (text: string): string => {
+  if (text.length <= NAME_TEXT_LIMIT) return text;
+  const head = text.slice(0, NAME_TEXT_LIMIT);
+  // Cut before the word the limit falls in, unless the limit falls on a space.
+  const atBoundary = text[NAME_TEXT_LIMIT] === ' ';
+  const space = head.lastIndexOf(' ');
+  const cut = atBoundary || space <= 0 ? head : head.slice(0, space);
+  return `${cut.trimEnd()}…`;
+};
+
 /** A short name for an element in a sentence: `div.price "24.99"`. */
 export const nameOf = (n: LayoutNode): string =>
-  `${n.tag}${n.id ? `#${n.id}` : n.cls ? `.${n.cls.split(' ')[0]}` : ''}${n.text ? ` "${n.text.slice(0, 18)}"` : ''}`;
+  `${n.tag}${n.id ? `#${n.id}` : n.cls ? `.${n.cls.split(' ')[0]}` : ''}${n.text ? ` "${shortText(n.text)}"` : ''}`;
