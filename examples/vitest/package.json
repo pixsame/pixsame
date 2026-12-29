@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "review": "pixsame review"
+  },
+  "devDependencies": {
+    "@pixsame/vitest-visual-regression-diff": "workspace:*",
+    "@vitest/browser-playwright": "5.1.2",
+    "pixsame": "workspace:*",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

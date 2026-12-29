@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:ci": "playwright test",
+    "review": "pixsame review"
+  },
+  "devDependencies": {
+    "@pixsame/playwright-visual-regression-diff": "workspace:*",
+    "@playwright/test": "1.66.1",
+    "pixsame": "workspace:*",
+    "typescript": "6.0.3"
+  }
+}

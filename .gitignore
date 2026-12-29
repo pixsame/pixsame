@@ -137,3 +137,11 @@ benchmark/results*/*/*/
 benchmark/diffspot/cases*
 benchmark/diffspot/results*/*/*/
 benchmark/diffspot/results-dev*
+
+# generated while recording the README GIFs (scripts/record-gifs)
+examples/playwright/__image_snapshots__/
+examples/playwright/report/
+examples/playwright/test-results/
+examples/vitest/__image_snapshots__/
+examples/vitest/test-results/
+examples/vitest/node_modules/
