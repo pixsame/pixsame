@@ -27,8 +27,6 @@
   <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/packages/vitest-visual-regression-diff/docs/hero.gif" alt="A failing Vitest run that says what changed, the pixsame review page with the numbered changes, the diff and the slider, and the same test passing after Replace baseline" width="800">
 </p>
 
-> **Note**: version 0.x. The API is small on purpose and may change before 1.0.
-
 ## Why pixsame for Vitest
 
 Vitest has its own [`toMatchScreenshot()`](https://vitest.dev/guide/browser/visual-regression-testing), and you can keep using it next to this package. `matchImage` is a separate assertion with its own baselines, and it adds:

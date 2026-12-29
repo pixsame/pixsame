@@ -14,11 +14,13 @@
     },
     "packages/playwright-visual-regression-diff": {
       "path": "packages/playwright-visual-regression-diff",
-      "component": "@pixsame/playwright-visual-regression-diff"
+      "component": "@pixsame/playwright-visual-regression-diff",
+      "release-as": "1.0.0"
     },
     "packages/vitest-visual-regression-diff": {
       "path": "packages/vitest-visual-regression-diff",
-      "component": "@pixsame/vitest-visual-regression-diff"
+      "component": "@pixsame/vitest-visual-regression-diff",
+      "release-as": "1.0.0"
     },
     "packages/analysis": {
       "path": "packages/analysis",
