@@ -14,11 +14,13 @@
  * `4.2.0-canary-20260930-7cjnd4t5`, and publishes under `canary`. The date
  * and the random part are generated once per run and shared by every package.
  *
- * release-please never produces prerelease versions; they exist only through
- * these flags. The dist-tag is derived from the version, not from
- * configuration, so a stable run can never land on `beta` or `canary` and a
- * prerelease run can never land on `latest`. A prerelease with an unknown
- * channel is refused.
+ * A package whose committed version is itself a prerelease (a release-please
+ * `release-as` of `2.0.0-beta.1`) is published as that version in stable mode,
+ * under `beta`. In canary mode its prerelease part is dropped, so it gets
+ * `2.0.0-canary-<YYYYMMDD>-<random>`; `--beta` refuses such a package. The
+ * dist-tag is derived from the version, not from configuration, so a stable
+ * run can never land on `canary` and a prerelease run can never land on
+ * `latest`. A prerelease with an unknown channel is refused.
  *
  * Usage (from the repository root, after `pnpm build`):
  *   node scripts/publish.mjs                 # stable versions -> latest
@@ -120,10 +122,17 @@ if (selection?.length) {
 }
 
 if (prerelease !== null) {
-  const prereleases = packages.filter(({ version }) => version.includes('-'));
+  // A canary is built from whatever is committed on `main`, and a package can
+  // sit on a beta there (release-please cut `2.0.0-beta.1`, say) until its
+  // stable release. Its canary is then `2.0.0-canary-...`, taken from the
+  // version without the prerelease part. `--beta` stays strict: stacking
+  // `-beta.N` on a committed prerelease would give a confusing version.
+  const prereleases = canary
+    ? []
+    : packages.filter(({ version }) => version.includes('-'));
   if (prereleases.length) {
     console.error(
-      `${canary ? '--canary' : '--beta'} needs stable versions in package.json, but found: ${prereleases
+      `--beta needs stable versions in package.json, but found: ${prereleases
         .map(({ name, version }) => `${name}@${version}`)
         .join(', ')}`,
     );
@@ -132,7 +141,7 @@ if (prerelease !== null) {
   // Rewrite every sibling before publishing anything: `pnpm publish` resolves
   // `workspace:` ranges from the sibling's package.json at publish time.
   packages = packages.map((pkg) => {
-    const version = `${pkg.version}-${prerelease}`;
+    const version = `${pkg.version.split('-')[0]}-${prerelease}`;
     console.log(`version ${pkg.name} ${pkg.version} -> ${version}`);
     run('npm', ['pkg', 'set', `version=${version}`], { cwd: pkg.path });
     return { ...pkg, version };
