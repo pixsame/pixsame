@@ -4,7 +4,7 @@
 
 ### Batch Review Mode is enabled by default
 
-[Batch Review Mode](./README.md#batch-review-mode) (introduced as opt-in in 4.2) is now the default.
+[Batch Review Mode](https://pixsame.com/docs/reference/configuration#batch-review-mode) (introduced as opt-in in 4.2) is now the default.
 `matchImage()` no longer throws on the first mismatch. Instead, every failing snapshot is collected,
 a single error listing the number of failures is thrown once the spec finishes, and in headed mode
 the failures can be reviewed and approved in bulk from the plugin's floating button.

@@ -1,8 +1,42 @@
-# pixsame for Vitest
+<p align="center">
+  <a href="https://pixsame.com">
+    <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/assets/pixsame/pixsame-lockup-adaptive.svg" alt="pixsame logo" height="84">
+  </a>
+</p>
 
-Published as `@pixsame/vitest-visual-regression-diff`. Visual regression testing for [Vitest browser mode](https://vitest.dev/guide/browser/): call `matchImage` in a test, and it compares the screenshot with a baseline kept in your repo, writes a diff when it changes and describes what changed in words. It uses the same comparison, baseline format and [run manifest](https://visual-regression.dev/manifest) as the [Cypress plugin](../cypress-plugin-visual-regression-diff/README.md) and the [Playwright package](../playwright-visual-regression-diff/README.md), so baselines and CI tooling work for all three runners.
+<h1 align="center">pixsame for Vitest</h1>
 
-> Status: 0.x. The API is small on purpose and may still change before 1.0.
+<p align="center">Visual regression tests for Vitest browser mode that say what changed, in words.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@pixsame/vitest-visual-regression-diff"><img src="https://img.shields.io/npm/v/@pixsame/vitest-visual-regression-diff.svg" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@pixsame/vitest-visual-regression-diff"><img src="https://img.shields.io/npm/dm/@pixsame/vitest-visual-regression-diff.svg" alt="npm downloads"></a>
+  <a href="https://github.com/pixsame/pixsame/actions/workflows/ci.yml"><img src="https://github.com/pixsame/pixsame/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/pixsame/pixsame/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@pixsame/vitest-visual-regression-diff.svg" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://pixsame.com/docs/integrations/vitest">Docs</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="https://github.com/pixsame/pixsame/issues">Issues</a> ·
+  <a href="https://github.com/pixsame/pixsame/discussions">Discussions</a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/packages/vitest-visual-regression-diff/docs/hero.gif" alt="A failing Vitest run that says what changed, the pixsame review page with the numbered changes, the diff and the slider, and the same test passing after Replace baseline" width="800">
+</p>
+
+> **Note**: version 0.x. The API is small on purpose and may change before 1.0.
+
+## Why pixsame for Vitest
+
+Vitest has its own [`toMatchScreenshot()`](https://vitest.dev/guide/browser/visual-regression-testing), and you can keep using it next to this package. `matchImage` is a separate assertion with its own baselines, and it adds:
+
+- **What changed, in words.** "One element moved down by 40 px", with each change listed by element and style.
+- **One review flow.** Every comparison lands in the shared run manifest, so `npx pixsame review` and the GitHub App read Vitest, Playwright and Cypress runs alike.
+
+`toMatchScreenshot()` retries until two screenshots in a row are equal. `matchImage` takes one screenshot.
 
 ## Why not `toMatchScreenshot()`
 
@@ -156,3 +190,22 @@ pnpm --filter @pixsame/vitest-visual-regression-diff test:smoke         # Vitest
 ```
 
 The smoke tests write their baselines to `e2e/__image_snapshots__` (gitignored): the first run creates them, the second compares. The [conformance suite](../conformance/README.md) runs this package through the same scenarios as the Cypress and Playwright packages.
+
+## Part of pixsame
+
+| Package                                                                                                                          | For                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`@pixsame/cypress-plugin-visual-regression-diff`](https://www.npmjs.com/package/@pixsame/cypress-plugin-visual-regression-diff) | Cypress                                                     |
+| [`@pixsame/playwright-visual-regression-diff`](https://www.npmjs.com/package/@pixsame/playwright-visual-regression-diff)         | Playwright                                                  |
+| [`@pixsame/vitest-visual-regression-diff`](https://www.npmjs.com/package/@pixsame/vitest-visual-regression-diff)                 | Vitest browser mode                                         |
+| [`@pixsame/analysis`](https://www.npmjs.com/package/@pixsame/analysis)                                                           | The "what changed, in words" engine the three above share   |
+| [`pixsame`](https://www.npmjs.com/package/pixsame)                                                                               | Command line: review runs, refresh baselines, check an edit |
+| [GitHub App](https://github.com/pixsame/github-app)                                                                              | Review and approve in a pull request                        |
+
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](https://github.com/pixsame/pixsame/blob/main/CONTRIBUTING.md). For a security problem, see [SECURITY.md](https://github.com/pixsame/pixsame/blob/main/SECURITY.md).
+
+## License
+
+[MIT](https://github.com/pixsame/pixsame/blob/main/LICENSE) © [pixsame](https://pixsame.com)
