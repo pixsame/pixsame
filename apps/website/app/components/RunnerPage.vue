@@ -4,7 +4,9 @@
 // in the plugin package; a locale without one falls back to English (noindex), an unreviewed one shows a notice.
 import { README_LOCALES } from '~~/scripts/readme-locales.mjs';
 
-const props = defineProps<{ runner: 'cypress' | 'playwright' | 'vitest' }>();
+const props = defineProps<{
+  runner: 'cypress' | 'playwright' | 'vitest' | 'cli' | 'analysis';
+}>();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const isCypress = props.runner === 'cypress';
@@ -12,7 +14,22 @@ const npmPackage = {
   cypress: '@pixsame/cypress-plugin-visual-regression-diff',
   playwright: '@pixsame/playwright-visual-regression-diff',
   vitest: '@pixsame/vitest-visual-regression-diff',
+  cli: 'pixsame',
+  analysis: '@pixsame/analysis',
 }[props.runner];
+const installCommand = {
+  cypress: `npm i -D ${npmPackage}`,
+  playwright: `npm i -D ${npmPackage}`,
+  vitest: `npm i -D ${npmPackage}`,
+  cli: 'npx pixsame review',
+  analysis: `npm i ${npmPackage}`,
+}[props.runner];
+const readmeCollection = {
+  playwright: 'readmePlaywright',
+  vitest: 'readmeVitest',
+  cli: 'readmeCli',
+  analysis: 'readmeAnalysis',
+} as const;
 useSeoMeta({
   title: () => t(`${props.runner}.title`),
   description: () => t(`${props.runner}.body`),
@@ -23,7 +40,7 @@ const { data: page } = await useAsyncData(
   async () => {
     if (!isCypress) {
       const doc = await queryCollection(
-        props.runner === 'vitest' ? 'readmeVitest' : 'readmePlaywright',
+        readmeCollection[props.runner as keyof typeof readmeCollection],
       ).first();
       return doc ? { ...doc, fallback: locale.value !== 'en' } : null;
     }
@@ -73,7 +90,7 @@ useSeoMeta({
       {{ t(`${runner}.body`) }}
     </p>
     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-      <InstallCommand :command="`npm i -D ${npmPackage}`" />
+      <InstallCommand :command="installCommand" />
       <template v-if="isCypress">
         <PxButton
           variant="ghost"

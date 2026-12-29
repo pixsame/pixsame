@@ -61,3 +61,24 @@ export const slicePlaywrightReadme = (markdown) => {
 
 // The Vitest plugin page: the Vitest package README has the same sections, so it is cut the same way.
 export const sliceVitestReadme = slicePlaywrightReadme;
+
+// The CLI page renders the CLI package README: everything from the first section ("Why pixsame", after
+// the logo, badges and hero) up to "Part of pixsame" (the family links, Contributing and License are
+// GitHub material).
+export const sliceCliReadme = (markdown) => {
+  const start = markdown.indexOf('\n## Why pixsame');
+  const end = markdown.indexOf('\n## Part of pixsame');
+  if (start === -1)
+    throw new Error('README.md: "## Why pixsame" heading not found');
+  return markdown.slice(start, end === -1 ? undefined : end);
+};
+
+// The analysis page renders the analysis package README from the example output (the first ```text
+// block, after the logo, badges and link bar) up to "Part of pixsame".
+export const sliceAnalysisReadme = (markdown) => {
+  const start = markdown.indexOf('\n```text');
+  const end = markdown.indexOf('\n## Part of pixsame');
+  if (start === -1)
+    throw new Error('README.md: the "```text" example block not found');
+  return markdown.slice(start, end === -1 ? undefined : end);
+};

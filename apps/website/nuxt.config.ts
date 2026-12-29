@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import {
   readmeHash,
   readmeHeadingIds,
+  sliceAnalysisReadme,
+  sliceCliReadme,
   slicePlaywrightReadme,
   sliceReadme,
   sliceVitestReadme,
@@ -44,6 +46,14 @@ export default defineNuxtConfig({
       }
       if (ctx.collection.name === 'readmeVitest') {
         ctx.file.body = sliceVitestReadme(ctx.file.body);
+        return;
+      }
+      if (ctx.collection.name === 'readmeCli') {
+        ctx.file.body = sliceCliReadme(ctx.file.body);
+        return;
+      }
+      if (ctx.collection.name === 'readmeAnalysis') {
+        ctx.file.body = sliceAnalysisReadme(ctx.file.body);
         return;
       }
       if (ctx.collection.name !== 'readme') return;

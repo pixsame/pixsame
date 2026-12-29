@@ -154,7 +154,11 @@
       "githubApp": "GitHub App",
       "githubAppBody": "Diffs als Check und Freigabe neuer Baselines direkt im Pull Request.",
       "vitest": "Vitest runner",
-      "vitestBody": "Dieselbe Vergleichs-Engine und dasselbe Manifest für Vitest-Projekte."
+      "vitestBody": "Dieselbe Vergleichs-Engine und dasselbe Manifest für Vitest-Projekte.",
+      "cli": "pixsame CLI",
+      "cliBody": "Fehlgeschlagene Vergleiche prüfen, Baselines ersetzen und sehen, was eine Änderung an einer Seite bewirkt hat.",
+      "analysis": "Analysis-Paket",
+      "analysisBody": "Beschreibt in Worten, was sich in einem fehlgeschlagenen Vergleich geändert hat. Kein Modell, kein Netzwerk."
     }
   },
   "product": {
@@ -221,6 +225,14 @@
       "vitest": {
         "name": "Vitest runner",
         "body": "Dieselbe Vergleichs-Engine und dasselbe Manifest für den Vitest-Browser-Modus. Baselines bleiben in Ihrem Repo. Heute verfügbar."
+      },
+      "cli": {
+        "name": "pixsame CLI",
+        "body": "Öffnet die fehlgeschlagenen Vergleiche eines Laufs zur Prüfung, aktualisiert alte Baselines und zeigt, was eine Änderung an einer Seite bewirkt hat. Heute verfügbar."
+      },
+      "analysis": {
+        "name": "Analysis-Paket",
+        "body": "Macht aus einem fehlgeschlagenen Vergleich geänderte Bereiche, Layout-Verschiebungen und einen Satz. Wird von jedem Runner genutzt. Heute verfügbar."
       }
     },
     "available": "Verfügbar"
@@ -289,6 +301,8 @@
     "terms": "Nutzungsbedingungen",
     "brand": "Brand",
     "vitest": "Vitest",
+    "cli": "CLI",
+    "analysis": "Analysis",
     "contact": "Kontakt",
     "by": "von"
   },
@@ -318,6 +332,18 @@
     "eyebrow": "Open Source · MIT · Vitest",
     "title": "Visuelle Regression für Vitest.",
     "body": "Rufen Sie matchImage in einem Test im Browser-Modus auf. Es macht einen Screenshot, vergleicht ihn mit der Baseline vom letzten Mal und sagt bei Abweichungen, was sich geändert hat. Es schreibt dasselbe Manifest wie die Plugins für Cypress und Playwright."
+  },
+  "cli": {
+    "crumb": "pixsame CLI",
+    "eyebrow": "Open Source · MIT · CLI",
+    "title": "Die Kommandozeile für pixsame.",
+    "body": "Prüfen Sie die fehlgeschlagenen Vergleiche des letzten Laufs und ersetzen Sie Baselines, aktualisieren Sie alte Baselines oder erfassen Sie eine Seite und sehen Sie, was eine Änderung bewirkt hat. Das Tool liest das Run-Manifest, das die Pakete für Cypress, Playwright und Vitest schreiben, und nichts verlässt Ihren Rechner."
+  },
+  "analysis": {
+    "crumb": "Analysis-Paket",
+    "eyebrow": "Open Source · MIT · Analysis",
+    "title": "Die Änderungen in Worten.",
+    "body": "Ein fehlgeschlagener Vergleich liefert eine Pixelzahl. Dieses Paket macht daraus geänderte Bereiche, Layout-Verschiebungen, eine Prüfung auf Rendering-Rauschen und einen Satz, dazu einen Schlüssel, der dieselbe Änderung über viele Screenshots gruppiert. Kein Modell, kein Netzwerk, keine Abhängigkeiten."
   },
   "changelogs": {
     "title": "Changelogs",
