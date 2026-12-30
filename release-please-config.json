@@ -9,28 +9,23 @@
   "packages": {
     "packages/cypress-plugin-visual-regression-diff": {
       "path": "packages/cypress-plugin-visual-regression-diff",
-      "component": "@pixsame/cypress-plugin-visual-regression-diff",
-      "release-as": "2.0.0"
+      "component": "@pixsame/cypress-plugin-visual-regression-diff"
     },
     "packages/playwright-visual-regression-diff": {
       "path": "packages/playwright-visual-regression-diff",
-      "component": "@pixsame/playwright-visual-regression-diff",
-      "release-as": "1.0.0"
+      "component": "@pixsame/playwright-visual-regression-diff"
     },
     "packages/vitest-visual-regression-diff": {
       "path": "packages/vitest-visual-regression-diff",
-      "component": "@pixsame/vitest-visual-regression-diff",
-      "release-as": "1.0.0"
+      "component": "@pixsame/vitest-visual-regression-diff"
     },
     "packages/analysis": {
       "path": "packages/analysis",
-      "component": "@pixsame/analysis",
-      "release-as": "1.0.0"
+      "component": "@pixsame/analysis"
     },
     "packages/cli": {
       "path": "packages/cli",
-      "component": "pixsame",
-      "release-as": "1.0.0"
+      "component": "pixsame"
     }
   }
 }
