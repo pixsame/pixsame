@@ -7,14 +7,14 @@ reviewed: false
 
 # Datenschutz und Daten
 
-Diese Seite beschreibt die gehostete App unter `github.pixsame.com`. Sie folgt dem, was der Code tut. Die [Datenschutzerklärung](/privacy) gilt für pixsame.com.
+Diese Seite beschreibt die gehostete App unter `github.pixsame.com`. Sie folgt dem, was der Code tut. Die [Datenschutzerklärung](/privacy) ist der Rechtstext für pixsame.com und für diese App. Diese Seite nennt die technischen Einzelheiten.
 
 ## Was gespeichert wird
 
 - **Keine Datenbank.** Die App führt keine Konten und keinen Verlauf.
 - **Artefakt-Dateien auf der Festplatte des Servers.** Nur die Dateien `.json` und `.png` des Artefakts werden aufbewahrt, damit Bildlinks weiter funktionieren und Freigaben die Bilder lesen können. Das Zip wird gelöscht, sobald es entpackt ist.
 - **24 Stunden** nach jedem Download und insgesamt höchstens 1 GiB. Ein später geöffneter Link lädt das Artefakt erneut herunter, und die 24 Stunden beginnen von vorn. Ist der Cache voll, gehen die ältesten Artefakte zuerst. Der Cache wird jede Stunde aufgeräumt.
-- **Keine Aufzeichnung, wer ein Bild öffnet.** Die Adresse eines Clients nutzt die App nur, um die Anfragerate zu begrenzen, im Arbeitsspeicher.
+- **Keine Liste, wer ein Bild öffnet.** Die App führt kein eigenes Protokoll und nutzt die Adresse eines Clients nur im Arbeitsspeicher, um die Anfragerate zu begrenzen. Das Anfrage-Log des Servers enthält die Adresse jedoch, siehe Logs unten.
 - **Betriebslogs** des Servers: die verarbeiteten Events, Repository-Namen, Run-IDs und Fehler. Sie enthalten keine Bilder. Die Abschnitte unten nennen, was die Setup-Seite und die Marketplace-Events hinzufügen.
 
 ## Bildlinks
@@ -45,8 +45,11 @@ Nach der Installation der App kann GitHub Sie auf dem Server der App zu `/setup`
 
 Der Server schreibt Logzeilen. Sie sind keine Datenbank, und die App liest sie nicht zurück. Neben den Events, Repository-Namen, Run-IDs und Fehlern enthalten sie:
 
+- **Anfragen:** Zeit, Methode, angefragter Pfad, Status, Antwortzeit und die Request-Header. Die Header enthalten die Client-Adresse, den User-Agent und auf der Setup-Seite das Cookie `pixsame_setup`. Bei einem Bild enthält der Pfad den signierten Link. Der Reverse-Proxy vor der App schreibt ein ähnliches Zugriffslog mit Client-Adresse, vollständiger Anfragezeile und User-Agent.
 - **Setup-Seite:** Ihren GitHub-Login, die Installations-ID, den Login des Kontos, auf dem die App installiert ist, und die Namen der Marketplace-Pläne.
 - **Marketplace-Events:** Wenn jemand einen Plan kauft, ändert oder kündigt, protokolliert die App die Aktion, Login, Typ und ID des Kontos, Name und ID des Plans, das Datum des Inkrafttretens und den Login des Absenders.
+
+Logs werden nach Größe rotiert, ältere Zeilen werden also überschrieben. Wir streben an, sie höchstens 14 Tage aufzubewahren. Siehe [Datenschutzerklärung](/privacy).
 
 ## Sensible Screenshots
 

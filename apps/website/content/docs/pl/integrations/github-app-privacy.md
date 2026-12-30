@@ -7,14 +7,14 @@ reviewed: false
 
 # Prywatność i dane
 
-Ta strona opisuje hostowaną aplikację pod adresem `github.pixsame.com`. Opis odpowiada temu, co robi kod. [Polityka prywatności](/privacy) obejmuje pixsame.com.
+Ta strona opisuje hostowaną aplikację pod adresem `github.pixsame.com`. Opis odpowiada temu, co robi kod. [Polityka prywatności](/privacy) jest tekstem prawnym dla pixsame.com i dla tej aplikacji. Ta strona podaje szczegóły techniczne.
 
 ## Co jest przechowywane
 
 - **Brak bazy danych.** Aplikacja nie prowadzi kont ani historii.
 - **Pliki artefaktów na dysku serwera.** Przechowywane są tylko pliki `.json` i `.png` z artefaktu, aby linki do obrazów nadal działały, a akceptacje mogły czytać obrazy. Archiwum zip jest usuwane od razu po rozpakowaniu.
 - **Przez 24 godziny** po każdym pobraniu i łącznie nie więcej niż 1 GiB. Link otwarty później pobiera artefakt ponownie, a 24 godziny liczą się od nowa. Gdy cache jest pełny, najpierw usuwane są najstarsze artefakty. Cache jest czyszczony co godzinę.
-- **Brak zapisu, kto otwiera obraz.** Adresu klienta aplikacja używa tylko do ograniczania liczby żądań, w pamięci.
+- **Brak listy osób, które otwierają obraz.** Aplikacja nie prowadzi własnego rejestru, a adresu klienta używa tylko w pamięci, do ograniczania liczby żądań. Log żądań serwera zawiera jednak ten adres, patrz Logi niżej.
 - **Logi operacyjne** serwera: obsłużone zdarzenia, nazwy repozytoriów, identyfikatory uruchomień i błędy. Nie zawierają obrazów. Poniższe sekcje opisują, co dodają strona setup i zdarzenia Marketplace.
 
 ## Linki do obrazów
@@ -45,8 +45,11 @@ Po zainstalowaniu aplikacji GitHub może przekierować na `/setup` na serwerze a
 
 Serwer zapisuje linie logów. Nie są bazą danych, a aplikacja nie czyta ich z powrotem. Poza zdarzeniami, nazwami repozytoriów, identyfikatorami uruchomień i błędami zawierają:
 
+- **Żądania:** czas, metoda, żądana ścieżka, status, czas odpowiedzi oraz nagłówki żądania. Nagłówki zawierają adres klienta, user agenta, a na stronie setup ciasteczko `pixsame_setup`. W przypadku obrazu ścieżka zawiera podpisany link. Reverse proxy przed aplikacją zapisuje podobny log dostępu z adresem klienta, pełnym wierszem żądania i user agentem.
 - **Strona setup:** login na GitHubie, identyfikator instalacji, login konta, na którym zainstalowano aplikację, oraz nazwy planów Marketplace.
 - **Zdarzenia Marketplace:** gdy ktoś kupuje, zmienia lub anuluje plan, aplikacja zapisuje akcję, login, typ i identyfikator konta, nazwę i identyfikator planu, datę wejścia w życie oraz login nadawcy.
+
+Logi są rotowane według rozmiaru, więc stare wpisy są nadpisywane. Dążymy do tego, by przechowywać je nie dłużej niż 14 dni. Zobacz [politykę prywatności](/privacy).
 
 ## Wrażliwe zrzuty
 
