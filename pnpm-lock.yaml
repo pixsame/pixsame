@@ -286,8 +286,8 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       visual-regression-compare:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
 
   examples/next:
     dependencies:
@@ -438,11 +438,11 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       visual-regression-compare:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
       visual-regression-manifest:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
     devDependencies:
       '@frsource/prettier-config':
         specifier: ^1.11.0
@@ -505,8 +505,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       visual-regression-manifest:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
@@ -535,11 +535,11 @@ importers:
         specifier: 0.35.6
         version: 0.35.6(@types/node@26.6.12)
       visual-regression-compare:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
       visual-regression-manifest:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
     devDependencies:
       '@frsource/prettier-config':
         specifier: ^1.11.0
@@ -599,11 +599,11 @@ importers:
         specifier: 1.6.5
         version: 1.6.5
       visual-regression-compare:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
       visual-regression-manifest:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
     devDependencies:
       '@frsource/prettier-config':
         specifier: ^1.11.0
@@ -669,11 +669,11 @@ importers:
         specifier: 1.6.5
         version: 1.6.5
       visual-regression-compare:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
       visual-regression-manifest:
-        specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5
+        specifier: 1.0.0
+        version: 1.0.0
     devDependencies:
       '@frsource/prettier-config':
         specifier: ^1.11.0
@@ -10210,13 +10210,13 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  visual-regression-compare@1.0.0-beta.5:
-    resolution: {integrity: sha512-CPHu6icYQCUjGCIprU3HsjSPQcZvRo7Epf8KmKY0Zv67++iON0cOTLew+i6o2XPcj9VRPFJtu0uuMhC0fb0u3Q==}
+  visual-regression-compare@1.0.0:
+    resolution: {integrity: sha512-1M/fL015lxyWKIfirXili8FVwyH9SQnZKr1btVKaTFJr4cN7iC0e6WKdagD4bgYo+JNr3YJ/C8WPu5gQxvrnzg==}
     engines: {node: '>=20.9.0'}
     hasBin: true
 
-  visual-regression-manifest@1.0.0-beta.5:
-    resolution: {integrity: sha512-flFitPTLBMroir9bgHxy1BnirY+8uxgnLd/DbSzKRJI/8HBTU466c10bDuOR3zmJZAIFG5Z8YLnCT1BAOKLNtg==}
+  visual-regression-manifest@1.0.0:
+    resolution: {integrity: sha512-pdXL8bLXE5c1DgIPr5hLy4FMaVdt7ei3S7CX9EUmKCgaEsTihS0/a2PA9qlVPAyMG4VOvFOaQCMnUiA0WKGH2w==}
     engines: {node: '>=20.9.0'}
     hasBin: true
 
@@ -22946,13 +22946,13 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  visual-regression-compare@1.0.0-beta.5:
+  visual-regression-compare@1.0.0:
     dependencies:
       pixelmatch: 7.2.0
       pngjs: 7.0.0
-      visual-regression-manifest: 1.0.0-beta.5
+      visual-regression-manifest: 1.0.0
 
-  visual-regression-manifest@1.0.0-beta.5: {}
+  visual-regression-manifest@1.0.0: {}
 
   vite-node@6.0.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1):
     dependencies:
