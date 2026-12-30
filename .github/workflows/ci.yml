@@ -167,10 +167,6 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@v5.0.4
         id: release
-        with:
-          command: manifest
-          default-branch: main
-          monorepo-tags: true
 
   release:
     name: release (stable when release-please cut one, otherwise a canary)
