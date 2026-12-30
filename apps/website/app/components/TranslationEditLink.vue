@@ -28,7 +28,8 @@ const source = computed(() => {
   if (locale.value === 'en' || error.value) return null;
   if (props.source) return props.source;
   const name = getRouteBaseName(route);
-  if (!name || HANDLED_BY_PAGE.includes(name)) return null;
+  if (typeof name !== 'string' || !name || HANDLED_BY_PAGE.includes(name))
+    return null;
   return { path: `apps/website/i18n/locales/${locale.value}.json` };
 });
 

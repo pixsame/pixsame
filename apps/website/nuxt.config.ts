@@ -17,7 +17,7 @@ const pluginReadme = new URL(
   import.meta.url,
 );
 
-// Star count is read once per build (the site is static); null hides the badge.
+// Star count is read once per build (the site is static); 0 (also when the request fails) hides the badge.
 const githubStars = await fetch(
   'https://api.github.com/repos/pixsame/pixsame',
   {
@@ -132,7 +132,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // Empty until the app exists: hides "Sign in".
-      githubStars,
+      githubStars: githubStars ?? 0,
       appUrl: '',
       // Cloudflare Web Analytics beacon token and Turnstile site key (optional).
       cfAnalyticsToken: '',
