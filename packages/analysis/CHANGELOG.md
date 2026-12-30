@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/pixsame/pixsame/compare/@pixsame/analysis-v0.1.0...@pixsame/analysis-v1.0.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* **analysis:** cut element text in failure messages at a word boundary with an ellipsis ([#528](https://github.com/pixsame/pixsame/issues/528)) ([b2b816a](https://github.com/pixsame/pixsame/commit/b2b816a2b215abf0379a8fe3defd03b41499ed1e))
+
 ## 0.1.0 (2026-12-25)
 
 
