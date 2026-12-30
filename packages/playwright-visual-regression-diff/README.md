@@ -27,8 +27,6 @@
   <img src="https://raw.githubusercontent.com/pixsame/pixsame/main/packages/playwright-visual-regression-diff/docs/hero.gif" alt="A failing Playwright test that says what changed, the pixsame review page with the numbered changes, the diff and the slider, and the same test passing after Replace baseline" width="800">
 </p>
 
-> **Note**: version 0.x. The API is small on purpose and may change before 1.0.
-
 ## Why pixsame for Playwright
 
 Playwright ships `toHaveScreenshot()`, and it is good. This package adds three things:

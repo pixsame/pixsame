@@ -14,19 +14,23 @@
     },
     "packages/playwright-visual-regression-diff": {
       "path": "packages/playwright-visual-regression-diff",
-      "component": "@pixsame/playwright-visual-regression-diff"
+      "component": "@pixsame/playwright-visual-regression-diff",
+      "release-as": "1.0.0"
     },
     "packages/vitest-visual-regression-diff": {
       "path": "packages/vitest-visual-regression-diff",
-      "component": "@pixsame/vitest-visual-regression-diff"
+      "component": "@pixsame/vitest-visual-regression-diff",
+      "release-as": "1.0.0"
     },
     "packages/analysis": {
       "path": "packages/analysis",
-      "component": "@pixsame/analysis"
+      "component": "@pixsame/analysis",
+      "release-as": "1.0.0"
     },
     "packages/cli": {
       "path": "packages/cli",
-      "component": "pixsame"
+      "component": "pixsame",
+      "release-as": "1.0.0"
     }
   }
 }
