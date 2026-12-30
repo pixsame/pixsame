@@ -49,7 +49,7 @@ export const useTurnstile = () => {
   } = useRuntimeConfig();
   const token = ref('');
   // The form binds this to an empty <div ref="container">; the widget is rendered into it.
-  const container = ref<HTMLElement | null>(null);
+  const container = shallowRef<HTMLElement | null>(null);
   let widget: string | undefined;
   let started = false;
   let waiters: Waiter[] = [];

@@ -6,7 +6,7 @@ const {
 const localePath = useLocalePath();
 const { locale } = useI18n();
 const stars = computed(() =>
-  typeof githubStars === 'number'
+  typeof githubStars === 'number' && githubStars > 0
     ? new Intl.NumberFormat(locale.value, {
         notation: 'compact',
         maximumFractionDigits: 1,
