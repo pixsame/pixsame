@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.0](https://github.com/pixsame/pixsame/compare/pixsame-v0.1.0...pixsame-v1.0.0) (2026-12-30)
+
+
+### Features
+
+* show the pixsame signet in the Cypress button and the review page ([#523](https://github.com/pixsame/pixsame/issues/523)) ([7aa9112](https://github.com/pixsame/pixsame/commit/7aa911278125fd6bb5042ba8a60f729caa3c8d39))
+
+
+### Bug Fixes
+
+* **ci:** stop prettier from checking release-please changelogs ([#511](https://github.com/pixsame/pixsame/issues/511)) ([e776e8b](https://github.com/pixsame/pixsame/commit/e776e8b6ffd36b75537a96b67d4750fcc0e98dd0))
+* **deps:** use the stable 1.0.0 of visual-regression-compare and visual-regression-manifest ([#536](https://github.com/pixsame/pixsame/issues/536)) ([172d60f](https://github.com/pixsame/pixsame/commit/172d60fd2bfb6b30752f4c67823c05eaae10a380))
+
 ## 0.1.0 (2026-12-26)
 
 
