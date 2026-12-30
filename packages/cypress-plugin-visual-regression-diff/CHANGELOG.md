@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.0](https://github.com/pixsame/pixsame/compare/@pixsame/cypress-plugin-visual-regression-diff-v2.0.0-beta.1...@pixsame/cypress-plugin-visual-regression-diff-v2.0.0) (2026-12-30)
+
+
+### Features
+
+* show the pixsame signet in the Cypress button and the review page ([#523](https://github.com/pixsame/pixsame/issues/523)) ([7aa9112](https://github.com/pixsame/pixsame/commit/7aa911278125fd6bb5042ba8a60f729caa3c8d39))
+
+
+### Bug Fixes
+
+* **deps:** use the stable 1.0.0 of visual-regression-compare and visual-regression-manifest ([#536](https://github.com/pixsame/pixsame/issues/536)) ([172d60f](https://github.com/pixsame/pixsame/commit/172d60fd2bfb6b30752f4c67823c05eaae10a380))
+
 ## [2.0.0-beta.1](https://github.com/pixsame/pixsame/compare/@pixsame/cypress-plugin-visual-regression-diff-v1.0.0...@pixsame/cypress-plugin-visual-regression-diff-v2.0.0-beta.1) (2026-12-28)
 
 
