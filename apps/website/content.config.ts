@@ -16,6 +16,8 @@ export default defineContentConfig({
       schema: z.object({
         order: z.number().default(100),
         reviewed: z.boolean().default(true),
+        // Legal texts: English only, no translation is written (so none can drift from the English).
+        englishOnly: z.boolean().default(false),
       }),
     }),
     // The privacy policy and the terms (English only; see pages/privacy.vue and pages/terms.vue).

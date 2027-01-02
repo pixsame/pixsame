@@ -2,18 +2,19 @@
 title: Privacy and data
 description: What the hosted pixsame GitHub App stores, where, and for how long. No database.
 order: 15
+englishOnly: true
 ---
 
 # Privacy and data
 
-This page describes the hosted App at `github.pixsame.com`. It follows what the code does. The [privacy policy](/privacy) covers pixsame.com.
+This page describes the hosted App at `github.pixsame.com`. It follows what the code does. The [privacy policy](/privacy) is the legal text for pixsame.com and for this App. This page gives the technical detail.
 
 ## What is stored
 
 - **No database.** The App keeps no accounts and no history.
 - **Artifact files on the server's disk.** Only the `.json` and `.png` files of the artifact are kept, so that image links keep working and approvals can read the images. The zip is deleted as soon as it is unpacked.
 - **For 24 hours** after each download, and at most 1 GiB in total. A link opened later downloads the artifact again, and the 24 hours start again. When the cache is full, the oldest artifacts go first. The cache is swept every hour.
-- **No record of who opens an image.** The App uses the address of a client only to limit the request rate, in memory.
+- **No list of who opens an image.** The App keeps no record of its own and uses the address of a client in memory only, to limit the request rate. The server's request log does contain the address, see Logs below.
 - **Operational logs** of the server: the events it handled, repository names, run ids and errors. They contain no images. The sections below list what the setup page and the Marketplace events add.
 
 ## Image links
@@ -44,8 +45,11 @@ After you install the App, GitHub can send you to `/setup` on the App's server. 
 
 The server writes log lines. They are not a database, and the App does not read them back. Besides the events, repository names, run ids and errors, they hold:
 
+- **Requests:** time, method, the path that was requested, status, response time and the request headers. The headers hold the client address, the user agent and, on the setup page, the `pixsame_setup` cookie. For an image, the path contains the signed link. The reverse proxy in front of the App writes an access log that holds no client address, no user agent and no referer: only the host, the time, the method, the path without the query string, the status and the size.
 - **Setup page:** your GitHub login, the installation id, the login of the account the App is installed on, and the Marketplace plan names.
 - **Marketplace events:** when someone buys, changes or cancels a plan, the App logs the action, the account login, type and id, the plan name and id, the effective date and the login of the sender.
+
+Logs are rotated by size, so old lines are overwritten. We aim to keep them for no more than 14 days. See the [privacy policy](/privacy).
 
 ## Sensitive screenshots
 

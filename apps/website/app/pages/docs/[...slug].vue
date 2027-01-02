@@ -153,7 +153,7 @@ useSeoMeta({
           v-if="page?.fallback"
           class="rounded-md border border-hairline bg-chip px-3 py-2 text-xs !text-faint"
         >
-          {{ t('docs.fallback') }}
+          {{ page.englishOnly ? t('legal.englishNotice') : t('docs.fallback') }}
         </p>
         <p
           v-else-if="page?.reviewed === false"

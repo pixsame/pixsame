@@ -25,7 +25,11 @@ import {
 } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { flatten, splitFrontmatter } from './translation-checks.mjs';
+import {
+  flatten,
+  isEnglishOnly,
+  splitFrontmatter,
+} from './translation-checks.mjs';
 import {
   deeplGlossaryEntries,
   mask,
@@ -88,13 +92,15 @@ files.push({
   en: read(join(site, 'i18n/locales/en.json')),
   tr: read(join(site, `i18n/locales/${locale}.json`)),
 });
-for (const p of mdFiles(join(site, 'content/docs/en')))
+for (const p of mdFiles(join(site, 'content/docs/en'))) {
+  if (isEnglishOnly(read(join(site, 'content/docs/en', p)))) continue;
   files.push({
     path: `content/docs/${locale}/${p}`,
     kind: 'md',
     en: read(join(site, 'content/docs/en', p)),
     tr: read(join(site, 'content/docs', locale, p)),
   });
+}
 files.push({
   path: `plugin README (${README_LOCALES[locale]})`,
   kind: 'md',
