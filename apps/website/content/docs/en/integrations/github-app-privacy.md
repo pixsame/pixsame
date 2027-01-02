@@ -2,6 +2,7 @@
 title: Privacy and data
 description: What the hosted pixsame GitHub App stores, where, and for how long. No database.
 order: 15
+englishOnly: true
 ---
 
 # Privacy and data
@@ -44,7 +45,7 @@ After you install the App, GitHub can send you to `/setup` on the App's server. 
 
 The server writes log lines. They are not a database, and the App does not read them back. Besides the events, repository names, run ids and errors, they hold:
 
-- **Requests:** time, method, the path that was requested, status, response time and the request headers. The headers hold the client address, the user agent and, on the setup page, the `pixsame_setup` cookie. For an image, the path contains the signed link. The reverse proxy in front of the App writes a similar access log with the client address, the full request line and the user agent.
+- **Requests:** time, method, the path that was requested, status, response time and the request headers. The headers hold the client address, the user agent and, on the setup page, the `pixsame_setup` cookie. For an image, the path contains the signed link. The reverse proxy in front of the App writes an access log that holds no client address, no user agent and no referer: only the host, the time, the method, the path without the query string, the status and the size.
 - **Setup page:** your GitHub login, the installation id, the login of the account the App is installed on, and the Marketplace plan names.
 - **Marketplace events:** when someone buys, changes or cancels a plan, the App logs the action, the account login, type and id, the plan name and id, the effective date and the login of the sender.
 

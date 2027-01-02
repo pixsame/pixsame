@@ -94,6 +94,10 @@ export const splitFrontmatter = (markdown) => {
     : { frontmatter: '', body: markdown };
 };
 
+/** Legal texts stay English only: a doc with `englishOnly: true` is not translated and not linted as missing. */
+export const isEnglishOnly = (markdown) =>
+  /^englishOnly:\s*true\s*$/m.test(splitFrontmatter(markdown).frontmatter);
+
 /** Top-level frontmatter keys in order. */
 export const frontmatterKeys = (frontmatter) =>
   frontmatter

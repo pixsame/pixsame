@@ -19,6 +19,7 @@ import {
   checkStyle,
   flatten,
   splitFrontmatter,
+  isEnglishOnly,
 } from './translation-checks.mjs';
 import { README_LOCALES } from './readme-locales.mjs';
 import { sliceReadme } from './slice-readme.mjs';
@@ -100,6 +101,7 @@ for (const locale of locales) {
 const enDocs = join(site, 'content/docs/en');
 for (const locale of locales) {
   for (const path of markdownFiles(enDocs)) {
+    if (isEnglishOnly(read(join(enDocs, path)))) continue;
     const file = join(site, 'content/docs', locale, path);
     if (!existsSync(file)) {
       errors.push(`${relative(process.cwd(), file)}: translation is missing`);
